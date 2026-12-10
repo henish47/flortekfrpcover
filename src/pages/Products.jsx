@@ -426,12 +426,6 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                                 "highPrice": "12000",
                                 "offerCount": "12",
                                 "availability": "https://schema.org/InStock"
-                            },
-                            "aggregateRating": {
-                                "@type": "AggregateRating",
-                                "ratingValue": "4.9",
-                                "reviewCount": "84",
-                                "bestRating": "5"
                             }
                         }
                     },
@@ -442,7 +436,7 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                             "@type": "Product",
                             "name": "FRP Circular Manhole Covers (18\", 24\", 600mm Diameter)",
                             "description": "Precision-engineered circular composite covers for deep inspection shafts, storm drains, and municipal pipelines. Anti-theft and corrosion resistant.",
-                            "image": "https://www.flortekfrpcover.com/images/circular/FRP-18-2.5T-FW.png",
+                            "image": "https://www.flortekfrpcover.com/images/circular/Round%2024%205T.jpg.jpeg",
                             "brand": { "@type": "Brand", "name": "FLORTEK" },
                             "manufacturer": { "@type": "Organization", "name": "FLORTEK INDUSTRIES PVT. LTD." },
                             "offers": {
@@ -452,12 +446,6 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                                 "highPrice": "14500",
                                 "offerCount": "8",
                                 "availability": "https://schema.org/InStock"
-                            },
-                            "aggregateRating": {
-                                "@type": "AggregateRating",
-                                "ratingValue": "4.9",
-                                "reviewCount": "62",
-                                "bestRating": "5"
                             }
                         }
                     },
@@ -478,12 +466,6 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                                 "highPrice": "22000",
                                 "offerCount": "6",
                                 "availability": "https://schema.org/InStock"
-                            },
-                            "aggregateRating": {
-                                "@type": "AggregateRating",
-                                "ratingValue": "5.0",
-                                "reviewCount": "48",
-                                "bestRating": "5"
                             }
                         }
                     },
@@ -504,12 +486,6 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                                 "highPrice": "8500",
                                 "offerCount": "10",
                                 "availability": "https://schema.org/InStock"
-                            },
-                            "aggregateRating": {
-                                "@type": "AggregateRating",
-                                "ratingValue": "4.8",
-                                "reviewCount": "55",
-                                "bestRating": "5"
                             }
                         }
                     },
@@ -530,12 +506,6 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                                 "highPrice": "16500",
                                 "offerCount": "7",
                                 "availability": "https://schema.org/InStock"
-                            },
-                            "aggregateRating": {
-                                "@type": "AggregateRating",
-                                "ratingValue": "4.9",
-                                "reviewCount": "39",
-                                "bestRating": "5"
                             }
                         }
                     }

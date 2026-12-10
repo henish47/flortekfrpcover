@@ -159,11 +159,11 @@ const Home = () => {
     return (
         <div className="bg-white min-h-screen font-sans">
             <SEO
-                title="FLORTEK INDUSTRIES PVT. LTD. | FRP Manhole Cover Manufacturer in India | BMC & Steel Covers"
-                description="FLORTEK INDUSTRIES PVT. LTD. is a leading FRP manhole cover manufacturer in India, offering heavy-duty, corrosion-resistant covers for municipal and industrial drainage projects."
+                title="FRP Manhole Cover Manufacturer in Rajkot, Gujarat & India | FLORTEK INDUSTRIES PVT. LTD."
+                description="FLORTEK INDUSTRIES PVT. LTD. is a leading manufacturer of BS EN 124 certified FRP, GRP & BMC manhole covers, drain covers, and gully gratings in Rajkot, Gujarat, India (A15–D400, up to 40T). Anti-theft, rust-proof, factory direct."
                 keywords="FLORTEK INDUSTRIES PVT. LTD., Flortek FRP Cover, Flortek FRP, India's No. 1 FRP manhole cover manufacturer, best FRP manhole cover manufacturer in India, composite manhole cover exporter Rajkot, heavy duty chamber covers Gujarat, EN 124 certified drainage covers, D400 B125 C250 A15, industrial road drain covers, municipal sewer inspection covers, anti theft chamber covers"
                 schema={homeSchema}
-                canonicalUrl="https://www.flortekfrpcover.com"
+                canonicalUrl="https://www.flortekfrpcover.com/"
             />            {/* --- HERO SECTION WITH INTERACTIVE 40T LOAD CAPACITY SHOWCASE --- */}
             <div 
                 className="bg-white text-black min-h-[88vh] flex items-center relative overflow-hidden border-b border-[#F5F5F5]"
@@ -199,12 +199,11 @@ const Home = () => {
 
                                 {/* Main Headline */}
                                 <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] sm:leading-[0.98] text-black uppercase">
-                                    Engineering <br />
-                                    <span className="text-[#1B8036]">Structural Strength.</span> <br />
-                                    <span className="text-xl sm:text-3xl md:text-4xl text-neutral-800 font-extrabold tracking-tight normal-case block mt-2">
-                                        Heavy-duty composite covers tested <span className="text-black font-black underline decoration-[#FFC700] decoration-4 underline-offset-4">up to 40T</span>
-                                    </span>
+                                    FRP Manhole Cover Manufacturer in <span className="text-[#1B8036]">Rajkot, Gujarat &amp; India</span>
                                 </h1>
+                                <p className="text-xl sm:text-3xl md:text-4xl text-neutral-800 font-extrabold tracking-tight leading-snug">
+                                    Engineering <span className="text-[#1B8036]">Structural Strength.</span> Heavy-duty composite covers tested <span className="text-black font-black underline decoration-[#FFC700] decoration-4 underline-offset-4">up to 40T</span>
+                                </p>
 
                                 <p className="text-xs sm:text-base md:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
                                     High-performance, corrosion-resistant FRP manhole covers engineered with absolute precision. Certified to <strong className="text-black">BS EN 124 standards</strong> across 2.5T, 5T, 12.5T, 25T, and heavy-duty 40T load ratings for municipal and industrial infrastructure.

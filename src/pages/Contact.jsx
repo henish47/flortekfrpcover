@@ -104,18 +104,7 @@ const Contact = () => {
                                 "@id": "https://www.flortekfrpcover.com/contact#breadcrumb"
                             },
                             "mainEntity": {
-                                "@type": "LocalBusiness",
-                                "name": "FLORTEK INDUSTRIES PVT. LTD.",
-                                "telephone": "+91-8000888620",
-                                "email": "flortekindustries@gmail.com",
-                                "address": {
-                                    "@type": "PostalAddress",
-                                    "streetAddress": "Radhe Industrial Zone, Survey No.99/1-2, Plot No.4/37, Veraval Shapar",
-                                    "addressLocality": "Rajkot",
-                                    "addressRegion": "Gujarat",
-                                    "postalCode": "360024",
-                                    "addressCountry": "IN"
-                                }
+                                "@id": "https://www.flortekfrpcover.com/#localbusiness"
                             }
                         }
                     ]

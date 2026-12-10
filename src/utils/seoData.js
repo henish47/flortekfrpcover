@@ -1,7 +1,7 @@
 export const seoData = {
     "/": {
-        title: "FRP Manhole Cover Manufacturer India | FLORTEK INDUSTRIES",
-        description: "FLORTEK INDUSTRIES PVT. LTD. is India's leading manufacturer of certified FRP Manhole Covers, BMC Covers, and Drainage Gratings in Rajkot, Gujarat. BS EN 124 compliant (A15-D400), anti-theft, rust-proof. Get factory direct prices.",
+        title: "FRP Manhole Cover Manufacturer in Rajkot, Gujarat & India | FLORTEK INDUSTRIES PVT. LTD.",
+        description: "FLORTEK INDUSTRIES PVT. LTD. is a leading manufacturer of BS EN 124 certified FRP, GRP & BMC manhole covers, drain covers, and gully gratings in Rajkot, Gujarat, India (A15–D400, up to 40T). Anti-theft, rust-proof, factory direct.",
         keywords: "FLORTEK INDUSTRIES PVT. LTD., Flortek FRP Cover, Flortek, FRP Manhole Cover, FRP Manhole Cover Manufacturer, FRP Manhole Cover Manufacturer India, FRP Manhole Cover Manufacturer Gujarat, FRP Manhole Cover Rajkot, FRP Chamber Cover, FRP Drain Cover, FRP Gully Cover, FRP Cable Trench Cover, FRP Drainage Grating, Composite Manhole Cover, GRP Manhole Cover, BMC Manhole Cover, Steel Manhole Cover, Heavy Duty FRP Manhole Cover, D400 Manhole Cover, C250 Manhole Cover, B125 Manhole Cover, A15 Manhole Cover, Simtex frp cover alternative, Everlast composites alternative, Tribeni fiber alternative, KK FRP alternative, BS EN 124 Manhole Cover, 600x600 FRP Cover, 450x450 FRP Cover, 300x300 FRP Cover, 18x18 FRP Cover, 24x24 FRP Cover, Rajkot Shapar Veraval FRP factory, Anti Theft Manhole Cover, Corrosion Resistant Manhole Cover, Made in India"
     },
     "/about": {

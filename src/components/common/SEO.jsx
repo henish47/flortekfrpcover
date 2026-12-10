@@ -15,22 +15,25 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
     const seoDescription = pageMeta.description || propDescription || "FLORTEK INDUSTRIES PVT. LTD. is a premier manufacturer of high-quality FRP and composite manhole covers in Rajkot, Gujarat. Built for heavy-duty infrastructure.";
     const seoKeywords = pageMeta.keywords || propKeywords || "FRP Manhole Cover, BMC Manhole Cover, Steel Manhole Cover, Drainage Grating, Flortek";
 
-    // 2. Generate clean canonical URL (remove trailing slash for consistency)
-    const baseCanonical = canonicalUrl || `${domain}${pathname}`;
-    const cleanUrl = baseCanonical.endsWith('/') && baseCanonical.length > domain.length 
-        ? baseCanonical.slice(0, -1) 
-        : baseCanonical;
+    // 2. Generate clean self-referencing canonical URL:
+    //    - Home: https://www.flortekfrpcover.com/
+    //    - Inner pages & blog posts: https://www.flortekfrpcover.com/<slug> (no trailing slash)
+    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    const rawCanonical = canonicalUrl || `${domain}${normalizedPath}`;
+    const cleanUrl = (rawCanonical === domain || rawCanonical === `${domain}/`)
+        ? `${domain}/`
+        : rawCanonical.replace(/\/+$/, '');
 
-    // 3. Build Schema Graph
+    // 3. Build Single Unified Schema @graph
     const graph = [];
 
     // WebSite Schema
     const websiteSchema = {
         "@type": "WebSite",
         "@id": `${domain}/#website`,
-        "url": domain,
+        "url": `${domain}/`,
         "name": "FLORTEK INDUSTRIES PVT. LTD.",
-        "description": "Manufacturer of high-quality FRP, BMC, & Steel Manhole Covers",
+        "description": "Manufacturer of BS EN 124 certified FRP, BMC, and composite manhole covers, drain covers, and gully gratings in Rajkot, Gujarat, India.",
         "publisher": {
             "@id": `${domain}/#organization`
         },
@@ -51,7 +54,7 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
         "@id": `${domain}/#organization`,
         "name": "FLORTEK INDUSTRIES PVT. LTD.",
         "legalName": "FLORTEK INDUSTRIES PVT. LTD.",
-        "url": domain,
+        "url": `${domain}/`,
         "logo": {
             "@type": "ImageObject",
             "@id": `${domain}/#logo`,
@@ -62,7 +65,7 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
             "@id": `${domain}/#logo`
         },
         "email": "flortekindustries@gmail.com",
-        "telephone": "+91-8000888620",
+        "telephone": ["+91-8000888620", "+91-9724035200"],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Radhe Industrial Zone, Survey No.99/1-2, Plot No.4/37, Veraval Shapar",
@@ -84,13 +87,6 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
             "Saudi Arabia",
             "Worldwide"
         ],
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": "185",
-            "bestRating": "5",
-            "worstRating": "1"
-        },
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "FRP & Composite Infrastructure Products",
@@ -114,8 +110,8 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
         },
         "sameAs": [
             "https://www.youtube.com/@flortekindustries7143",
-            "https://wa.me/919724035200?text=Hello%20Flortek%2C%20I%20visited%20your%20website%20and%20am%20interested%20in%20your%20FRP%20products.%20Please%20provide%20more%20details.",
-            "https://www.instagram.com/flortek_frp_manhole_cover?igsh=bTV6dDkzandraTgy"
+            "https://wa.me/919724035200",
+            "https://www.instagram.com/flortek_frp_manhole_cover"
         ]
     };
     graph.push(organizationSchema);
@@ -126,8 +122,8 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
         "@id": `${domain}/#localbusiness`,
         "name": "FLORTEK INDUSTRIES PVT. LTD.",
         "image": `${domain}/flortek_logo_2.webp`,
-        "url": domain,
-        "telephone": "+91-8000888620",
+        "url": `${domain}/`,
+        "telephone": ["+91-8000888620", "+91-9724035200"],
         "email": "flortekindustries@gmail.com",
         "priceRange": "$$",
         "currenciesAccepted": "INR, USD",
@@ -146,26 +142,35 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
             "latitude": 22.1509449,
             "longitude": 70.7968815
         },
-        "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday"
-            ],
-            "opens": "09:00",
-            "closes": "18:00"
-        }
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday",
+                    "Monday",
+                    "Tuesday"
+                ],
+                "opens": "09:00",
+                "closes": "18:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Wednesday",
+                "opens": "00:00",
+                "closes": "00:00"
+            }
+        ]
     };
     graph.push(localBusinessSchema);
 
     // WebPage Schema
+    const webpageId = cleanUrl.endsWith('/') ? `${cleanUrl}#webpage` : `${cleanUrl}/#webpage`;
     const webpageSchema = {
         "@type": "WebPage",
-        "@id": `${cleanUrl}/#webpage`,
+        "@id": webpageId,
         "url": cleanUrl,
         "name": seoTitle,
         "description": seoDescription,
@@ -337,13 +342,12 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
     const ogImage = `${domain}/flortek_logo_2.webp`;
 
     return (
-        <Helmet>
+        <Helmet prioritizeSeoTags>
             {/* Meta tags */}
             <title>{seoTitle}</title>
             <meta name="description" content={seoDescription} />
             {seoKeywords && <meta name="keywords" content={seoKeywords} />}
             <link rel="canonical" href={cleanUrl} />
-            <link rel="icon" type="image/png" href="/Favicon icon.png" />
             <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
             {/* Local & Geo Targeting for Gujarat & India */}
