@@ -26,7 +26,7 @@ export const lightDutyRect = [
     { outerInch: "24 x 30", outerMm: "600 x 750", innerInch: "20 x 26", innerMm: "500 x 660", price2_5t: 2950.0, price5_0t: 3680.0, qtyBox: 1, weight: 17.0 },
     { outerInch: "18 x 36", outerMm: "450 x 900", innerInch: "14 x 32", innerMm: "350 x 800", price2_5t: 2810.0, price5_0t: 3440.0, qtyBox: 1, weight: 15.5 },
     { outerInch: "24 x 36", outerMm: "600 x 900", innerInch: "20 x 32", innerMm: "500 x 800", price2_5t: 3460.0, price5_0t: 4380.0, qtyBox: 1, weight: 21.0 },
-    { outerInch: "30 x 36", outerMm: "750 x 900", innerInch: "26 x 32", innerMm: "660 x 750", price2_5t: 4320.0, price5_0t: 5350.0, qtyBox: 1, weight: 26.0 },
+    { outerInch: "30 x 36", outerMm: "750 x 900", innerInch: "26 x 30", innerMm: "660 x 750", price2_5t: 4320.0, price5_0t: 5350.0, qtyBox: 1, weight: 26.0 },
     { outerInch: "24 x 42", outerMm: "600 x 1065", innerInch: "18 x 36", innerMm: "450 x 900", price2_5t: 4725.0, price5_0t: 5820.0, qtyBox: 1, weight: 31.0 },
     { outerInch: "31 x 42", outerMm: "785 x 1065", innerInch: "24 x 36", innerMm: "600 x 900", price2_5t: 5995.0, price5_0t: 7530.0, qtyBox: 1, weight: 37.5 }
 ];
@@ -117,4 +117,43 @@ export const gulleyCovers = [
     { duty: "B125 (12.5 T)", shape: "Square", outerMm: "780 x 780", outerInch: "30 x 30", innerMm: "600 x 600", innerInch: "24 x 24", coverMm: "670 x 670", coverInch: "26 x 26", priceCoverOnly: 6100.0, weightCoverOnly: 40.8, priceWithFrame: 7310.0, weightWithFrame: 57.0 },
     { duty: "B125 (12.5 T)", shape: "Rectangle", outerMm: "370 x 770", outerInch: "15 x 30", innerMm: "240 x 640", innerInch: "10 x 25", coverMm: "300 x 700", coverInch: "12 x 27", priceCoverOnly: 2990.0, weightCoverOnly: 13.0, priceWithFrame: 4130.0, weightWithFrame: 22.0 },
     { duty: "B125 (12.5 T)", shape: "Rectangle", outerMm: "580 x 730", outerInch: "23 x 29", innerMm: "450 x 600", innerInch: "18 x 24", coverMm: "510 x 660", coverInch: "20 x 26", priceCoverOnly: 4610.0, weightCoverOnly: 24.0, priceWithFrame: 5800.0, weightWithFrame: 35.0 }
+];
+
+// Heavy Duty Detailed Dimensions (B125, C250 & D400) - includes Frame Height (H) and Cover Size (A x B x T)
+export const heavyDutySquareChart = [
+    { outerInch: "17 x 17", outerMm: "430 x 430", innerInch: "12 x 12", innerMm: "300 x 300", frameHeightMm: "70", coverSizeMm: "350 x 350 x 50", rating: "B125 / C250" },
+    { outerInch: "17 x 17", outerMm: "430 x 430", innerInch: "12 x 12", innerMm: "300 x 300", frameHeightMm: "75", coverSizeMm: "350 x 350 x 50", rating: "D400" },
+    { outerInch: "24 x 24", outerMm: "600 x 600", innerInch: "18 x 18", innerMm: "450 x 450", frameHeightMm: "70", coverSizeMm: "505 x 505 x 50", rating: "B125 / C250" },
+    { outerInch: "24 x 24", outerMm: "600 x 600", innerInch: "18 x 18", innerMm: "450 x 450", frameHeightMm: "70", coverSizeMm: "505 x 505 x 75", rating: "D400" },
+    { outerInch: "30 x 30", outerMm: "760 x 760", innerInch: "24 x 24", innerMm: "600 x 600", frameHeightMm: "70", coverSizeMm: "670 x 670 x 50", rating: "B125 / C250" },
+    { outerInch: "30 x 30", outerMm: "760 x 760", innerInch: "24 x 24", innerMm: "600 x 600", frameHeightMm: "70", coverSizeMm: "670 x 670 x 75", rating: "D400" },
+    { outerInch: "36 x 36", outerMm: "915 x 915", innerInch: "30 x 30", innerMm: "750 x 750", frameHeightMm: "75", coverSizeMm: "820 x 820 x 50", rating: "B125 / C250" },
+    { outerInch: "36 x 36", outerMm: "915 x 915", innerInch: "30 x 30", innerMm: "750 x 750", frameHeightMm: "75", coverSizeMm: "820 x 820 x 70", rating: "D400" },
+    { outerInch: "42 x 42", outerMm: "1070 x 1070", innerInch: "36 x 36", innerMm: "900 x 900", frameHeightMm: "70", coverSizeMm: "965 x 965 x 37", rating: "B125" },
+    { outerInch: "44 x 44", outerMm: "1110 x 1110", innerInch: "36 x 36", innerMm: "900 x 900", frameHeightMm: "90", coverSizeMm: "965 x 965 x 40", rating: "C250 / D400" }
+];
+
+export const heavyDutyRectChart = [
+    { outerInch: "24 x 30", outerMm: "630 x 780", innerInch: "18 x 24", innerMm: "450 x 600", frameHeightMm: "65", coverSizeMm: "515 x 665 x 50", rating: "B125 / C250 / D400" },
+    { outerInch: "24 x 42", outerMm: "630 x 1080", innerInch: "18 x 36", innerMm: "450 x 900", frameHeightMm: "75", coverSizeMm: "515 x 965 x 48", rating: "B125 / C250 / D400" },
+    { outerInch: "30 x 42", outerMm: "780 x 1080", innerInch: "24 x 36", innerMm: "600 x 900", frameHeightMm: "75", coverSizeMm: "665 x 960 x 48", rating: "B125 / C250 / D400" }
+];
+
+export const heavyDutyRoundChart = [
+    { outerInch: "30", outerMm: "780", innerInch: "24", innerMm: "600", frameHeightMm: "65", coverSizeMm: "665 x 50", rating: "B125 / C250" },
+    { outerInch: "30", outerMm: "780", innerInch: "24", innerMm: "600", frameHeightMm: "70", coverSizeMm: "665 x 70", rating: "D400" }
+];
+
+// FRP/GRP Moulded Gratings
+export const mouldedGratingsSpecs = [
+    { thicknessMm: 25, barThicknessMm: "7.0 / 5.0", meshSizeMm: "38 x 38", panelSizeMm: "1220 x 3660" },
+    { thicknessMm: 30, barThicknessMm: "7.0 / 5.0", meshSizeMm: "38 x 38", panelSizeMm: "1220 x 3660" },
+    { thicknessMm: 38, barThicknessMm: "7.0 / 5.0", meshSizeMm: "38 x 38", panelSizeMm: "1220 x 3660" }
+];
+
+export const mouldedGratingCloseRibDimensionsMm = [
+    83, 121, 159, 197, 235, 273, 311, 349, 387, 425,
+    463, 501, 539, 577, 615, 653, 691, 729, 767, 805,
+    843, 881, 919, 957, 995, 1033, 1071, 1109, 1147, 1185,
+    1223
 ];

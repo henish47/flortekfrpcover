@@ -1,32 +1,19 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FileText, ExternalLink, Download } from 'lucide-react';
 import {
     lightDutySquare,
     lightDutyRect,
     lightDutyRound,
+    heavyDutySquareChart,
+    heavyDutyRectChart,
+    heavyDutyRoundChart,
     recessedCovers,
-    gulleyCovers
+    gulleyCovers,
+    mouldedGratingsSpecs,
+    mouldedGratingCloseRibDimensionsMm
 } from '../../data/dimensions';
-
-const heavyDutySquare = [
-    { outerInch: "17 x 17", outerMm: "430 x 430", innerInch: "12 x 12", innerMm: "300 x 300", rating: "B125 / C250 / D400" },
-    { outerInch: "24 x 24", outerMm: "600 x 600", innerInch: "18 x 18", innerMm: "450 x 450", rating: "B125 / C250 / D400" },
-    { outerInch: "30 x 30", outerMm: "760 x 760", innerInch: "24 x 24", innerMm: "600 x 600", rating: "B125 / C250 / D400" },
-    { outerInch: "36 x 36", outerMm: "915 x 915", innerInch: "30 x 30", innerMm: "750 x 750", rating: "B125 / C250 / D400" },
-    { outerInch: "42 x 42", outerMm: "1070 x 1070", innerInch: "36 x 36", innerMm: "900 x 900", rating: "B125" },
-    { outerInch: "44 x 44", outerMm: "1110 x 1110", innerInch: "36 x 36", innerMm: "900 x 900", rating: "C250 / D400" }
-];
-
-const heavyDutyRect = [
-    { outerInch: "24 x 30", outerMm: "630 x 780", innerInch: "18 x 24", innerMm: "450 x 600", rating: "B125 / C250 / D400" },
-    { outerInch: "24 x 42", outerMm: "630 x 1080", innerInch: "18 x 36", innerMm: "450 x 900", rating: "B125 / C250 / D400" },
-    { outerInch: "30 x 42", outerMm: "780 x 1080", innerInch: "24 x 36", innerMm: "600 x 900", rating: "B125 / C250 / D400" }
-];
-
-const heavyDutyRound = [
-    { outerInch: "30", outerMm: "780", innerInch: "24", innerMm: "600", rating: "B125 / C250 / D400" }
-];
 
 const ProductPreviewCard = ({ categoryData }) => {
     return (
@@ -63,10 +50,36 @@ const ProductPreviewCard = ({ categoryData }) => {
     );
 };
 
+const SIZE_CHART_PDFS = {
+    light: { url: '/pdfs/flortek-light-medium-duty-sizes.pdf', fileName: 'flortek-light-medium-duty-sizes.pdf' },
+    heavy: { url: '/pdfs/flortek-heavy-duty-sizes.pdf', fileName: 'flortek-heavy-duty-sizes.pdf' },
+    recessed: { url: '/pdfs/flortek-recessed-cover-sizes.pdf', fileName: 'flortek-recessed-cover-sizes.pdf' },
+    gulley: { url: '/pdfs/flortek-water-gulley-sizes.pdf', fileName: 'flortek-water-gulley-sizes.pdf' },
+    gratings: { url: '/pdfs/flortek-moulded-gratings-sizes.pdf', fileName: 'flortek-moulded-gratings-sizes.pdf' }
+};
+
 const SizeChart = () => {
     const [activeTab, setActiveTab] = useState('light');
     const [subTab, setSubTab] = useState('square'); // 'square', 'rect', 'round'
     const [gulleySubTab, setGulleySubTab] = useState('Pedestrian / Light Duty'); // 'Pedestrian / Light Duty', '2.5 T', '5.0 T', 'B125'
+
+    const getCurrentTableMeta = () => {
+        const shapeLabel = subTab === 'square' ? 'Square' : subTab === 'rect' ? 'Rectangle' : 'Round';
+        const pdf = SIZE_CHART_PDFS[activeTab] || SIZE_CHART_PDFS.light;
+        if (activeTab === 'light') {
+            return { title: `Light & Medium Duty (2.5T & 5.0T)`, subtitle: 'Square, Rectangle & Round Series • All MM & INCH Sizes', countLabel: '31 Sizes PDF', pdf };
+        }
+        if (activeTab === 'heavy') {
+            return { title: `Heavy Duty ${shapeLabel} Series`, subtitle: 'Class B125 / C250 / D400 • Frame, Height (H) & Cover Size', countLabel: 'Complete Heavy Duty PDF', pdf };
+        }
+        if (activeTab === 'recessed') {
+            return { title: 'Recessed Manhole Covers', subtitle: '2.5T & 5.0T • Depths 35 MM & 65 MM', countLabel: '7 Sizes PDF', pdf };
+        }
+        if (activeTab === 'gulley') {
+            return { title: 'Water Gulley Covers', subtitle: 'Pedestrian, 2.5T, 5.0T & Class B125 (12.5T)', countLabel: 'All Duty Sizes PDF', pdf };
+        }
+        return { title: 'FRP / GRP Moulded Gratings', subtitle: 'Panel Size: 1220 X 3660 MM • 31 Close Rib Sizes', countLabel: 'Gratings Specs PDF', pdf };
+    };
 
     const formatSize = (str) => {
         if (!str) return '';
@@ -134,6 +147,7 @@ const SizeChart = () => {
         { id: 'heavy', label: 'Heavy Duty Range' },
         { id: 'recessed', label: 'Recessed Covers' },
         { id: 'gulley', label: 'Water Gulley Covers' },
+        { id: 'gratings', label: 'Moulded Gratings' },
     ];
 
     const shapeTabs = [
@@ -142,26 +156,90 @@ const SizeChart = () => {
         { id: 'round', label: 'Round Shape' },
     ];
 
-    const TableWrapper = ({ children }) => (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-4">
-            <div className="lg:col-span-8 space-y-2">
-                <div className="flex md:hidden items-center justify-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-[#333333]/55 bg-white/50 py-2 px-3 rounded-lg border border-[#D9D9D9]/40 w-fit mx-auto animate-pulse">
-                    <span>Swipe left / right to view dimensions</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="m18 8 4 4-4 4" /><path d="M2 12h20" /><path d="m6 8-4 4 4 4" /></svg>
-                </div>
-                <div className="rounded-3xl overflow-hidden border border-[#D9D9D9] shadow-sm bg-white">
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse min-w-[340px] md:min-w-0">
-                            {children}
-                        </table>
+    const TableWrapper = ({ children }) => {
+        const meta = getCurrentTableMeta();
+        return (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-4">
+                <div className="lg:col-span-8 space-y-3">
+                    {/* Mobile PDF Viewer Card (Opens crisp branded PDF) */}
+                    <div className="md:hidden bg-white rounded-3xl border border-[#D9D9D9] p-5 shadow-sm text-center space-y-4">
+                        <div className="w-12 h-12 rounded-2xl bg-[#1B8036]/10 text-[#1B8036] flex items-center justify-center mx-auto">
+                            <FileText size={22} />
+                        </div>
+                        <div className="space-y-1">
+                            <span className="inline-block text-[10px] font-black uppercase tracking-widest text-[#1B8036] bg-[#1B8036]/10 px-2.5 py-0.5 rounded-full">
+                                {meta.countLabel}
+                            </span>
+                            <h4 className="text-base font-black uppercase text-black tracking-tight">
+                                {meta.title}
+                            </h4>
+                            <p className="text-xs text-[#333333]/80 font-medium leading-relaxed">
+                                {meta.subtitle}
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-1 gap-2.5">
+                            <a
+                                href={meta.pdf.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full h-12 bg-[#1B8036] hover:bg-[#145C27] text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all"
+                            >
+                                <ExternalLink size={15} />
+                                Open Size Chart PDF
+                            </a>
+                            <a
+                                href={meta.pdf.url}
+                                download={meta.pdf.fileName}
+                                className="w-full h-11 bg-[#F5F5F5] hover:bg-[#e9e9e9] text-black border border-[#D9D9D9] rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 active:scale-95 transition-all"
+                            >
+                                <Download size={14} />
+                                Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Desktop Quick PDF Action Bar */}
+                    <div className="hidden md:flex items-center justify-between gap-3 bg-white border border-[#D9D9D9]/80 rounded-2xl px-4 py-2.5">
+                        <span className="text-xs font-bold text-[#333333] flex items-center gap-2">
+                            <FileText size={14} className="text-[#1B8036]" />
+                            Need this table as a printable sheet?
+                        </span>
+                        <div className="flex items-center gap-2">
+                            <a
+                                href={meta.pdf.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-3.5 py-1.5 rounded-lg bg-[#1B8036] hover:bg-[#145C27] text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+                            >
+                                <ExternalLink size={12} />
+                                Open PDF
+                            </a>
+                            <a
+                                href={meta.pdf.url}
+                                download={meta.pdf.fileName}
+                                className="px-3.5 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#e5e5e5] text-black border border-[#D9D9D9] text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+                            >
+                                <Download size={12} />
+                                Download
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Desktop Inline Table (Also kept in DOM for SEO) */}
+                    <div className="hidden md:block rounded-3xl overflow-hidden border border-[#D9D9D9] shadow-sm bg-white">
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse">
+                                {children}
+                            </table>
+                        </div>
                     </div>
                 </div>
+                <div className="lg:col-span-4 w-full">
+                    <ProductPreviewCard categoryData={getCategoryImage()} />
+                </div>
             </div>
-            <div className="lg:col-span-4 w-full">
-                <ProductPreviewCard categoryData={getCategoryImage()} />
-            </div>
-        </div>
-    );
+        );
+    };
 
     return (
         <div className="space-y-10">
@@ -317,48 +395,61 @@ const SizeChart = () => {
                                 <thead>
                                     {/* Desktop Headers */}
                                     <tr className="hidden md:table-row bg-[#1B8036] text-white text-[11px] md:text-xs font-bold uppercase tracking-wider">
-                                        <th className="py-4 px-4 text-center border-r border-white/10" colSpan={2}>Frame Outer Size</th>
-                                        <th className="py-4 px-4 text-center border-r border-white/10" colSpan={2}>Frame Inner Size</th>
-                                        <th className="py-4 px-4 text-center" rowSpan={2}>capacity</th>
+                                        <th className="py-4 px-3 text-center border-r border-white/10" colSpan={2}>Frame Outer Size (F)</th>
+                                        <th className="py-4 px-3 text-center border-r border-white/10" colSpan={2}>Frame Opening (O)</th>
+                                        <th className="py-4 px-3 text-center border-r border-white/10" rowSpan={2}>Frame Height (H)</th>
+                                        <th className="py-4 px-3 text-center border-r border-white/10" rowSpan={2}>Cover Size (A x B x T)</th>
+                                        <th className="py-4 px-3 text-center" rowSpan={2}>Capacity</th>
                                     </tr>
                                     <tr className="hidden md:table-row bg-[#1B8036] text-white text-[10px] md:text-xs font-bold uppercase border-t border-white/10">
-                                        <th className="py-2 px-3 text-center border-r border-white/10">INCH</th>
-                                        <th className="py-2 px-3 text-center border-r border-white/10">MM</th>
-                                        <th className="py-2 px-3 text-center border-r border-white/10">INCH</th>
-                                        <th className="py-2 px-3 text-center">MM</th>
+                                        <th className="py-2 px-2 text-center border-r border-white/10">INCH</th>
+                                        <th className="py-2 px-2 text-center border-r border-white/10">MM</th>
+                                        <th className="py-2 px-2 text-center border-r border-white/10">INCH</th>
+                                        <th className="py-2 px-2 text-center border-r border-white/10">MM</th>
                                     </tr>
                                     {/* Mobile Headers */}
                                     <tr className="md:hidden bg-[#1B8036] text-white text-[10px] font-bold uppercase tracking-wider">
-                                        <th className="py-3 px-2 text-center border-r border-white/10">Outer Size</th>
-                                        <th className="py-3 px-2 text-center border-r border-white/10">Inner Size</th>
-                                        <th className="py-3 px-2 text-center">capacity</th>
+                                        <th className="py-3 px-1.5 text-center border-r border-white/10">Outer (F)</th>
+                                        <th className="py-3 px-1.5 text-center border-r border-white/10">Opening (O)</th>
+                                        <th className="py-3 px-1.5 text-center border-r border-white/10">H / Cover (mm)</th>
+                                        <th className="py-3 px-1.5 text-center">Class</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#D9D9D9]/50 text-xs md:text-sm font-semibold">
-                                    {(subTab === 'square' ? heavyDutySquare : subTab === 'rect' ? heavyDutyRect : heavyDutyRound).map((item, i) => (
+                                <tbody className="divide-y divide-[#D9D9D9]/50 text-xs font-semibold">
+                                    {(subTab === 'square' ? heavyDutySquareChart : subTab === 'rect' ? heavyDutyRectChart : heavyDutyRoundChart).map((item, i) => (
                                         <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[#F5F5F5]/30 hover:bg-[#F5F5F5]/60 transition-colors"}>
                                             {/* Desktop columns */}
-                                            <td className="hidden md:table-cell py-3 px-4 text-center text-[#333333] border-r border-[#D9D9D9]/40">{formatSize(item.outerInch)}</td>
-                                            <td className="hidden md:table-cell py-3 px-4 text-center text-black font-bold border-r border-[#D9D9D9]/40">{formatSize(item.outerMm)}</td>
-                                            <td className="hidden md:table-cell py-3 px-4 text-center text-[#333333] border-r border-[#D9D9D9]/40">{formatSize(item.innerInch)}</td>
-                                            <td className="hidden md:table-cell py-3 px-4 text-center text-black font-bold border-r border-[#D9D9D9]/40">{formatSize(item.innerMm)}</td>
-                                            <td className="hidden md:table-cell py-3 px-4 text-center text-black font-bold">{item.rating}</td>
+                                            <td className="hidden md:table-cell py-3 px-2.5 text-center text-[#333333] border-r border-[#D9D9D9]/40">{formatSize(item.outerInch)}</td>
+                                            <td className="hidden md:table-cell py-3 px-2.5 text-center text-black font-bold border-r border-[#D9D9D9]/40">{formatSize(item.outerMm)}</td>
+                                            <td className="hidden md:table-cell py-3 px-2.5 text-center text-[#333333] border-r border-[#D9D9D9]/40">{formatSize(item.innerInch)}</td>
+                                            <td className="hidden md:table-cell py-3 px-2.5 text-center text-black font-bold border-r border-[#D9D9D9]/40">{formatSize(item.innerMm)}</td>
+                                            <td className="hidden md:table-cell py-3 px-2.5 text-center text-[#333333] border-r border-[#D9D9D9]/40">{item.frameHeightMm} mm</td>
+                                            <td className="hidden md:table-cell py-3 px-2.5 text-center text-black font-bold border-r border-[#D9D9D9]/40 whitespace-nowrap">{formatSize(item.coverSizeMm)} mm</td>
+                                            <td className="hidden md:table-cell py-3 px-2.5 text-center text-black font-bold whitespace-nowrap">{item.rating}</td>
 
                                             {/* Mobile combined Outer Size */}
-                                            <td className="md:hidden py-3 px-2 text-center border-r border-[#D9D9D9]/40 text-black">
-                                                <span className="block text-xs font-bold text-black">{formatSize(item.outerMm)}</span>
+                                            <td className="md:hidden py-3 px-1.5 text-center border-r border-[#D9D9D9]/40 text-black">
+                                                <span className="block text-[11px] font-bold text-black">{formatSize(item.outerMm)}</span>
                                                 <span className="block text-[9px] text-[#555555] font-normal">{formatSize(item.outerInch)}</span>
                                             </td>
                                             {/* Mobile combined Inner Size */}
-                                            <td className="md:hidden py-3 px-2 text-center border-r border-[#D9D9D9]/40 text-black">
-                                                <span className="block text-xs font-bold text-[#333333]">{formatSize(item.innerMm)}</span>
+                                            <td className="md:hidden py-3 px-1.5 text-center border-r border-[#D9D9D9]/40 text-black">
+                                                <span className="block text-[11px] font-bold text-[#333333]">{formatSize(item.innerMm)}</span>
                                                 <span className="block text-[9px] text-[#555555] font-normal">{formatSize(item.innerInch)}</span>
                                             </td>
-                                            <td className="md:hidden py-3 px-2 text-center text-xs font-bold text-[#333333]">{item.rating}</td>
+                                            {/* Mobile Height & Cover */}
+                                            <td className="md:hidden py-3 px-1.5 text-center border-r border-[#D9D9D9]/40 text-black">
+                                                <span className="block text-[10px] font-bold text-black">H: {item.frameHeightMm} mm</span>
+                                                <span className="block text-[9px] text-[#555555] font-normal">{formatSize(item.coverSizeMm)}</span>
+                                            </td>
+                                            <td className="md:hidden py-3 px-1.5 text-center text-[10px] font-bold text-[#333333]">{item.rating}</td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </TableWrapper>
+                            <p className="text-[11px] text-[#333333]/80 font-medium text-center md:text-left">
+                                * T = cover thickness (for round covers, Cover Size indicates diameter X thickness). Frame height (H) and Cover Size (A X B X T) are for reference — confirm with Flortek before ordering.
+                            </p>
                         </div>
                     )}
 
@@ -509,6 +600,164 @@ const SizeChart = () => {
                                     ))}
                                 </tbody>
                             </TableWrapper>
+                        </div>
+                    )}
+
+                    {/* Tab 5: FRP/GRP Moulded Gratings */}
+                    {activeTab === 'gratings' && (
+                        <div className="space-y-6">
+                            <div className="text-center md:text-left md:flex md:justify-between md:items-end">
+                                <div>
+                                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#333333]/60">Industrial Flooring & Platforms</span>
+                                    <h3 className="text-2xl font-black uppercase text-black">FRP / GRP Moulded Gratings</h3>
+                                </div>
+                                <p className="text-xs text-[#333333]/80 font-bold uppercase mt-2 md:mt-0 bg-[#F5F5F5] px-3 py-1 rounded-lg border border-[#D9D9D9]/50 w-fit mx-auto md:mx-0">
+                                    Panel Size: 1220 X 3660 MM
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-4">
+                                <div className="lg:col-span-8 space-y-6">
+                                    {/* Mobile PDF Viewer Card (Opens crisp branded PDF) */}
+                                    <div className="md:hidden bg-white rounded-3xl border border-[#D9D9D9] p-5 shadow-sm text-center space-y-4">
+                                        <div className="w-12 h-12 rounded-2xl bg-[#1B8036]/10 text-[#1B8036] flex items-center justify-center mx-auto">
+                                            <FileText size={22} />
+                                        </div>
+                                        <div className="space-y-1">
+                                            <span className="inline-block text-[10px] font-black uppercase tracking-widest text-[#1B8036] bg-[#1B8036]/10 px-2.5 py-0.5 rounded-full">
+                                                3 Thicknesses • 31 Close Rib Sizes
+                                            </span>
+                                            <h4 className="text-base font-black uppercase text-black tracking-tight">
+                                                FRP / GRP Moulded Gratings
+                                            </h4>
+                                            <p className="text-xs text-[#333333]/80 font-medium leading-relaxed">
+                                                Panel Size: 1220 X 3660 MM • Mesh 38 X 38 MM
+                                            </p>
+                                        </div>
+                                        <div className="grid grid-cols-1 gap-2.5">
+                                            <a
+                                                href={SIZE_CHART_PDFS.gratings.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="w-full h-12 bg-[#1B8036] hover:bg-[#145C27] text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all"
+                                            >
+                                                <ExternalLink size={15} />
+                                                Open Size Chart PDF
+                                            </a>
+                                            <a
+                                                href={SIZE_CHART_PDFS.gratings.url}
+                                                download={SIZE_CHART_PDFS.gratings.fileName}
+                                                className="w-full h-11 bg-[#F5F5F5] hover:bg-[#e9e9e9] text-black border border-[#D9D9D9] rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 active:scale-95 transition-all"
+                                            >
+                                                <Download size={14} />
+                                                Download PDF
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    {/* Desktop Quick PDF Action Bar */}
+                                    <div className="hidden md:flex items-center justify-between gap-3 bg-white border border-[#D9D9D9]/80 rounded-2xl px-4 py-2.5">
+                                        <span className="text-xs font-bold text-[#333333] flex items-center gap-2">
+                                            <FileText size={14} className="text-[#1B8036]" />
+                                            Need this table as a printable sheet?
+                                        </span>
+                                        <div className="flex items-center gap-2">
+                                            <a
+                                                href={SIZE_CHART_PDFS.gratings.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="px-3.5 py-1.5 rounded-lg bg-[#1B8036] hover:bg-[#145C27] text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+                                            >
+                                                <ExternalLink size={12} />
+                                                Open PDF
+                                            </a>
+                                            <a
+                                                href={SIZE_CHART_PDFS.gratings.url}
+                                                download={SIZE_CHART_PDFS.gratings.fileName}
+                                                className="px-3.5 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#e5e5e5] text-black border border-[#D9D9D9] text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors"
+                                            >
+                                                <Download size={12} />
+                                                Download
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    {/* Desktop Standard Panel Specifications Table */}
+                                    <div className="hidden md:block rounded-3xl overflow-hidden border border-[#D9D9D9] shadow-sm bg-white">
+                                        <div className="overflow-x-auto">
+                                            <table className="w-full text-left border-collapse">
+                                                <thead>
+                                                    <tr className="bg-[#1B8036] text-white text-[10px] md:text-xs font-bold uppercase tracking-wider">
+                                                        <th className="py-4 px-3 text-center border-r border-white/10">Thickness (MM)</th>
+                                                        <th className="py-4 px-3 text-center border-r border-white/10">Bar Thickness (Top/Bottom)</th>
+                                                        <th className="py-4 px-3 text-center border-r border-white/10">Mesh Size (MM)</th>
+                                                        <th className="py-4 px-3 text-center">Panel Size (MM)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-[#D9D9D9]/50 text-xs md:text-sm font-semibold">
+                                                    {mouldedGratingsSpecs.map((item, i) => (
+                                                        <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[#F5F5F5]/30 hover:bg-[#F5F5F5]/60 transition-colors"}>
+                                                            <td className="py-3.5 px-3 text-center text-black font-bold border-r border-[#D9D9D9]/40">{item.thicknessMm} mm</td>
+                                                            <td className="py-3.5 px-3 text-center text-[#333333] border-r border-[#D9D9D9]/40">{item.barThicknessMm} mm</td>
+                                                            <td className="py-3.5 px-3 text-center text-black font-bold border-r border-[#D9D9D9]/40">{formatSize(item.meshSizeMm)}</td>
+                                                            <td className="py-3.5 px-3 text-center text-black font-bold">{formatSize(item.panelSizeMm)}</td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    {/* Desktop Close Rib Available Dimensions */}
+                                    <div className="hidden md:block rounded-3xl overflow-hidden border border-[#D9D9D9] shadow-sm bg-white p-5 sm:p-6 space-y-4">
+                                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#D9D9D9]/50 pb-3">
+                                            <h4 className="text-sm font-black uppercase text-black tracking-tight">
+                                                Available Dimensions in Close Rib (MM)
+                                            </h4>
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#1B8036] bg-[#1B8036]/10 px-2.5 py-1 rounded-lg w-fit">
+                                                38 mm Pitch Series
+                                            </span>
+                                        </div>
+                                        <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2">
+                                            {mouldedGratingCloseRibDimensionsMm.map((dim) => (
+                                                <div
+                                                    key={dim}
+                                                    className="py-2 px-1 text-center rounded-xl border border-[#D9D9D9]/70 bg-[#F5F5F5]/50 text-xs font-bold text-black"
+                                                >
+                                                    {dim}
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <p className="text-xs text-[#333333] font-semibold pt-1">
+                                            * Custom Dimensions Available On Request
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Key Features & Quote Card */}
+                                <div className="lg:col-span-4 w-full">
+                                    <div className="bg-white rounded-3xl border border-[#D9D9D9] p-6 hover:shadow-lg transition-all duration-500 flex flex-col text-left lg:sticky lg:top-28 w-full space-y-5">
+                                        <span className="text-[9px] font-black uppercase tracking-[0.15em] text-[#333333]/60 block">
+                                            Technical Highlights
+                                        </span>
+                                        <h4 className="text-base font-black uppercase text-black tracking-tight">
+                                            Why FRP / GRP Gratings?
+                                        </h4>
+                                        <ul className="space-y-2.5 text-xs text-[#333333] font-medium">
+                                            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#1B8036] mt-1.5 shrink-0" /><span>Corrosion &amp; chemical resistant for hostile industrial plants</span></li>
+                                            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#1B8036] mt-1.5 shrink-0" /><span>4x lighter than steel, easy to cut and install without welding</span></li>
+                                            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#1B8036] mt-1.5 shrink-0" /><span>Non-conductive, fire retardant, and inbuilt UV resistance</span></li>
+                                            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#1B8036] mt-1.5 shrink-0" /><span>High impact &amp; fatigue strength, maintenance-free life</span></li>
+                                        </ul>
+                                        <Link
+                                            to="/contact"
+                                            className="w-full h-11 bg-[#1B8036] text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#333333] transition-colors flex items-center justify-center gap-1.5 shadow-sm outline-none active:scale-95"
+                                        >
+                                            Request Custom Size
+                                        </Link>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     )}
                 </motion.div>
