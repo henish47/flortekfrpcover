@@ -1,19 +1,42 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, CheckCircle, Loader } from 'lucide-react';
+import { X, Send, CheckCircle, Loader, Package, MessageCircle } from 'lucide-react';
 import Button from '../common/Button';
 
-const InquiryModal = ({ isOpen, onClose }) => {
+const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
     const [status, setStatus] = useState('idle'); // idle, submitting, success
+    const [requirementText, setRequirementText] = useState('');
+
+    useEffect(() => {
+        if (isOpen) {
+            if (prefill?.productName) {
+                const lines = [
+                    `Product: ${prefill.productName}`,
+                    prefill.size ? `Size: ${prefill.size}` : '',
+                    prefill.loadClass ? `Load Capacity: ${prefill.loadClass}` : '',
+                    'Quantity: '
+                ].filter(Boolean);
+                setRequirementText(lines.join('\n'));
+            } else {
+                setRequirementText('');
+            }
+        }
+    }, [isOpen, prefill]);
+
+    const whatsappMessage = encodeURIComponent(
+        prefill?.productName
+            ? `Hello Flortek, I would like a quote for:\nProduct: ${prefill.productName}${prefill.size ? `\nSize: ${prefill.size}` : ''}${prefill.loadClass ? `\nLoad Capacity: ${prefill.loadClass}` : ''}`
+            : 'Hello Flortek, I visited your website and I am interested in your FRP products. Please provide more details.'
+    );
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        
+
         const form = e.target;
         const name = form.elements.name.value.trim();
         const phone = form.elements.phone.value.trim();
         const email = form.elements.email.value.trim();
-        const requirement = form.elements.requirement.value.trim();
+        const requirement = requirementText.trim();
 
         if (status === 'submitting') return;
 
@@ -38,10 +61,16 @@ const InquiryModal = ({ isOpen, onClose }) => {
         setStatus('submitting');
 
         const formData = new FormData(form);
+        formData.set("requirement", requirement);
         formData.append("access_key", "448d2ed5-cd76-47be-b441-3b9e6279a06c");
-        formData.append("subject", "New Quote Request | FLORTEK INDUSTRIES PVT. LTD.");
+        formData.append(
+            "subject",
+            prefill?.productName
+                ? `Quote Request: ${prefill.productName} | FLORTEK INDUSTRIES PVT. LTD.`
+                : "New Quote Request | FLORTEK INDUSTRIES PVT. LTD."
+        );
         formData.append("from_name", "FLORTEK Industries PVT LTD");
-        formData.append("message", requirement); // Prominent message field for Web3Forms
+        formData.append("message", requirement);
 
         try {
             const response = await fetch("https://api.web3forms.com/submit", {
@@ -54,6 +83,7 @@ const InquiryModal = ({ isOpen, onClose }) => {
             if (response.ok && data.success) {
                 setStatus('success');
                 form.reset();
+                setRequirementText('');
                 setTimeout(() => {
                     onClose();
                     setStatus('idle');
@@ -87,12 +117,12 @@ const InquiryModal = ({ isOpen, onClose }) => {
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                        className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden"
+                        className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"
                     >
                         {/* Header */}
                         <div className="px-6 py-4 border-b border-[#0B1B3D]/10 flex justify-between items-center bg-[#FFC700]">
                             <h3 className="text-xl font-black text-[#0B1B3D]">Get a Quote</h3>
-                            <button onClick={onClose} className="p-2 hover:bg-[#E6B200] rounded-full transition-colors text-[#0B1B3D]">
+                            <button onClick={onClose} className="p-2 hover:bg-[#E6B200] rounded-full transition-colors text-[#0B1B3D]" aria-label="Close quote modal">
                                 <X size={20} />
                             </button>
                         </div>
@@ -110,7 +140,19 @@ const InquiryModal = ({ isOpen, onClose }) => {
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit} className="space-y-4">
-                                    <div className="grid grid-cols-2 gap-4">
+                                    {prefill?.productName && (
+                                        <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#EFF8F1] border border-[#1B8036]/25">
+                                            <Package size={16} className="text-[#1B8036] shrink-0 mt-0.5" />
+                                            <div className="text-xs min-w-0">
+                                                <p className="font-black text-[#111812] truncate">{prefill.productName}</p>
+                                                <p className="text-[#3A473C] font-semibold mt-0.5">
+                                                    {[prefill.size, prefill.loadClass].filter(Boolean).join(' • ')}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
                                             <label className="block text-xs font-bold uppercase tracking-wider text-black mb-1">Name</label>
                                             <input required name="name" type="text" className="w-full px-4 py-2.5 rounded-xl border border-[#D9D9D9] focus:border-[#1B8036] focus:ring-1 focus:ring-[#1B8036] outline-none transition-all text-black font-medium" placeholder="John Doe" />
@@ -146,24 +188,43 @@ const InquiryModal = ({ isOpen, onClose }) => {
                                     </div>
                                     <div>
                                         <label className="block text-xs font-bold uppercase tracking-wider text-black mb-1">Requirement</label>
-                                        <textarea required name="requirement" rows="3" className="w-full px-4 py-2.5 rounded-xl border border-[#D9D9D9] focus:border-[#1B8036] focus:ring-1 focus:ring-[#1B8036] outline-none transition-all text-black font-medium" placeholder="Describe your requirement..."></textarea>
+                                        <textarea
+                                            required
+                                            name="requirement"
+                                            rows="4"
+                                            value={requirementText}
+                                            onChange={(e) => setRequirementText(e.target.value)}
+                                            className="w-full px-4 py-2.5 rounded-xl border border-[#D9D9D9] focus:border-[#1B8036] focus:ring-1 focus:ring-[#1B8036] outline-none transition-all text-black font-medium text-sm"
+                                            placeholder="Describe your requirement..."
+                                        />
                                     </div>
-                                    <Button
-                                        type="submit"
-                                        disabled={status === 'submitting'}
-                                        variant="primary"
-                                        className="w-full justify-center mt-2 font-black uppercase tracking-wider text-xs py-3.5"
-                                    >
-                                        {status === 'submitting' ? (
-                                            <>
-                                                <Loader size={18} className="animate-spin mr-2" /> Submitting...
-                                            </>
-                                        ) : (
-                                            <>
-                                                Send Request <Send size={18} className="ml-2" />
-                                            </>
-                                        )}
-                                    </Button>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                                        <Button
+                                            type="submit"
+                                            disabled={status === 'submitting'}
+                                            variant="primary"
+                                            className="w-full justify-center font-black uppercase tracking-wider text-xs py-3.5"
+                                        >
+                                            {status === 'submitting' ? (
+                                                <>
+                                                    <Loader size={16} className="animate-spin mr-2" /> Submitting...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    Send Request <Send size={16} className="ml-2" />
+                                                </>
+                                            )}
+                                        </Button>
+                                        <a
+                                            href={`https://wa.me/918000888620?text=${whatsappMessage}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-black uppercase tracking-wider text-xs py-3.5 transition-colors shadow-sm"
+                                        >
+                                            <MessageCircle size={16} />
+                                            WhatsApp Quote
+                                        </a>
+                                    </div>
                                 </form>
                             )}
                         </div>

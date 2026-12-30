@@ -38,6 +38,9 @@ const lazyPages = {
   PriceGuide: React.lazy(() => import('./pages/blog/PriceGuide')),
   HeavyDutyFeatures: React.lazy(() => import('./pages/blog/HeavyDutyFeatures')),
   ReplacingCastIron: React.lazy(() => import('./pages/blog/ReplacingCastIron')),
+  LoadClassesGuide: React.lazy(() => import('./pages/blog/LoadClassesGuide')),
+  SizeSelectionGuide: React.lazy(() => import('./pages/blog/SizeSelectionGuide')),
+  FRPvsRCCCovers: React.lazy(() => import('./pages/blog/FRPvsRCCCovers')),
 };
 
 // Scroll to top on route change
@@ -110,6 +113,9 @@ const AppContent = ({ isSSR = false, pages = lazyPages }) => {
       <Route path="/blog/frp-cover-price-guide-india" element={<P.PriceGuide />} />
       <Route path="/blog/heavy-duty-frp-covers-features-applications" element={<P.HeavyDutyFeatures />} />
       <Route path="/blog/why-frp-covers-replacing-cast-iron" element={<P.ReplacingCastIron />} />
+      <Route path="/blog/b125-vs-c250-vs-d400-load-classes" element={<P.LoadClassesGuide />} />
+      <Route path="/blog/frp-manhole-cover-size-selection-guide" element={<P.SizeSelectionGuide />} />
+      <Route path="/blog/frp-vs-rcc-manhole-covers" element={<P.FRPvsRCCCovers />} />
 
       <Route path="*" element={<P.Home />} />
     </Routes>

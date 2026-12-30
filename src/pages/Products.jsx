@@ -1,9 +1,36 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, Loader2, SlidersHorizontal, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+    Search,
+    X,
+    SlidersHorizontal,
+    RotateCcw,
+    ChevronLeft,
+    ChevronRight,
+    FileText,
+    Box
+} from 'lucide-react';
 import { useSearchParams, Link } from 'react-router-dom';
 import SEO from '../components/common/SEO';
 import { useModal } from '../context/ModalContext';
+
+const ProductCardSkeleton = () => (
+    <div className="bg-white rounded-2xl border border-[#DCE2DC] overflow-hidden h-full flex flex-col animate-pulse">
+        <div className="aspect-square bg-[#EEF2EE] relative">
+            <div className="absolute top-3 left-3 h-5 w-16 bg-[#DDE4DD] rounded-md" />
+        </div>
+        <div className="p-4 space-y-3 flex-grow flex flex-col">
+            <div className="h-3 w-20 bg-[#E6ECE7] rounded" />
+            <div className="h-4 w-4/5 bg-[#DDE4DD] rounded" />
+            <div className="space-y-2 pt-2">
+                <div className="h-3 w-full bg-[#EEF2EE] rounded" />
+                <div className="h-3 w-full bg-[#EEF2EE] rounded" />
+                <div className="h-3 w-2/3 bg-[#EEF2EE] rounded" />
+            </div>
+            <div className="h-10 w-full bg-[#DDE4DD] rounded-xl mt-auto" />
+        </div>
+    </div>
+);
 
 const ProductCard = ({ product, onZoom, onQuote }) => {
     const images = product.images?.length ? product.images : (product.imageUrl ? [product.imageUrl] : []);
@@ -14,6 +41,8 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
 
     const badgeLabel = product.badge || `${product.loadClass.split(' ')[0]} ${product.loadClass.includes('Ton') ? 'Ton' : ''}`.trim();
     const specLoadLabel = product.badge || `${product.loadClass.split(' ')[0]} ${product.loadClass.includes('Ton') ? 'T' : ''}`.trim();
+    const primaryInch = product.dimensions.split('/')[0].trim();
+    const secondaryMmMatch = product.dimensions.split('/')[1]?.trim();
 
     const handlePrev = (e) => {
         e.stopPropagation();
@@ -26,13 +55,13 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
     };
 
     return (
-        <div 
-            className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D9D9D9] hover:border-[#1B8036] hover:shadow-lg transition-all duration-500 h-full flex flex-col group relative"
+        <div
+            className="bg-white rounded-2xl overflow-hidden border border-[#DCE2DC] hover:border-[#1B8036] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col group relative"
         >
             {/* Image container */}
-            <div 
+            <div
                 onClick={() => hasImage && onZoom(images, activeImgIdx)}
-                className={`relative aspect-square overflow-hidden bg-[#F5F5F5] flex items-center justify-center p-3 sm:p-6 group-hover:bg-[#F2F2F2] transition-colors duration-500 ${hasImage ? 'cursor-zoom-in' : 'cursor-default'}`}
+                className={`relative aspect-square overflow-hidden bg-[#F7F9F7] flex items-center justify-center p-4 sm:p-5 group-hover:bg-[#F1F6F2] transition-colors duration-300 border-b border-[#EEF2EE] ${hasImage ? 'cursor-zoom-in' : 'cursor-default'}`}
             >
                 {hasImage ? (
                     <>
@@ -42,17 +71,17 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                             title={`${product.title} - Flortek Composite FRP Cover`}
                             loading="lazy"
                             decoding="async"
-                            className="w-[85%] h-[85%] object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
+                            className="w-[88%] h-[88%] object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
                         />
-                        <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                        <span className={`absolute ${hasCarousel ? 'bottom-8' : 'bottom-3'} right-3 bg-black/75 text-white text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}>
+                        <div className="absolute inset-0 bg-black/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                        <span className={`absolute ${hasCarousel ? 'bottom-9' : 'bottom-3'} right-3 bg-[#111812]/80 text-white text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}>
                             Zoom
                         </span>
 
                         {hasCarousel && (
                             <>
                                 {/* Photo Counter Badge */}
-                                <span className="absolute top-3 right-3 bg-black/75 text-white text-[8px] sm:text-[9px] font-black px-2 py-0.5 rounded-full shadow-sm z-10 pointer-events-none">
+                                <span className="absolute top-3 right-3 bg-[#111812]/80 text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-xs z-10 pointer-events-none">
                                     {activeImgIdx + 1} / {images.length}
                                 </span>
 
@@ -61,7 +90,7 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                                     type="button"
                                     onClick={handlePrev}
                                     aria-label="Previous product photo"
-                                    className="absolute left-1.5 sm:left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 hover:bg-[#1B8036] text-black hover:text-white border border-[#D9D9D9] shadow-sm flex items-center justify-center transition-all z-10 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 active:scale-95"
+                                    className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 hover:bg-[#1B8036] text-[#111812] hover:text-white border border-[#DCE2DC] shadow-sm flex items-center justify-center transition-all z-10 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 active:scale-95"
                                 >
                                     <ChevronLeft size={14} />
                                 </button>
@@ -69,7 +98,7 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                                     type="button"
                                     onClick={handleNext}
                                     aria-label="Next product photo"
-                                    className="absolute right-1.5 sm:right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 hover:bg-[#1B8036] text-black hover:text-white border border-[#D9D9D9] shadow-sm flex items-center justify-center transition-all z-10 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 active:scale-95"
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 hover:bg-[#1B8036] text-[#111812] hover:text-white border border-[#DCE2DC] shadow-sm flex items-center justify-center transition-all z-10 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 active:scale-95"
                                 >
                                     <ChevronRight size={14} />
                                 </button>
@@ -77,7 +106,7 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                                 {/* Carousel Dots */}
                                 <div
                                     onClick={(e) => e.stopPropagation()}
-                                    className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-white/85 backdrop-blur-xs px-2 py-1 rounded-full border border-[#D9D9D9]/80 shadow-xs z-10"
+                                    className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-white/90 backdrop-blur-xs px-2 py-1 rounded-full border border-[#DCE2DC] shadow-xs z-10"
                                 >
                                     {images.map((_, idx) => (
                                         <button
@@ -96,75 +125,84 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                         )}
                     </>
                 ) : (
-                    <div className="w-[85%] h-[85%] rounded-xl border-2 border-dashed border-[#D9D9D9] bg-white/70 flex flex-col items-center justify-center p-3 text-center">
-                        <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#1B8036] mb-1">
+                    <div className="w-[86%] h-[86%] rounded-xl border-2 border-dashed border-[#D2DCD3] bg-white/80 flex flex-col items-center justify-center p-3 text-center">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#1B8036] mb-1">
                             {product.shape}
                         </span>
-                        <span className="text-xs sm:text-sm font-black text-black leading-tight">
-                            {product.dimensions.split('/')[0].trim()}
+                        <span className="text-xs sm:text-sm font-black text-[#111812] leading-tight">
+                            {primaryInch}
                         </span>
-                        {product.dimensions.includes('/') && (
-                            <span className="text-[10px] font-semibold text-[#555555] mt-0.5">
-                                {product.dimensions.split('/')[1].trim()}
+                        {secondaryMmMatch && (
+                            <span className="text-[10px] font-semibold text-[#556358] mt-0.5">
+                                {secondaryMmMatch}
                             </span>
                         )}
-                        <span className="mt-2.5 px-2 py-0.5 rounded bg-[#F5F5F5] border border-[#D9D9D9] text-[8px] sm:text-[9px] font-bold uppercase tracking-widest text-[#333333]/70">
+                        <span className="mt-2.5 px-2.5 py-0.5 rounded-full bg-[#EEF3EE] border border-[#D4DDD5] text-[8px] font-black uppercase tracking-widest text-[#3A473C]">
                             Photo Coming Soon
                         </span>
                     </div>
                 )}
-                
-                {/* Load class badge on image */}
-                <span className="absolute top-3 left-3 bg-[#1B8036] text-white text-[8px] sm:text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-sm">
+
+                {/* Load class badge on top-left */}
+                <span className="absolute top-3 left-3 bg-[#1B8036] text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shadow-xs">
                     {badgeLabel}
                 </span>
             </div>
-            
+
             {/* Metadata container */}
-            <div className="p-3 sm:p-5 flex-grow flex flex-col justify-between">
+            <div className="p-4 flex-grow flex flex-col justify-between">
                 <div>
-                    <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-black block mb-0.5">
+                    <span className="text-[9px] font-black uppercase tracking-[0.14em] text-[#556358] block mb-1">
                         {product.category}
                     </span>
-                    <h3 className="text-xs sm:text-sm font-black uppercase text-black mb-2 line-clamp-2 leading-tight min-h-[2rem]">
+                    <h3 className="text-[13px] sm:text-sm font-black uppercase text-[#111812] mb-3 line-clamp-2 leading-snug min-h-[2.35rem]">
                         {product.title}
                     </h3>
-                    
+
                     {/* Specs list */}
-                    <div className="space-y-1 text-[10px] sm:text-xs text-black font-medium mb-3 sm:mb-5">
-                        <div className="flex justify-between border-b border-[#F5F5F5] pb-1">
-                            <span className="text-black font-semibold">Shape:</span>
-                            <span className="font-bold text-black">{product.shape}</span>
+                    <div className="space-y-1.5 text-[11px] mb-4">
+                        <div className="flex justify-between items-center border-b border-[#EEF2EE] pb-1.5 gap-2">
+                            <span className="text-[#556358] font-semibold shrink-0">Shape :</span>
+                            <span className="font-bold text-[#111812] text-right truncate">{product.shape}</span>
                         </div>
-                        <div className="flex justify-between border-b border-[#F5F5F5] pb-1">
-                            <span className="text-black font-semibold">Size:</span>
-                            <span className="font-bold text-black truncate max-w-[70px] sm:max-w-none" title={product.dimensions}>{product.dimensions.split('/')[0].trim()}</span>
+                        <div className="flex justify-between items-center border-b border-[#EEF2EE] pb-1.5 gap-2">
+                            <span className="text-[#556358] font-semibold shrink-0">Size :</span>
+                            <span className="font-bold text-[#111812] text-right truncate" title={product.dimensions}>
+                                {primaryInch}
+                            </span>
                         </div>
-                        <div className="flex justify-between">
-                            <span className="text-black font-semibold">Load capacity :</span>
-                            <span className="font-bold text-black text-[9px] sm:text-[10px] truncate max-w-[65px] sm:max-w-none" title={product.loadClass}>{specLoadLabel}</span>
+                        <div className="flex justify-between items-center gap-2">
+                            <span className="text-[#556358] font-semibold shrink-0">Load Capacity :</span>
+                            <span className="font-extrabold text-[#111812] text-right truncate" title={product.loadClass}>
+                                {specLoadLabel}
+                            </span>
                         </div>
                     </div>
                 </div>
-                
+
                 {/* Quote Button */}
                 <button
+                    type="button"
                     onClick={onQuote}
-                    className="w-full h-9 sm:h-11 bg-[#1B8036] text-white rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-wider hover:bg-[#145C27] transition-colors mt-auto flex items-center justify-center gap-1.5 shadow-sm outline-none active:scale-95 border border-[#1B8036]"
+                    className="w-full h-11 bg-[#1B8036] hover:bg-[#145C27] text-white rounded-xl text-[11px] font-black uppercase tracking-wider transition-all mt-auto flex items-center justify-center gap-2 shadow-xs outline-none active:scale-95 cursor-pointer"
                 >
+                    <FileText size={14} />
                     Get Quote
                 </button>
             </div>
         </div>
     );
-};const Products = () => {
+};
+
+const Products = () => {
     const [searchParams] = useSearchParams();
     const querySearch = searchParams.get("search") || "";
     const [searchTerm, setSearchTerm] = useState(querySearch);
-    const [activeCategory, setActiveCategory] = useState(querySearch ? "All Products" : "All Products");
+    const [activeCategory, setActiveCategory] = useState("All Products");
     const [shapeFilter, setShapeFilter] = useState("All");
     const [loadFilter, setLoadFilter] = useState("All");
-    const [photoFilter, setPhotoFilter] = useState("photos-first"); // 'photos-first' | 'with-photos' | 'size-asc'
+    const [sizeFilter, setSizeFilter] = useState("All");
+    const [photoFilter, setPhotoFilter] = useState("photos-first"); // 'photos-first' | 'with-photos' | 'size-asc' | 'size-desc'
     const [isLoading, setIsLoading] = useState(true);
     const [lightbox, setLightbox] = useState(null); // { images: string[], index: number, title: string }
     const { openModal } = useModal();
@@ -1141,11 +1179,26 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
         return match ? parseInt(match[1], 10) : 9999;
     };
 
+    const sizeOptions = useMemo(() => {
+        const set = new Set();
+        productsData.forEach((p) => {
+            const label = p.dimensions.split('/')[0].trim();
+            if (label) set.add(label);
+        });
+        return Array.from(set).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    }, []);
+
+    const matchesSizeFilter = (product, sizeVal) => {
+        if (sizeVal === "All") return true;
+        return product.dimensions.split('/')[0].trim() === sizeVal;
+    };
+
     const filteredProducts = useMemo(() => {
         const list = productsData.filter((product) => {
             if (!matchesCategoryGroup(product, activeCategory)) return false;
             if (!matchesShapeFilter(product, shapeFilter)) return false;
             if (!matchesLoadFilter(product, loadFilter)) return false;
+            if (!matchesSizeFilter(product, sizeFilter)) return false;
             if (photoFilter === "with-photos" && !product.imageUrl && !product.images?.length) return false;
             return matchesSearchQuery(product, searchTerm);
         });
@@ -1166,9 +1219,12 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
             if (photoFilter === "size-asc") {
                 return extractPrimaryMm(a.dimensions) - extractPrimaryMm(b.dimensions);
             }
+            if (photoFilter === "size-desc") {
+                return extractPrimaryMm(b.dimensions) - extractPrimaryMm(a.dimensions);
+            }
             return a.id - b.id;
         });
-    }, [activeCategory, shapeFilter, loadFilter, photoFilter, searchTerm]);
+    }, [activeCategory, shapeFilter, loadFilter, sizeFilter, photoFilter, searchTerm]);
 
     // Count matches across all categories when user searches inside a specific category tab
     const globalSearchCount = useMemo(() => {
@@ -1177,9 +1233,10 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
             (product) =>
                 matchesShapeFilter(product, shapeFilter) &&
                 matchesLoadFilter(product, loadFilter) &&
+                matchesSizeFilter(product, sizeFilter) &&
                 matchesSearchQuery(product, searchTerm)
         ).length;
-    }, [searchTerm, activeCategory, shapeFilter, loadFilter]);
+    }, [searchTerm, activeCategory, shapeFilter, loadFilter, sizeFilter]);
 
     const categoryCounts = useMemo(() => {
         const categories = ["All Products", "Manhole Covers", "Heavy Duty", "Recessed Covers", "Gulley Covers", "Moulded Gratings"];
@@ -1194,6 +1251,7 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
         activeCategory !== "All Products" ||
         shapeFilter !== "All" ||
         loadFilter !== "All" ||
+        sizeFilter !== "All" ||
         photoFilter !== "photos-first" ||
         searchTerm.trim() !== "";
 
@@ -1201,6 +1259,7 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
         setActiveCategory("All Products");
         setShapeFilter("All");
         setLoadFilter("All");
+        setSizeFilter("All");
         setPhotoFilter("photos-first");
         setSearchTerm("");
     };
@@ -1349,7 +1408,7 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
     };
 
     return (
-        <div className="bg-white min-h-screen font-sans">
+        <div className="bg-[#F7F9F7] min-h-screen font-sans overflow-x-hidden">
             <SEO
                 title="FRP Manhole Cover Catalogue & Price List | All Sizes | FLORTEK"
                 description="Explore FLORTEK INDUSTRIES' full catalog of FRP, SMC, and GRP manhole covers, recessed drain covers, and water gully gratings. Certified to EN 124 load classes."
@@ -1358,124 +1417,131 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                 canonicalUrl="https://www.flortekfrpcover.com/products"
             />
 
-            {/* --- SLIM & MODERN PAGE HEADER --- */}
-            <div className="bg-white border-b border-[#D9D9D9]/50 pt-10 pb-8 px-6 md:px-8">
-                <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-                    <div>
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#333333]/60 mb-2 block">
-                            Product Index
+            {/* --- COMPACT INDUSTRIAL HERO BANNER (Matches UI Reference) --- */}
+            <div className="relative bg-gradient-to-r from-white via-[#F9FBF9] to-[#EDF2ED] border-b border-[#DCE2DC] overflow-hidden">
+                {/* Top Green + Yellow brand accent bar */}
+                <div className="h-1.5 w-full flex">
+                    <div className="h-full w-3/4 bg-[#1B8036]" />
+                    <div className="h-full w-1/4 bg-[#FFC700]" />
+                </div>
+
+                {/* Right diagonal accent & original product cover photo */}
+                <div className="hidden md:block pointer-events-none select-none absolute right-0 top-0 bottom-0 w-[44%] lg:w-[40%] overflow-hidden">
+                    <div className="absolute -left-8 -top-10 -bottom-10 w-10 bg-[#FFC700] skew-x-[-22deg] shadow-sm" />
+                    <div className="absolute left-0 -top-10 -bottom-10 w-6 bg-[#1B8036] skew-x-[-22deg]" />
+                    <img
+                        src="/images/FRP 600x600 BS En 124_D400 GRAY.png"
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute right-0 -bottom-10 w-[85%] max-w-[440px] object-contain rotate-[-12deg] mix-blend-multiply opacity-90"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-transparent to-transparent" />
+                </div>
+
+                <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45 }}
+                        className="max-w-xl"
+                    >
+                        <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.22em] text-[#556358] block mb-1.5">
+                            Product Catalog
                         </span>
-                        <h1 className="text-3xl md:text-5xl font-black text-black uppercase tracking-tight leading-none mb-3">
+                        <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-[#111812] uppercase tracking-tight leading-none">
                             Engineered Designs
                         </h1>
-                        <p className="text-[#333333] text-xs md:text-sm font-medium max-w-xl leading-relaxed">
-                            Explore our premium range of composite solutions, rated by load capacity and engineered for extreme industrial/municipal service.
+                        <p className="text-xs sm:text-sm text-[#3A473C] font-medium mt-2.5 leading-relaxed max-w-lg">
+                            Premium FRP manhole covers and engineered composite products for municipal, industrial, and infrastructure applications.
                         </p>
-                        <p className="text-xs text-[#333333]/80 leading-relaxed max-w-xl mt-3">
-                            Check our <Link to="/sizes" className="underline text-black font-bold hover:text-[#333333] transition-colors">Sizing Matrix Chart</Link> or see specific <Link to="/applications" className="underline text-black font-bold hover:text-[#333333] transition-colors">Application Areas</Link> for municipal and industrial projects.
-                        </p>
-                    </div>
+                        <span className="block w-8 h-1 bg-[#1B8036] rounded-full mt-3.5" />
+                    </motion.div>
 
-                    {/* Quick Stats */}
-                    <div className="hidden sm:flex items-center gap-3 bg-[#F5F5F5] p-3 rounded-2xl border border-[#D9D9D9]/50 w-fit">
-                        <div className="w-8 h-8 rounded-xl bg-black text-white flex items-center justify-center font-black text-xs">
-                            {productsData.length}
+                    {/* Floating Total Designs Card */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.45, delay: 0.08 }}
+                        className="flex items-center gap-3.5 bg-white/95 backdrop-blur-xs px-5 py-3.5 rounded-2xl border border-[#DCE2DC] shadow-md w-fit"
+                    >
+                        <div className="w-11 h-11 rounded-xl bg-[#EFF8F1] border border-[#1B8036]/20 text-[#1B8036] flex items-center justify-center shrink-0">
+                            <Box size={22} strokeWidth={2.2} />
                         </div>
                         <div className="text-left">
-                            <p className="text-[9px] font-black uppercase text-[#333333]/50">Total Designs</p>
-                            <p className="text-[10px] font-black uppercase text-black">FRP Products</p>
+                            <p className="text-[9px] font-black uppercase tracking-widest text-[#556358]">Total Designs</p>
+                            <p className="text-2xl font-black text-[#111812] leading-none my-0.5">{productsData.length}</p>
+                            <p className="text-[9px] font-black uppercase tracking-wider text-[#222C24]">FRP Products</p>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
 
-            {/* --- FILTER CONTROL BAR --- */}
-            <div className="max-w-[1400px] mx-auto px-6 md:px-8 mt-8 mb-16">
-                <div className="space-y-4 border-b border-[#D9D9D9]/50 pb-6">
-                    {/* Top Row: Category Tabs + Smart Search Input */}
-                    <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
-                        {/* Mobile Dropdown Menu (Visible on mobile screens) */}
-                        <div className="w-full md:hidden">
-                            <label htmlFor="mobile-category-select" className="block text-[10px] font-black uppercase tracking-widest text-black/70 mb-1.5">
-                                Select Product Category:
-                            </label>
-                            <div className="relative">
-                                <select
-                                    id="mobile-category-select"
-                                    value={activeCategory}
-                                    onChange={(e) => setActiveCategory(e.target.value)}
-                                    className="w-full py-3 px-4 pr-10 bg-[#1B8036] text-white border border-[#1B8036] rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-md focus:outline-none appearance-none cursor-pointer"
-                                >
-                                    {["All Products", "Manhole Covers", "Heavy Duty", "Recessed Covers", "Gulley Covers", "Moulded Gratings"].map((cat) => (
-                                        <option key={cat} value={cat} className="bg-white text-black font-bold py-2">
-                                            {cat} ({categoryCounts[cat]})
-                                        </option>
-                                    ))}
-                                </select>
-                                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-white">
-                                    <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                        <path d="M9.293 12.95l0.707 0.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
-                                    </svg>
-                                </div>
+            {/* --- CATEGORY TABS & ADVANCED FILTER BAR --- */}
+            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+                <div className="space-y-4">
+                    {/* Mobile Category Dropdown */}
+                    <div className="w-full md:hidden">
+                        <label htmlFor="mobile-category-select" className="block text-[10px] font-black uppercase tracking-widest text-[#556358] mb-1.5">
+                            Select Product Category
+                        </label>
+                        <div className="relative">
+                            <select
+                                id="mobile-category-select"
+                                value={activeCategory}
+                                onChange={(e) => setActiveCategory(e.target.value)}
+                                className="w-full py-3 px-4 pr-10 bg-[#1B8036] text-white border border-[#1B8036] rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-sm focus:outline-none appearance-none cursor-pointer"
+                            >
+                                {["All Products", "Manhole Covers", "Heavy Duty", "Recessed Covers", "Gulley Covers", "Moulded Gratings"].map((cat) => (
+                                    <option key={cat} value={cat} className="bg-white text-[#111812] font-bold">
+                                        {cat} ({categoryCounts[cat]})
+                                    </option>
+                                ))}
+                            </select>
+                            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-white">
+                                <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                    <path d="M9.293 12.95l0.707 0.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                                </svg>
                             </div>
-                        </div>
-
-                        {/* Desktop Category tabs (Visible on tablet & desktop) */}
-                        <div className="hidden md:flex flex-wrap gap-1.5 w-full lg:w-auto">
-                            {["All Products", "Manhole Covers", "Heavy Duty", "Recessed Covers", "Gulley Covers", "Moulded Gratings"].map((cat) => (
-                                <button
-                                    key={cat}
-                                    onClick={() => setActiveCategory(cat)}
-                                    className={`px-3.5 py-2.5 rounded-xl text-[10px] md:text-xs font-black uppercase tracking-wider transition-all border flex items-center gap-1.5 ${activeCategory === cat
-                                        ? 'bg-[#1B8036] text-white border-[#1B8036] shadow-sm'
-                                        : 'bg-white text-black border-[#D9D9D9] hover:border-[#1B8036] hover:text-[#1B8036]'
-                                        }`}
-                                >
-                                    <span>{cat}</span>
-                                    <span className={`text-[9px] px-1.5 py-0.5 rounded-md ${activeCategory === cat ? 'bg-white/20 text-white' : 'bg-[#F5F5F5] text-black/60'}`}>
-                                        {categoryCounts[cat]}
-                                    </span>
-                                </button>
-                            ))}
-                        </div>
-
-                        {/* Powerful Search Box */}
-                        <div className="relative w-full lg:w-80 xl:w-96 focus-within:ring-2 focus-within:ring-[#1B8036]/25 transition-all rounded-xl">
-                            <input
-                                type="text"
-                                placeholder="Search size, load, shape (e.g. 600x600 d400, 24x36, gully)..."
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                                className="w-full pl-10 pr-10 py-3 bg-[#F5F5F5] border border-[#D9D9D9] rounded-xl focus:bg-white focus:border-[#1B8036] focus:outline-none transition-all text-xs text-black placeholder:text-black/55 font-semibold"
-                            />
-                            <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#1B8036]">
-                                <Search size={15} />
-                            </div>
-                            {searchTerm && (
-                                <button
-                                    onClick={() => setSearchTerm("")}
-                                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-black hover:text-red-500 rounded-lg hover:bg-black/5 active:scale-95 transition-all outline-none"
-                                    aria-label="Clear search query"
-                                >
-                                    <X size={14} />
-                                </button>
-                            )}
                         </div>
                     </div>
 
-                    {/* Second Row: Faceted Filters (Shape, Load Capacity, View/Sort) + Quick Search Tags */}
-                    <div className="bg-[#F5F5F5] rounded-2xl p-3.5 sm:p-4 border border-[#D9D9D9]/70 space-y-3">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                    {/* Desktop Category Pill Tabs */}
+                    <div className="hidden md:flex flex-wrap items-center gap-2">
+                        {["All Products", "Manhole Covers", "Heavy Duty", "Recessed Covers", "Gulley Covers", "Moulded Gratings"].map((cat) => {
+                            const isActive = activeCategory === cat;
+                            return (
+                                <button
+                                    key={cat}
+                                    type="button"
+                                    onClick={() => setActiveCategory(cat)}
+                                    className={`px-4 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all border flex items-center gap-2 cursor-pointer ${
+                                        isActive
+                                            ? 'bg-[#1B8036] text-white border-[#1B8036] shadow-sm'
+                                            : 'bg-white text-[#111812] border-[#DCE2DC] hover:border-[#1B8036] hover:text-[#1B8036]'
+                                    }`}
+                                >
+                                    <span>{cat}</span>
+                                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-[#EEF2EE] text-[#3A473C]'}`}>
+                                        {categoryCounts[cat]}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* Compact White Multi-Filter Card */}
+                    <div className="bg-white rounded-2xl p-4 border border-[#DCE2DC] shadow-xs space-y-3.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
                             {/* Shape Filter */}
-                            <div>
-                                <label htmlFor="filter-shape" className="block text-[9px] font-black uppercase tracking-widest text-black/65 mb-1">
+                            <div className="lg:col-span-2">
+                                <label htmlFor="filter-shape" className="block text-[9px] font-black uppercase tracking-widest text-[#556358] mb-1">
                                     Shape
                                 </label>
                                 <select
                                     id="filter-shape"
                                     value={shapeFilter}
                                     onChange={(e) => setShapeFilter(e.target.value)}
-                                    className="w-full py-2.5 px-3 bg-white border border-[#D9D9D9] rounded-xl text-xs font-bold text-black focus:border-[#1B8036] focus:outline-none cursor-pointer"
+                                    className="w-full py-2.5 px-3 bg-[#FAFCFA] border border-[#D4DDD5] rounded-xl text-xs font-bold text-[#111812] focus:bg-white focus:border-[#1B8036] focus:outline-none cursor-pointer"
                                 >
                                     <option value="All">All Shapes</option>
                                     <option value="Square">Square</option>
@@ -1486,15 +1552,15 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                             </div>
 
                             {/* Load Capacity Filter */}
-                            <div>
-                                <label htmlFor="filter-load" className="block text-[9px] font-black uppercase tracking-widest text-black/65 mb-1">
+                            <div className="lg:col-span-2">
+                                <label htmlFor="filter-load" className="block text-[9px] font-black uppercase tracking-widest text-[#556358] mb-1">
                                     Load Capacity / Class
                                 </label>
                                 <select
                                     id="filter-load"
                                     value={loadFilter}
                                     onChange={(e) => setLoadFilter(e.target.value)}
-                                    className="w-full py-2.5 px-3 bg-white border border-[#D9D9D9] rounded-xl text-xs font-bold text-black focus:border-[#1B8036] focus:outline-none cursor-pointer"
+                                    className="w-full py-2.5 px-3 bg-[#FAFCFA] border border-[#D4DDD5] rounded-xl text-xs font-bold text-[#111812] focus:bg-white focus:border-[#1B8036] focus:outline-none cursor-pointer"
                                 >
                                     <option value="All">All Load Capacities</option>
                                     <option value="Pedestrian">Pedestrian / Light Duty</option>
@@ -1507,115 +1573,176 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                                 </select>
                             </div>
 
-                            {/* Display & Sort Filter */}
-                            <div>
-                                <label htmlFor="filter-view" className="block text-[9px] font-black uppercase tracking-widest text-black/65 mb-1">
+                            {/* Size Filter */}
+                            <div className="lg:col-span-2">
+                                <label htmlFor="filter-size" className="block text-[9px] font-black uppercase tracking-widest text-[#556358] mb-1">
+                                    Size
+                                </label>
+                                <select
+                                    id="filter-size"
+                                    value={sizeFilter}
+                                    onChange={(e) => setSizeFilter(e.target.value)}
+                                    className="w-full py-2.5 px-3 bg-[#FAFCFA] border border-[#D4DDD5] rounded-xl text-xs font-bold text-[#111812] focus:bg-white focus:border-[#1B8036] focus:outline-none cursor-pointer"
+                                >
+                                    <option value="All">All Sizes</option>
+                                    {sizeOptions.map((opt) => (
+                                        <option key={opt} value={opt}>{opt}</option>
+                                    ))}
+                                </select>
+                            </div>
+
+                            {/* Sort & Display Filter */}
+                            <div className="lg:col-span-3">
+                                <label htmlFor="filter-view" className="block text-[9px] font-black uppercase tracking-widest text-[#556358] mb-1">
                                     Sort &amp; Display
                                 </label>
                                 <select
                                     id="filter-view"
                                     value={photoFilter}
                                     onChange={(e) => setPhotoFilter(e.target.value)}
-                                    className="w-full py-2.5 px-3 bg-white border border-[#D9D9D9] rounded-xl text-xs font-bold text-black focus:border-[#1B8036] focus:outline-none cursor-pointer"
+                                    className="w-full py-2.5 px-3 bg-[#FAFCFA] border border-[#D4DDD5] rounded-xl text-xs font-bold text-[#111812] focus:bg-white focus:border-[#1B8036] focus:outline-none cursor-pointer"
                                 >
                                     <option value="photos-first">Photos First (All Sizes)</option>
                                     <option value="with-photos">With Photos Only</option>
                                     <option value="size-asc">Size: Small to Large (mm)</option>
+                                    <option value="size-desc">Size: Large to Small (mm)</option>
                                 </select>
                             </div>
 
-                            {/* Count + Reset Button */}
-                            <div className="flex items-center justify-between sm:justify-end gap-3 h-[38px]">
-                                <span className="text-[11px] font-black uppercase tracking-wider text-black">
+                            {/* Live Search Input */}
+                            <div className="sm:col-span-2 lg:col-span-3">
+                                <label htmlFor="filter-search" className="block text-[9px] font-black uppercase tracking-widest text-[#556358] mb-1">
+                                    Search Catalogue
+                                </label>
+                                <div className="relative">
+                                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#1B8036]" />
+                                    <input
+                                        id="filter-search"
+                                        type="text"
+                                        placeholder="Search size, load, shape (e.g. 600x600, D400...)"
+                                        value={searchTerm}
+                                        onChange={(e) => setSearchTerm(e.target.value)}
+                                        className="w-full pl-9 pr-8 py-2.5 bg-[#FAFCFA] border border-[#D4DDD5] rounded-xl focus:bg-white focus:border-[#1B8036] focus:outline-none transition-all text-xs text-[#111812] placeholder:text-[#6B776D] font-semibold"
+                                    />
+                                    {searchTerm && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setSearchTerm("")}
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 text-[#556358] hover:text-red-500 p-1 rounded-md transition-colors"
+                                            aria-label="Clear search query"
+                                        >
+                                            <X size={13} />
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Quick Find Chips + Result Count + Clear All */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#EEF2EE]">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-[9px] font-black uppercase tracking-widest text-[#556358] mr-1 flex items-center gap-1">
+                                    <SlidersHorizontal size={11} /> Quick Find:
+                                </span>
+                                {[
+                                    { label: "600 × 600", q: "600x600" },
+                                    { label: "450 × 450", q: "450x450" },
+                                    { label: "300 × 300", q: "300x300" },
+                                    { label: "24 × 36", q: "24x36" },
+                                    { label: "18 × 24", q: "18x24" },
+                                    { label: "Round", q: "round" },
+                                    { label: "D400 (40T)", q: "d400" },
+                                    { label: "C250 (25T)", q: "c250" },
+                                    { label: "B125 (12.5T)", q: "b125" },
+                                    { label: "2.5T", q: "2.5t" }
+                                ].map((chip) => {
+                                    const isActive = normalizeText(searchTerm) === normalizeText(chip.q);
+                                    return (
+                                        <button
+                                            key={chip.label}
+                                            type="button"
+                                            onClick={() => setSearchTerm(isActive ? "" : chip.q)}
+                                            className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition-all border cursor-pointer ${
+                                                isActive
+                                                    ? 'bg-[#1B8036] text-white border-[#1B8036]'
+                                                    : 'bg-[#F8FAF8] text-[#222C24] border-[#DCE2DC] hover:border-[#1B8036] hover:text-[#1B8036]'
+                                            }`}
+                                        >
+                                            {chip.label}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="flex items-center gap-3 ml-auto">
+                                <span className="text-[11px] font-black uppercase tracking-wider text-[#222C24] whitespace-nowrap">
                                     Showing <span className="text-[#1B8036]">{filteredProducts.length}</span> of {productsData.length}
                                 </span>
                                 {hasActiveFilters && (
                                     <button
+                                        type="button"
                                         onClick={resetAllFilters}
-                                        className="px-3 py-2 rounded-xl bg-black text-white text-[10px] font-black uppercase tracking-wider hover:bg-[#1B8036] transition-colors flex items-center gap-1.5 shrink-0"
+                                        className="px-3 py-1.5 rounded-lg bg-[#111812] text-white text-[10px] font-black uppercase tracking-wider hover:bg-[#1B8036] transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer"
                                     >
-                                        <RotateCcw size={12} />
-                                        Reset
+                                        <RotateCcw size={11} />
+                                        Clear All
                                     </button>
                                 )}
                             </div>
-                        </div>
-
-                        {/* Quick Search Size / Keyword Chips */}
-                        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#D9D9D9]/60">
-                            <span className="text-[9px] font-black uppercase tracking-widest text-black/60 mr-1 flex items-center gap-1">
-                                <SlidersHorizontal size={11} /> Quick Find:
-                            </span>
-                            {[
-                                { label: "600 x 600", q: "600x600" },
-                                { label: "450 x 450", q: "450x450" },
-                                { label: "300 x 300", q: "300x300" },
-                                { label: "24 x 36", q: "24x36" },
-                                { label: "18 x 24", q: "18x24" },
-                                { label: "Round", q: "round" },
-                                { label: "D400 (40T)", q: "d400" },
-                                { label: "C250 (25T)", q: "c250" },
-                                { label: "B125 (12.5T)", q: "b125" },
-                                { label: "2.5T", q: "2.5t" }
-                            ].map((chip) => {
-                                const isActive = normalizeText(searchTerm) === normalizeText(chip.q);
-                                return (
-                                    <button
-                                        key={chip.label}
-                                        onClick={() => setSearchTerm(isActive ? "" : chip.q)}
-                                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all border ${isActive
-                                            ? 'bg-[#1B8036] text-white border-[#1B8036]'
-                                            : 'bg-white text-black border-[#D9D9D9] hover:border-[#1B8036] hover:text-[#1B8036]'
-                                            }`}
-                                    >
-                                        {chip.label}
-                                    </button>
-                                );
-                            })}
                         </div>
                     </div>
                 </div>
 
                 {/* --- GALLERY GRID --- */}
-                <div className="mt-8">
-                    <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-7">
+                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5">
                             <span className="w-1.5 h-6 bg-[#1B8036] rounded-full" />
-                            <h2 className="text-xl font-black text-black uppercase tracking-tight">{activeCategory}</h2>
+                            <h2 className="text-xl sm:text-2xl font-black text-[#111812] uppercase tracking-tight">{activeCategory}</h2>
                         </div>
                         {searchTerm.trim() && activeCategory !== "All Products" && globalSearchCount > filteredProducts.length && (
                             <button
+                                type="button"
                                 onClick={() => setActiveCategory("All Products")}
-                                className="text-xs font-bold text-[#1B8036] underline hover:text-black transition-colors"
+                                className="text-xs font-bold text-[#1B8036] underline hover:text-[#111812] transition-colors cursor-pointer"
                             >
                                 Search &ldquo;{searchTerm}&rdquo; across All Categories ({globalSearchCount} matches) &rarr;
                             </button>
                         )}
                     </div>
+
                     <AnimatePresence mode="popLayout">
                         {isLoading ? (
-                            <div className="h-[40vh] flex flex-col items-center justify-center gap-6">
-                                <Loader2 className="animate-spin text-black" size={40} />
-                                <p className="text-[10px] font-black uppercase tracking-[0.5em] text-[#D9D9D9]">Loading Gallery...</p>
+                            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                                {Array.from({ length: 8 }).map((_, i) => (
+                                    <ProductCardSkeleton key={i} />
+                                ))}
                             </div>
                         ) : filteredProducts.length > 0 ? (
                             <motion.div
                                 layout
-                                className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"
+                                className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"
                             >
                                 {filteredProducts.map((product) => (
                                     <motion.div
                                         layout
-                                        initial={{ opacity: 0, scale: 0.95 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        exit={{ opacity: 0, scale: 0.95 }}
-                                        transition={{ duration: 0.4 }}
+                                        initial={{ opacity: 0, y: 12 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, scale: 0.96 }}
+                                        transition={{ duration: 0.25 }}
                                         key={product.id}
+                                        className="h-full"
                                     >
-                                        <ProductCard 
-                                            product={product} 
+                                        <ProductCard
+                                            product={product}
                                             onZoom={(imgs, idx) => setLightbox({ images: imgs, index: idx, title: product.title })}
-                                            onQuote={() => openModal()}
+                                            onQuote={() =>
+                                                openModal({
+                                                    productName: product.title,
+                                                    size: product.dimensions,
+                                                    loadClass: product.loadClass
+                                                })
+                                            }
                                         />
                                     </motion.div>
                                 ))}
@@ -1624,26 +1751,28 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                             <motion.div
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                className="text-center py-20 px-6 bg-[#F5F5F5] rounded-3xl border border-[#D9D9D9] space-y-4"
+                                className="text-center py-20 px-6 bg-white rounded-3xl border border-[#DCE2DC] space-y-4 shadow-xs"
                             >
-                                <h3 className="text-2xl font-black text-black tracking-tight uppercase">No Designs Found</h3>
-                                <p className="text-[#333333] max-w-md mx-auto font-medium text-sm leading-relaxed">
+                                <h3 className="text-2xl font-black text-[#111812] tracking-tight uppercase">No Designs Found</h3>
+                                <p className="text-[#4B5563] max-w-md mx-auto font-medium text-sm leading-relaxed">
                                     No products match your active filters{searchTerm ? ` for "${searchTerm}"` : ""}.
                                 </p>
                                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                                     {activeCategory !== "All Products" && globalSearchCount > 0 && (
                                         <button
+                                            type="button"
                                             onClick={() => setActiveCategory("All Products")}
-                                            className="px-5 py-2.5 rounded-xl bg-[#1B8036] text-white text-xs font-black uppercase tracking-wider hover:bg-[#145C27] transition-colors"
+                                            className="px-5 py-2.5 rounded-xl bg-[#1B8036] text-white text-xs font-black uppercase tracking-wider hover:bg-[#145C27] transition-colors cursor-pointer"
                                         >
                                             Show {globalSearchCount} Matches in All Products
                                         </button>
                                     )}
                                     <button
+                                        type="button"
                                         onClick={resetAllFilters}
-                                        className="px-5 py-2.5 rounded-xl bg-black text-white text-xs font-black uppercase tracking-wider hover:bg-[#333333] transition-colors"
+                                        className="px-5 py-2.5 rounded-xl bg-[#111812] text-white text-xs font-black uppercase tracking-wider hover:bg-[#333333] transition-colors cursor-pointer"
                                     >
-                                        Reset All Filters
+                                        Clear All Filters
                                     </button>
                                 </div>
                             </motion.div>
@@ -1651,12 +1780,12 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                     </AnimatePresence>
 
                     {/* Quick Sub-Category Navigation Bar Below Product Cards Grid */}
-                    <div className="mt-12 p-6 sm:p-8 bg-[#F5F5F5] rounded-3xl border border-[#D9D9D9] flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div className="mt-12 p-6 sm:p-8 bg-white rounded-3xl border border-[#DCE2DC] shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
                         <div className="text-center md:text-left">
-                            <h4 className="text-base font-black uppercase text-black tracking-tight mb-1">
+                            <h4 className="text-base font-black uppercase text-[#111812] tracking-tight mb-1">
                                 Explore Other Product Categories
                             </h4>
-                            <p className="text-xs text-black font-medium">
+                            <p className="text-xs text-[#4B5563] font-medium">
                                 Switch instantly between heavy-duty highway covers, recessed tile covers, and gulley grates.
                             </p>
                         </div>
@@ -1670,6 +1799,7 @@ const ProductCard = ({ product, onZoom, onQuote }) => {
                             ].map((item) => (
                                 <button
                                     key={item.category}
+                                    type="button"
                                     onClick={() => {
                                         setActiveCategory(item.category);
                                         setSearchTerm("");

@@ -143,5 +143,20 @@ export const seoData = {
         title: "Why FRP Covers Are Replacing Cast Iron Across Indian Cities",
         description: "Analyze how zero scrap value, non-corrosive composition, and easier installation make FRP composite covers the modern standard over ductile iron.",
         keywords: "why FRP covers replace cast iron, structural benefits composite, zero scrap value manhole covers, lower maintenance drainage covers, FLORTEK INDUSTRIES PVT. LTD."
+    },
+    "/blog/b125-vs-c250-vs-d400-load-classes": {
+        title: "B125 vs C250 vs D400 FRP Manhole Cover Load Classes | FLORTEK",
+        description: "Technical comparison of B125 (12.5T), C250 (25T), and D400 (40T) FRP manhole cover load classes, typical installation zones, weights, and selection criteria.",
+        keywords: "B125 vs C250 vs D400, FRP manhole cover load classes, EN 124 composite cover load rating, 40 ton FRP cover, 25 ton FRP cover, 12.5 ton FRP cover"
+    },
+    "/blog/frp-manhole-cover-size-selection-guide": {
+        title: "FRP Manhole Cover Size Selection Guide (Inch & MM) | FLORTEK",
+        description: "How to measure and select the right FRP manhole cover size. Compare outer frame size vs clear opening in inches and millimetres across square, rectangular, round, and recessed covers.",
+        keywords: "FRP manhole cover size selection guide, clear opening vs outer frame size, 600x600 FRP cover inner size, 450x450 manhole cover dimensions, FRP cover size chart mm"
+    },
+    "/blog/frp-vs-rcc-manhole-covers": {
+        title: "FRP vs RCC Manhole Covers: Balanced Technical Comparison | FLORTEK",
+        description: "Objective comparison of FRP composite vs RCC concrete manhole covers across weight, durability, corrosion resistance, upfront cost, and ideal applications.",
+        keywords: "FRP vs RCC manhole covers, composite vs concrete manhole cover, FRP cover advantages and limitations, RCC vs GRP chamber cover India"
     }
 };

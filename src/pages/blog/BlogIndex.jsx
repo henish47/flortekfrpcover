@@ -6,6 +6,33 @@ import { motion } from 'framer-motion';
 
 const blogPosts = [
     {
+        id: 'load-classes-guide',
+        title: 'B125 vs C250 vs D400 Load Classes Explained',
+        slug: 'b125-vs-c250-vs-d400-load-classes',
+        excerpt: 'Technical comparison of EN 124 load classes B125 (12.5T), C250 (25T), and D400 (40T) for FRP manhole covers, including verified FLORTEK weights, zones, and selection checklist.',
+        date: 'December 30, 2026',
+        readTime: '6 min read',
+        category: 'Engineering Guide'
+    },
+    {
+        id: 'size-selection-guide',
+        title: 'FRP Manhole Cover Size Selection Guide',
+        slug: 'frp-manhole-cover-size-selection-guide',
+        excerpt: 'Learn how to distinguish outer frame size from clear opening in inches and millimetres across square, rectangular, round, and recessed covers using real catalogue data.',
+        date: 'December 30, 2026',
+        readTime: '6 min read',
+        category: 'Sizing Guide'
+    },
+    {
+        id: 'frp-vs-rcc',
+        title: 'FRP vs RCC Manhole Covers: Objective Comparison',
+        slug: 'frp-vs-rcc-manhole-covers',
+        excerpt: 'Balanced comparison of FRP composite vs RCC concrete manhole covers covering weight, corrosion, spalling, upfront cost, and where each material performs best.',
+        date: 'December 30, 2026',
+        readTime: '5 min read',
+        category: 'Technical Comparison'
+    },
+    {
         id: 'top-10-manufacturers',
         title: 'Top 10 FRP Manhole Cover Manufacturers in India',
         slug: 'top-10-frp-manhole-cover-manufacturers-india',

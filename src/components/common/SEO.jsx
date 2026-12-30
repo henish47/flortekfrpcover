@@ -54,6 +54,7 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
         "@id": `${domain}/#organization`,
         "name": "FLORTEK INDUSTRIES PVT. LTD.",
         "legalName": "FLORTEK INDUSTRIES PVT. LTD.",
+        "foundingDate": "2017",
         "url": `${domain}/`,
         "logo": {
             "@type": "ImageObject",
@@ -66,6 +67,36 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
         },
         "email": "flortekindustries@gmail.com",
         "telephone": ["+91-8000888620", "+91-9724035200"],
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "telephone": "+91-8000888620",
+                "email": "flortekindustries@gmail.com",
+                "contactType": "sales",
+                "areaServed": "IN",
+                "availableLanguage": ["English", "Hindi", "Gujarati"]
+            },
+            {
+                "@type": "ContactPoint",
+                "telephone": "+91-9724035200",
+                "email": "flortekindustries@gmail.com",
+                "contactType": "customer service",
+                "areaServed": ["IN", "AE", "OM", "SA", "US"],
+                "availableLanguage": ["English", "Hindi", "Gujarati"]
+            }
+        ],
+        "knowsAbout": [
+            "Fiber Reinforced Plastic (FRP)",
+            "Fibre Reinforced Polymer Manhole Covers",
+            "Composite Manhole Covers",
+            "GRP Inspection Chamber Covers",
+            "Light and Medium Duty Covers (2.5T & 5.0T)",
+            "Heavy Duty Covers (B125, C250, D400)",
+            "Recessed FRP Manhole Covers",
+            "FRP Water Gulley Covers",
+            "FRP Cable Trench Covers",
+            "FRP Moulded Gratings"
+        ],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Radhe Industrial Zone, Survey No.99/1-2, Plot No.4/37, Veraval Shapar",
@@ -105,6 +136,16 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
                     "@type": "OfferCatalog",
                     "name": "FRP Cable Trench Covers",
                     "description": "Non-conductive electrical and utility trench covers for power substations and industrial plants."
+                },
+                {
+                    "@type": "OfferCatalog",
+                    "name": "FRP Recessed Manhole Covers",
+                    "description": "35 mm and 65 mm depth recessed composite covers designed for tile, paver, and concrete infill (2.5T & 5.0T)."
+                },
+                {
+                    "@type": "OfferCatalog",
+                    "name": "FRP / GRP Moulded Gratings",
+                    "description": "25 mm, 30 mm, and 38 mm thick moulded grating panels (1220 x 3660 mm, 38 x 38 mm mesh) with 31 close-rib dimensions."
                 }
             ]
         },
@@ -259,7 +300,7 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": domain
+            "item": `${domain}/`
         });
 
         // Labels mapping
@@ -291,7 +332,10 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
             "benefits-frp-covers-municipal-projects": "Municipal Benefits",
             "frp-cover-price-guide-india": "FRP Cover Price Guide",
             "heavy-duty-frp-covers-features-applications": "Heavy Duty Features",
-            "why-frp-covers-replacing-cast-iron": "Replacing Cast Iron"
+            "why-frp-covers-replacing-cast-iron": "Replacing Cast Iron",
+            "b125-vs-c250-vs-d400-load-classes": "B125 vs C250 vs D400 Load Classes",
+            "frp-manhole-cover-size-selection-guide": "Size Selection Guide",
+            "frp-vs-rcc-manhole-covers": "FRP vs RCC Covers"
         };
 
         let accumulatedPath = "";

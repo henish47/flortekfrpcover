@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|pdfs/|brochure\\.pdf$|sitemap\\.xml$|robots\\.txt$|favicon\\.ico$|favicon\\.svg$|Favicon(?:%20|\\s)icon\\.png$|vite\\.svg$).*)",
+      "source": "/((?!assets/|images/|pdfs/|brochure\\.pdf$|llms\\.txt$|sitemap\\.xml$|robots\\.txt$|favicon\\.ico$|favicon\\.svg$|Favicon(?:%20|\\s)icon\\.png$|vite\\.svg$).*)",
       "destination": "/index.html"
     }
   ],

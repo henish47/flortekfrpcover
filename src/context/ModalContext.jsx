@@ -5,14 +5,22 @@ const ModalContext = createContext();
 
 export const ModalProvider = ({ children }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [modalPrefill, setModalPrefill] = useState(null);
 
-    const openModal = () => setIsModalOpen(true);
-    const closeModal = () => setIsModalOpen(false);
+    const openModal = (prefill = null) => {
+        setModalPrefill(prefill && typeof prefill === 'object' && prefill.productName ? prefill : null);
+        setIsModalOpen(true);
+    };
+
+    const closeModal = () => {
+        setIsModalOpen(false);
+        setModalPrefill(null);
+    };
 
     return (
-        <ModalContext.Provider value={{ isModalOpen, openModal, closeModal }}>
+        <ModalContext.Provider value={{ isModalOpen, openModal, closeModal, modalPrefill }}>
             {children}
-            <InquiryModal isOpen={isModalOpen} onClose={closeModal} />
+            <InquiryModal isOpen={isModalOpen} onClose={closeModal} prefill={modalPrefill} />
         </ModalContext.Provider>
     );
 };

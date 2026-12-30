@@ -1,15 +1,21 @@
-# High-Performance robots.txt for FLORTEK INDUSTRIES PVT. LTD.
-# Optimized for Google, Bing, Yahoo, Yandex, Applebot, and AI Search Engines
+# robots.txt for FLORTEK INDUSTRIES PVT. LTD. (https://www.flortekfrpcover.com)
+# Optimized for search engines, AI search retrieval, and verified indexing.
+# Security note: Private APIs and raw JSON config files remain disallowed.
 
 User-agent: *
 Allow: /
+Allow: /images/
+Allow: /pdfs/
+Allow: /brochure.pdf
+Allow: /llms.txt
 Disallow: /api/
 Disallow: /*.json$
 
-# Explicit indexing rules for Googlebot & Image Search
+# Traditional Search Engines
 User-agent: Googlebot
 Allow: /
 Allow: /images/
+Allow: /pdfs/
 
 User-agent: Googlebot-Image
 Allow: /images/
@@ -18,33 +24,44 @@ Allow: /*.png$
 Allow: /*.jpg$
 Allow: /*.jpeg$
 
-# Microsoft Bing
 User-agent: Bingbot
 Allow: /
 
-# Applebot
 User-agent: Applebot
 Allow: /
 
-# DuckDuckBot
 User-agent: DuckDuckBot
 Allow: /
 
-# AI Crawlers for generative search answers (ChatGPT Search, Perplexity, Claude, Gemini)
+# AI Search & Live Retrieval Crawlers (Separated from Training Bots)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# AI Model Training Crawlers (Existing site policy preserved: Allow)
 User-agent: GPTBot
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
 User-agent: Google-Extended
 Allow: /
 
-# Host
+# Host & Sitemap
 Host: https://www.flortekfrpcover.com
-
-# XML Sitemaps
 Sitemap: https://www.flortekfrpcover.com/sitemap.xml
