@@ -24,7 +24,8 @@ const heroSlides = [
         loadCapacity: "40 Tons (400 kN)",
         size: "600 × 600 mm",
         idealFor: "Highways & Heavy Transit",
-        image: "/images/FRP-600x600-D400-FLORTEK.jpg",
+        image: "/images/thumbs/hero-d400-40t.webp",
+        thumb: "/images/thumbs/d400-40t-thumb.webp",
         highlight: true
     },
     {
@@ -39,6 +40,7 @@ const heroSlides = [
         size: "900 × 900 mm",
         idealFor: "City Arterials & Petrol Pumps",
         image: "/images/900 X 900_124_C250.PNG",
+        thumb: "/images/thumbs/c250-25t-thumb.webp",
         highlight: false
     },
     {
@@ -53,6 +55,7 @@ const heroSlides = [
         size: "600 mm Dia (24\")",
         idealFor: "Car Parking & Sidewalks",
         image: "/images/circular/FRP 600 BS EN_124_B125.png",
+        thumb: "/images/thumbs/b125-12.5t-thumb.webp",
         highlight: false
     },
     {
@@ -67,6 +70,7 @@ const heroSlides = [
         size: "300 × 600 mm",
         idealFor: "Kerbside & Storm Drainage",
         image: "/images/watergully/GULLY COVER _300X600_5T_GRAY.png",
+        thumb: "/images/thumbs/gully-5t-thumb.webp",
         highlight: false
     },
     {
@@ -81,6 +85,7 @@ const heroSlides = [
         size: "600 × 600 mm (24×24\")",
         idealFor: "Walkways & Residential Parks",
         image: "/images/square/FRP-24x24-2.5T-FW.png",
+        thumb: "/images/thumbs/square-2.5t-thumb.webp",
         highlight: false
     },
     {
@@ -95,6 +100,7 @@ const heroSlides = [
         size: "450 × 450 mm",
         idealFor: "Tile Infill & Aesthetic Paving",
         image: "/images/recessed/RECESS COVER _ 450X450_2.5T_GRAY.jpg",
+        thumb: "/images/thumbs/recessed-2.5t-thumb.webp",
         highlight: false
     }
 ];
@@ -320,11 +326,15 @@ const Home = () => {
                                             src={heroSlides[currentSlide].image}
                                             alt={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
                                             title={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
+                                            width={480}
+                                            height={480}
+                                            loading="eager"
+                                            fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
                                             decoding="async"
-                                            initial={{ opacity: 0, scale: 0.88, y: 10 }}
+                                            initial={false}
                                             animate={{ opacity: 1, scale: 1, y: 0 }}
-                                            exit={{ opacity: 0, scale: 0.92, y: -10 }}
-                                            transition={{ duration: 0.3, ease: "easeOut" }}
+                                            exit={{ opacity: 0, scale: 0.96 }}
+                                            transition={{ duration: 0.25, ease: "easeOut" }}
                                             className="relative max-h-full max-w-[85%] object-contain drop-shadow-[0_18px_25px_rgba(0,0,0,0.18)] z-10 hover:scale-105 transition-transform duration-500 cursor-pointer"
                                             onClick={openModal}
                                         />
@@ -347,9 +357,9 @@ const Home = () => {
                                 <div className="relative z-10 mt-4 pt-4 border-t border-[#E5E7EB]">
                                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                                         <div>
-                                            <h3 className="text-sm sm:text-base font-black uppercase text-black tracking-tight leading-snug">
+                                            <h2 className="text-sm sm:text-base font-black uppercase text-black tracking-tight leading-snug">
                                                 {heroSlides[currentSlide].title}
-                                            </h3>
+                                            </h2>
                                             <p className="text-xs text-[#555555] font-medium mt-0.5">
                                                 Ideal for: <span className="font-semibold text-black">{heroSlides[currentSlide].idealFor}</span>
                                             </p>
@@ -365,15 +375,15 @@ const Home = () => {
                                     {/* Micro Specs Grid */}
                                     <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-neutral-100 text-center">
                                         <div className="bg-[#F8F9FA] rounded-xl py-1.5 px-2 border border-neutral-200/60">
-                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-500">Outer Size</span>
+                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-700">Outer Size</span>
                                             <span className="text-[11px] font-black text-black">{heroSlides[currentSlide].size}</span>
                                         </div>
                                         <div className="bg-[#F8F9FA] rounded-xl py-1.5 px-2 border border-neutral-200/60">
-                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-500">Tested Force</span>
+                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-700">Tested Force</span>
                                             <span className="text-[11px] font-black text-[#1B8036]">{heroSlides[currentSlide].loadCapacity}</span>
                                         </div>
                                         <div className="bg-[#F8F9FA] rounded-xl py-1.5 px-2 border border-neutral-200/60">
-                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-500">Class Rating</span>
+                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-700">Class Rating</span>
                                             <span className="text-[11px] font-black text-black">{heroSlides[currentSlide].loadClass.split(' ')[0]}</span>
                                         </div>
                                     </div>
@@ -387,6 +397,9 @@ const Home = () => {
                                     return (
                                         <button
                                             key={slide.id}
+                                            type="button"
+                                            aria-label={`Preview ${slide.title}`}
+                                            aria-pressed={isActive}
                                             onClick={() => setCurrentSlide(idx)}
                                             className={`flex-1 min-w-[54px] sm:min-w-[64px] flex flex-col items-center gap-1 p-1.5 sm:p-2 rounded-2xl border transition-all duration-200 cursor-pointer ${
                                                 isActive
@@ -396,8 +409,11 @@ const Home = () => {
                                         >
                                             <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">
                                                 <img
-                                                    src={slide.image}
+                                                    src={slide.thumb}
                                                     alt={slide.shortTitle}
+                                                    width={40}
+                                                    height={40}
+                                                    decoding="async"
                                                     className="max-h-full max-w-full object-contain"
                                                 />
                                             </div>

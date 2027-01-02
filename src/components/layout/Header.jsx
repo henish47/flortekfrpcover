@@ -103,6 +103,8 @@ const Header = () => {
                                 src="/flortek_logo_2.webp"
                                 alt="FLORTEK INDUSTRIES PVT. LTD. - FRP Manhole Cover Logo"
                                 title="FLORTEK INDUSTRIES PVT. LTD. - FRP Manhole Cover Logo"
+                                width={230}
+                                height={74}
                                 decoding="async"
                                 className={`w-auto object-contain transition-all duration-300 drop-shadow-sm ${scrolled ? 'h-10 sm:h-12 md:h-[64px]' : 'h-11 sm:h-14 md:h-[74px]'}`}
                             />
