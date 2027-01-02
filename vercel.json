@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|pdfs/|brochure\\.pdf$|llms\\.txt$|sitemap\\.xml$|robots\\.txt$|favicon\\.ico$|favicon\\.svg$|favicon-64\\.png$|Favicon(?:%20|\\s)icon\\.png$|vite\\.svg$).*)",
+      "source": "/((?!assets/|images/|pdfs/|brochure\\.pdf$|llms\\.txt$|sitemap\\.xml$|robots\\.txt$|e7b65e24492247849435ad7ad1903849\\.txt$|favicon\\.ico$|favicon\\.svg$|favicon-64\\.png$|Favicon(?:%20|\\s)icon\\.png$|vite\\.svg$).*)",
       "destination": "/index.html"
     }
   ],
@@ -50,6 +50,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=3600"
+        }
+      ]
+    },
+    {
+      "source": "/e7b65e24492247849435ad7ad1903849.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
         }
       ]
     },
