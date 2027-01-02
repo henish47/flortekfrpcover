@@ -181,10 +181,10 @@ const FRPvsCastIronCovers = () => {
                         <h3 className="text-xl font-bold text-black uppercase tracking-tight">Standard Compliance Certifications</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {[
-                                { icon: Shield, title: "BS EN 124 Certified", desc: "Meets exact European load requirements for classes A15 through D400." },
-                                { icon: Settings, title: "Self-Extinguishing", desc: "Formulated with flame retardants, ensuring safety in utility ducts." },
-                                { icon: Truck, title: "Logistics Optimization", desc: "Lower density means double the quantity can be loaded in standard containers." },
-                                { icon: Award, title: "ISO 9001 Facility", desc: "Rigorous quality controls guarantee identical compound ratios for all batches." }
+                                { icon: Shield, title: "A15–D400 Load Classes", desc: "Engineered across nominal load tiers from 2.5T up to D400 (40T). Confirm project test requirements prior to tender." },
+                                { icon: Settings, title: "Non-Conductive Material", desc: "Composite polymer offers electrical insulation and moisture resistance in utility areas." },
+                                { icon: Truck, title: "Logistics Optimization", desc: "Lower weight simplifies handling and loading compared with cast iron covers." },
+                                { icon: Award, title: "Consistent Batch Checks", desc: "Dimension and quality checks carried out prior to dispatch." }
                             ].map((item, i) => (
                                 <div key={i} className="p-4 border border-[#D9D9D9] rounded-2xl bg-white flex gap-3">
                                     <item.icon className="shrink-0 text-black mt-1" size={18} />

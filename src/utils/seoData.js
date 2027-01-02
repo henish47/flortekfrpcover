@@ -75,7 +75,7 @@ export const seoData = {
         keywords: "FRP cover exporter, GRP cover export India, composite cover supplier Rajkot, B2B drainage cover exporter, export quality FRP manhole covers, FLORTEK"
     },
     "/frp-cover-manufacturer-india": {
-        title: "FRP Manhole Cover Manufacturer India: 88 Sizes | FLORTEK",
+        title: "FRP Manhole Cover Manufacturer India: 88 Designs | FLORTEK",
         description: "Direct FRP manhole cover manufacturer in Rajkot, India. Explore 88 designs rated 2.5T to D400 (40T), size charts, recessed & gully covers. Request a quote.",
         keywords: "FRP manhole cover manufacturer in India, FRP manhole cover manufacturer India, FRP cover manufacturer India, composite manhole cover factory Rajkot, heavy duty FRP cover supplier India, buy manhole covers bulk India, FLORTEK"
     },

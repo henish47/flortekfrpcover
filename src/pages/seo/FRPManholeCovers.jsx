@@ -15,7 +15,7 @@ const FRPManholeCovers = () => {
             {
                 "@type": "WebPage",
                 "name": "FRP Manhole Covers Manufacturer & Supplier in India | FLORTEK INDUSTRIES PVT LTD",
-                "description": "Heavy-duty FRP manhole covers manufactured for municipal roadways and industrial hubs. BS EN 124 certified, anti-theft, 2.5T to 40T load capacity.",
+                "description": "Heavy-duty FRP manhole covers manufactured in Rajkot, India across 2.5T to 40T nominal load classes. Anti-theft and corrosion-resistant.",
                 "url": "https://www.flortekfrpcover.com/frp-manhole-covers",
                 "breadcrumb": {
                     "@id": "https://www.flortekfrpcover.com/frp-manhole-covers#breadcrumb"

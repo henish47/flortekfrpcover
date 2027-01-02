@@ -197,7 +197,7 @@ const HeavyDutyFeatures = () => {
                                 { icon: Shield, title: "Fiberglass Grid", desc: "Cross-woven fiber reinforcement handles high wheel loads." },
                                 { icon: Settings, title: "Zero Air Voids", desc: "High-pressure compression molding creates a dense structure." },
                                 { icon: Truck, title: "Industrial Colors", desc: "Available in standard black or grey, with custom options on request." },
-                                { icon: Award, title: "BS EN 124 Certified", desc: "Tested to meet international load-bearing standards." }
+                                { icon: Award, title: "Heavy-Duty Load Classes", desc: "Available across B125 (12.5T), C250 (25T), and D400 (40T) nominal load ratings." }
                             ].map((item, i) => (
                                 <div key={i} className="p-4 border border-[#D9D9D9] rounded-2xl bg-white flex gap-3">
                                     <item.icon className="shrink-0 text-black mt-1" size={18} />

@@ -57,7 +57,7 @@ const About = () => {
                         { label: "Established", value: "2017", icon: Calendar },
                         { label: "Location", value: "Rajkot, Gujarat", icon: MapPin },
                         { label: "Nature", value: "Manufacturer", icon: FactoryIcon },
-                        { label: "Quality", value: "ISO 9001:2015", icon: Award },
+                        { label: "Catalogue", value: "88 Designs", icon: Award },
                     ].map((item, i) => (
                         <div key={i} className="bg-[#F5F5F5] p-6 rounded-2xl border border-[#D9D9D9]/50 flex items-center gap-4">
                             <div className="bg-[#1B8036]/10 p-3 rounded-xl text-[#1B8036] border border-[#1B8036]/20 shadow-sm">

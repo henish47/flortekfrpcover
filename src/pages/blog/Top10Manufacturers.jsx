@@ -91,13 +91,13 @@ const Top10Manufacturers = () => {
                     
                     <section className="space-y-4">
                         <h2 className="text-2xl md:text-3xl font-black text-black uppercase tracking-tight">
-                            Premier Manufacturer: FLORTEK INDUSTRIES PVT. LTD.
+                            Premier Manufacturer: FLORTEK
                         </h2>
                         <p>
-                            Based in the premier industrial engineering capital of Rajkot, Gujarat, <strong>FLORTEK INDUSTRIES PVT. LTD.</strong> is an ISO 9001:2015 certified manufacturer specializing in high-performance composite polymer products. Flortek utilizes advanced automated hydraulic compression molding machinery and continuous-strand fiberglass matrix systems to yield covers with extreme density and load compliance.
+                            Based in the industrial engineering hub of Rajkot, Gujarat, <strong>FLORTEK</strong> (FLORK INDUTRIES PRIVATE LIMITED) manufactures FRP/GRP composite manhole covers, recessed paver covers, water gulley covers, and moulded gratings across 88 catalogued designs.
                         </p>
                         <p>
-                            Flortek's in-house laboratory conducts rigorous quality checks (deflection limits, heat aging, dynamic shear, and proof load compression testing) for every production run, ensuring absolute BS EN 124 conformity. By offering direct factory pricing, custom dimensional branding, and dedicated B2B logistics networks across India and export terminals, Flortek is the top-rated supply partner for major smart cities, airport authorities, petrochemical zones, and residential townships.
+                            Covers are engineered across nominal load classes from 2.5T and 5T up to B125 (12.5T), C250 (25T), and D400 (40T). Buyers should confirm project-specific load requirements and test documentation prior to final specification.
                         </p>
                         <p>
                             Explore our complete product lineup on the <Link to="/products" className="text-black font-bold underline hover:text-[#333333]">Products page</Link> to view specific dimensions, configurations, and loading parameters.

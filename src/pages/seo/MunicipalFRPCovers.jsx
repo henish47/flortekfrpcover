@@ -11,8 +11,8 @@ const MunicipalFRPCovers = () => {
         "@graph": [
             {
                 "@type": "WebPage",
-                "name": "Zero-Theft Municipal FRP Manhole Covers | Flortek Industries PVT. LTD.",
-                "description": "FRP composite manhole covers designed for municipal public works projects, sewage networks, and smart city infrastructure. RF-friendly and BS EN 124 certified.",
+                "name": "Municipal FRP Manhole Covers India | FLORTEK",
+                "description": "FRP composite manhole covers designed for municipal drainage, sewage networks, and urban infrastructure. Non-corrosive and zero scrap value.",
                 "url": "https://www.flortekfrpcover.com/municipal-frp-covers",
                 "breadcrumb": {
                     "@id": "https://www.flortekfrpcover.com/municipal-frp-covers#breadcrumb"
@@ -24,8 +24,8 @@ const MunicipalFRPCovers = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans">
             <SEO
-                title="Municipal FRP Covers & Smart City Drainage Solutions | FLORTEK INDUSTRIES PVT. LTD."
-                description="Premium municipal-grade FRP manhole covers and sewer gratings. BS EN 124 certified, zero-theft, and RF-friendly for modern smart city and highway projects."
+                title="Municipal FRP Manhole Covers India | FLORTEK"
+                description="Non-corrosive, anti-theft FRP composite covers designed for municipal drainage, urban storm drains, housing societies and public utility chambers."
                 keywords="Municipal FRP Covers, Smart City FRP Covers, Infrastructure FRP Covers, municipal manhole covers, sewer drainage covers, RF-friendly covers"
                 schema={pageSchema}
                 canonicalUrl="https://www.flortekfrpcover.com/municipal-frp-covers"
@@ -56,7 +56,7 @@ const MunicipalFRPCovers = () => {
                         Municipal FRP Covers & Smart City Gratings
                     </h1>
                     <p className="text-lg md:text-xl text-[#333333] max-w-4xl leading-relaxed">
-                        FLORTEK INDUSTRIES PVT. LTD. manufactures BS EN 124 certified **Municipal FRP Covers** and utility chamber solutions. Designed to solve municipal headaches like theft, corrosion, and heavy maintenance, our composite solutions are built for smart cities, public highways, and stormwater infrastructure.
+                        FLORTEK manufactures <strong>Municipal FRP Covers</strong> and utility chamber solutions rated from 2.5T to D400 (40T). Designed to reduce theft risk, corrosion, and heavy maintenance, our composite covers suit urban drainage, utility networks, and commercial corridors.
                     </p>
                 </motion.div>
             </div>
@@ -129,7 +129,7 @@ const MunicipalFRPCovers = () => {
                                 { icon: Shield, title: "Zero Theft Risk", desc: "No metal content means zero scrap value, ensuring covers remain in place forever." },
                                 { icon: Settings, title: "UV Color Stability", desc: "Formulated with premium pigments to resist fading under harsh direct sunlight." },
                                 { icon: Truck, title: "Quick Shipping", desc: "High production capacity supports bulk orders for government tenders." },
-                                { icon: Award, title: "BS EN 124 Certified", desc: "Fully complies with global testing standards for load ratings up to 40 Tons." }
+                                { icon: Award, title: "Up to 40T Load Rated", desc: "Available across standard nominal load ratings from 2.5T up to D400 (40 Tons)." }
                             ].map((item, i) => (
                                 <div key={i} className="p-4 border border-[#D9D9D9] rounded-2xl bg-white flex gap-3">
                                     <item.icon className="shrink-0 text-black mt-1" size={18} />
