@@ -14,8 +14,8 @@ const FRPManholeCovers = () => {
         "@graph": [
             {
                 "@type": "WebPage",
-                "name": "FRP Manhole Covers Manufacturer & Supplier in India | FLORTEK INDUSTRIES PVT LTD",
-                "description": "Heavy-duty FRP manhole covers manufactured for municipal roadways and industrial hubs. BS EN 124 certified, anti-theft, 2.5T to 40T load capacity.",
+                "name": "FRP Manhole Covers Manufacturer & Supplier in India | FLORTEK",
+                "description": "Heavy-duty FRP manhole covers manufactured in Rajkot, India across 2.5T to 40T nominal load classes. Anti-theft and corrosion-resistant.",
                 "url": "https://www.flortekfrpcover.com/frp-manhole-covers",
                 "breadcrumb": {
                     "@id": "https://www.flortekfrpcover.com/frp-manhole-covers#breadcrumb"
@@ -88,7 +88,7 @@ const FRPManholeCovers = () => {
                         FRP Manhole Covers
                     </h1>
                     <p className="text-lg md:text-xl text-[#333333] max-w-4xl leading-relaxed">
-                        FLORTEK INDUSTRIES PVT. LTD. is India's leading engineering firm manufacturing high-strength, zero-theft, and long-lasting Fiber Reinforced Plastic (FRP) manhole covers. Designed for municipal roads, private townships, and high-impact industrial chambers.
+                        FLORTEK is India's leading engineering firm manufacturing high-strength, zero-theft, and long-lasting Fiber Reinforced Plastic (FRP) manhole covers. Designed for municipal roads, private townships, and high-impact industrial chambers.
                     </p>
                 </motion.div>
             </div>

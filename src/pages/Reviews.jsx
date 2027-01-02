@@ -8,7 +8,7 @@ const Reviews = () => {
     return (
         <div className="bg-white min-h-screen font-sans pt-0">
             <SEO
-                title="Client Reviews & Testimonials | FLORTEK INDUSTRIES PVT. LTD."
+                title="Client Reviews & Testimonials | FLORTEK"
                 description="Read what engineers, architects, and contractors say about Flortek's FRP Manhole Covers and composite solutions."
             />
 

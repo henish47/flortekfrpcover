@@ -2,10 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, CheckCircle, Loader, Package, MessageCircle } from 'lucide-react';
 import Button from '../common/Button';
+import { trackEvent } from '../../utils/analytics';
 
 const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
     const [status, setStatus] = useState('idle'); // idle, submitting, success
     const [requirementText, setRequirementText] = useState('');
+
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [isOpen, onClose]);
 
     useEffect(() => {
         if (isOpen) {
@@ -14,7 +24,8 @@ const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
                     `Product: ${prefill.productName}`,
                     prefill.size ? `Size: ${prefill.size}` : '',
                     prefill.loadClass ? `Load Capacity: ${prefill.loadClass}` : '',
-                    'Quantity: '
+                    'Quantity: ',
+                    'Delivery Location: '
                 ].filter(Boolean);
                 setRequirementText(lines.join('\n'));
             } else {
@@ -25,8 +36,8 @@ const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
 
     const whatsappMessage = encodeURIComponent(
         prefill?.productName
-            ? `Hello Flortek, I would like a quote for:\nProduct: ${prefill.productName}${prefill.size ? `\nSize: ${prefill.size}` : ''}${prefill.loadClass ? `\nLoad Capacity: ${prefill.loadClass}` : ''}`
-            : 'Hello Flortek, I visited your website and I am interested in your FRP products. Please provide more details.'
+            ? `Hello FLORTEK, I am interested in the following product:\nProduct: ${prefill.productName}${prefill.size ? `\nSize: ${prefill.size}` : ''}${prefill.loadClass ? `\nLoad Capacity: ${prefill.loadClass}` : ''}\nQuantity:\nDelivery Location:\n\nPlease share the quotation and further details.`
+            : 'Hello FLORTEK, I visited your website and I am interested in your FRP products. Please provide more details.'
     );
 
     const handleSubmit = async (e) => {
@@ -61,15 +72,18 @@ const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
         setStatus('submitting');
 
         const formData = new FormData(form);
+        if (formData.get("botcheck")) {
+            return;
+        }
         formData.set("requirement", requirement);
         formData.append("access_key", "448d2ed5-cd76-47be-b441-3b9e6279a06c");
         formData.append(
             "subject",
             prefill?.productName
-                ? `Quote Request: ${prefill.productName} | FLORTEK INDUSTRIES PVT. LTD.`
-                : "New Quote Request | FLORTEK INDUSTRIES PVT. LTD."
+                ? `Quote Request: ${prefill.productName} | FLORTEK`
+                : "New Quote Request | FLORTEK"
         );
-        formData.append("from_name", "FLORTEK Industries PVT LTD");
+        formData.append("from_name", "FLORTEK");
         formData.append("message", requirement);
 
         try {
@@ -81,6 +95,13 @@ const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
             const data = await response.json();
 
             if (response.ok && data.success) {
+                trackEvent('generate_lead', {
+                    source: 'inquiry_modal',
+                    product_name: prefill?.productName,
+                    product_size: prefill?.size,
+                    load_class: prefill?.loadClass,
+                    enquiry_type: prefill?.productName ? 'product_quote' : 'general_quote',
+                });
                 setStatus('success');
                 form.reset();
                 setRequirementText('');
@@ -89,10 +110,12 @@ const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
                     setStatus('idle');
                 }, 5000);
             } else {
+                trackEvent('quote_form_error', { source: 'inquiry_modal' });
                 setStatus('idle');
                 alert(data.message || "Something went wrong. Please try again or call us directly.");
             }
         } catch (error) {
+            trackEvent('quote_form_error', { source: 'inquiry_modal' });
             setStatus('idle');
             console.error("Submission error:", error);
             alert("Connection error. Please try again later.");
@@ -135,11 +158,12 @@ const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
                                         <CheckCircle size={32} />
                                     </div>
                                     <h4 className="text-xl font-black text-[#0B1B3D] mb-2">Quote Request Submitted Successfully!</h4>
-                                    <p className="text-black mb-1 font-medium">Thank you for contacting FLORTEK INDUSTRIES PVT. LTD.</p>
+                                    <p className="text-black mb-1 font-medium">Thank you for contacting FLORTEK</p>
                                     <p className="text-black text-sm">We'll contact you shortly.</p>
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit} className="space-y-4">
+                                    <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                                     {prefill?.productName && (
                                         <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#EFF8F1] border border-[#1B8036]/25">
                                             <Package size={16} className="text-[#1B8036] shrink-0 mt-0.5" />

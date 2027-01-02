@@ -1,6 +1,7 @@
-# robots.txt for FLORTEK INDUSTRIES PVT. LTD. (https://www.flortekfrpcover.com)
+# robots.txt for FLORTEK (https://www.flortekfrpcover.com)
 # Optimized for search engines, AI search retrieval, and verified indexing.
-# Security note: Private APIs and raw JSON config files remain disallowed.
+# Security note: Per RFC 9309, specific User-agent groups do not inherit Disallow rules
+# from User-agent: *, so /api/ and /*.json$ are explicitly disallowed in every group.
 
 User-agent: *
 Allow: /
@@ -16,6 +17,8 @@ User-agent: Googlebot
 Allow: /
 Allow: /images/
 Allow: /pdfs/
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: Googlebot-Image
 Allow: /images/
@@ -23,44 +26,70 @@ Allow: /*.webp$
 Allow: /*.png$
 Allow: /*.jpg$
 Allow: /*.jpeg$
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: Applebot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # AI Search & Live Retrieval Crawlers (Separated from Training Bots)
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: Claude-User
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # AI Model Training Crawlers (Existing site policy preserved: Allow)
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # Host & Sitemap
 Host: https://www.flortekfrpcover.com

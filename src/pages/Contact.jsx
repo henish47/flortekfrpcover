@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import SEO from '../components/common/SEO';
-import { Phone, Mail, MapPin, CheckCircle, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, CheckCircle, Send, ExternalLink, MessageCircle } from 'lucide-react';
 import Section from '../components/common/Section';
 import Button from '../components/common/Button';
 import { motion, AnimatePresence } from 'framer-motion';
+import businessInfo from '../data/businessInfo';
+import { trackEvent } from '../utils/analytics';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -50,12 +52,14 @@ const Contact = () => {
             return;
         }
 
+        if (e.target.elements?.botcheck?.checked) return;
+
         setStatus('submitting');
 
         const formDataObj = new FormData();
         formDataObj.append("access_key", "448d2ed5-cd76-47be-b441-3b9e6279a06c");
-        formDataObj.append("subject", "New Quote Request | FLORTEK INDUSTRIES PVT. LTD.");
-        formDataObj.append("from_name", "FLORTEK Industries PVT LTD");
+        formDataObj.append("subject", "New Quote Request | FLORTEK");
+        formDataObj.append("from_name", "FLORTEK");
         
         formDataObj.append("name", name);
         formDataObj.append("phone", phone);
@@ -74,13 +78,16 @@ const Contact = () => {
             const data = await response.json();
 
             if (response.ok && data.success) {
+                trackEvent('generate_lead', { source: 'contact_page', enquiry_type: 'general_contact' });
                 setStatus('success');
                 setFormData({ name: '', email: '', phone: '', company: '', country: 'India', requirements: '' });
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
+                trackEvent('quote_form_error', { source: 'contact_page' });
                 setStatus('error');
             }
         } catch (error) {
+            trackEvent('quote_form_error', { source: 'contact_page' });
             setStatus('error');
             console.error("Form submission error:", error);
         }
@@ -89,16 +96,16 @@ const Contact = () => {
     return (
         <div className="bg-white min-h-screen font-sans pt-24 md:pt-32 pb-20">
             <SEO
-                title="Buy FRP Manhole Covers Wholesale | Contact FLORTEK INDUSTRIES PVT. LTD."
+                title="Buy FRP Manhole Covers Wholesale | Contact FLORTEK"
                 description="Get custom pricing & catalog list of Flortek composite FRP/GRP manhole covers. Contact our sales department in Rajkot, Gujarat for bulk wholesale quotes."
-                keywords="contact FLORTEK INDUSTRIES PVT. LTD., buy FRP manhole covers wholesale, custom GRP cover enquiry, bulk drainage covers price, B2B composite cover manufacturer Rajkot, wholesale RF-friendly covers quote"
+                keywords="contact FLORTEK, buy FRP manhole covers wholesale, custom GRP cover enquiry, bulk drainage covers price, B2B composite cover manufacturer Rajkot, wholesale RF-friendly covers quote"
                 schema={{
                     "@context": "https://schema.org",
                     "@graph": [
                         {
                             "@type": "ContactPage",
-                            "name": "Contact FLORTEK INDUSTRIES PVT. LTD.",
-                            "description": "Get in touch with FLORTEK INDUSTRIES PVT. LTD. for bulk inquiries about FRP manhole covers.",
+                            "name": "Contact FLORTEK",
+                            "description": "Get in touch with FLORTEK for bulk inquiries about FRP manhole covers.",
                             "url": "https://www.flortekfrpcover.com/contact",
                             "breadcrumb": {
                                 "@id": "https://www.flortekfrpcover.com/contact#breadcrumb"
@@ -134,10 +141,18 @@ const Contact = () => {
                                     <div>
                                         <h4 className="font-bold text-black uppercase tracking-tight text-sm">Address</h4>
                                         <p className="text-black font-medium leading-relaxed mt-1 text-sm">
-                                            Radhe Industrial Zone, Survey No.99/1-2,<br />
-                                            Plot No.4/37, Veraval Shapar,<br />
-                                            Rajkot - 360024, Gujarat, India
+                                            {businessInfo.address.line1},<br />
+                                            {businessInfo.address.line2},<br />
+                                            {businessInfo.address.city} - {businessInfo.address.postalCode}, {businessInfo.address.state}, {businessInfo.address.country}
                                         </p>
+                                        <a
+                                            href={businessInfo.geo.mapsDirectionsUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B8036] hover:underline mt-2"
+                                        >
+                                            <ExternalLink size={13} /> Get Directions on Google Maps
+                                        </a>
                                     </div>
                                 </div>
 
@@ -146,9 +161,26 @@ const Contact = () => {
                                         <Phone size={24} />
                                     </div>
                                     <div>
-                                        <h4 className="font-bold text-black uppercase tracking-tight text-sm">Phone & WhatsApp</h4>
-                                        <p className="text-black font-bold mt-1 text-sm">+91 80008 88620</p>
-                                        <p className="text-xs text-black/70 font-medium mt-1 uppercase tracking-wider">Mon-Sat, 9am - 6pm IST</p>
+                                        <h4 className="font-bold text-black uppercase tracking-tight text-sm">Phone &amp; WhatsApp</h4>
+                                        <div className="mt-1 space-y-1">
+                                            <a href={businessInfo.phones.primary.href} className="block text-black font-bold hover:text-[#1B8036] transition-colors text-sm">
+                                                {businessInfo.phones.primary.display}
+                                            </a>
+                                            <a href={businessInfo.phones.secondary.href} className="block text-black font-bold hover:text-[#1B8036] transition-colors text-sm">
+                                                {businessInfo.phones.secondary.display}
+                                            </a>
+                                            <a
+                                                href={businessInfo.phones.primary.whatsapp}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1 text-xs font-bold text-[#1B8036] hover:underline pt-0.5"
+                                            >
+                                                <MessageCircle size={13} /> WhatsApp Enquiry
+                                            </a>
+                                        </div>
+                                        <p className="text-xs text-black/70 font-medium mt-1.5 uppercase tracking-wider">
+                                            {businessInfo.openingHours.display}
+                                        </p>
                                     </div>
                                 </div>
 
@@ -158,17 +190,18 @@ const Contact = () => {
                                     </div>
                                     <div>
                                         <h4 className="font-bold text-black uppercase tracking-tight text-sm">Email</h4>
-                                        <a href="mailto:flortekindustries@gmail.com" className="text-black font-medium hover:text-[#1B8036] transition-colors mt-1 block text-sm">
-                                            flortekindustries@gmail.com
+                                        <a href={`mailto:${businessInfo.email}`} className="text-black font-medium hover:text-[#1B8036] transition-colors mt-1 block text-sm">
+                                            {businessInfo.email}
                                         </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Map or Image Placeholder - simplified */}
+                        {/* Verified Google Maps Embed with Accessible Title */}
                         <div className="rounded-2xl overflow-hidden h-64 bg-[#F5F5F5] border border-[#D9D9D9]">
                             <iframe
+                                title="FLORTEK Location Map - Veraval Shapar, Rajkot, Gujarat"
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10470.140782488901!2d70.79688149363858!3d22.150944967781953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f0786239eebca59%3A0xe89ef5df473b6e77!2sFlortek%20Industries!5e0!3m2!1sen!2sin!4v1769419594411!5m2!1sen!2sin"
                                 width="100%"
                                 height="100%"
@@ -186,6 +219,7 @@ const Contact = () => {
                         <h3 className="text-2xl font-black text-black mb-6 uppercase tracking-tight">Send us a Message</h3>
 
                         <form onSubmit={handleSubmit} className="space-y-6">
+                            <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label className="block text-xs font-bold uppercase tracking-wider text-black mb-2">My Name *</label>
@@ -302,7 +336,7 @@ const Contact = () => {
                                         <CheckCircle size={32} />
                                     </div>
                                     <h3 className="text-xl font-black text-[#0B1B3D] mb-2 uppercase tracking-tight">Quote Request Submitted Successfully!</h3>
-                                    <p className="text-black text-center max-w-xs mb-1 font-medium">Thank you for contacting FLORTEK INDUSTRIES PVT. LTD.</p>
+                                    <p className="text-black text-center max-w-xs mb-1 font-medium">Thank you for contacting FLORTEK</p>
                                     <p className="text-black text-center max-w-xs font-medium">We'll contact you shortly.</p>
                                 </motion.div>
                             )}

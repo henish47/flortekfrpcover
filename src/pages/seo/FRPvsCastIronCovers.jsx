@@ -11,7 +11,7 @@ const FRPvsCastIronCovers = () => {
         "@graph": [
             {
                 "@type": "WebPage",
-                "name": "FRP Composite vs Cast Iron Manhole Covers | FLORTEK INDUSTRIES PVT. LTD.",
+                "name": "FRP Composite vs Cast Iron Manhole Covers | FLORTEK",
                 "description": "Read the engineering comparison between FRP composite covers and traditional Cast Iron manhole lids. Discover why municipalities choose corrosion-proof, zero-theft composite covers.",
                 "url": "https://www.flortekfrpcover.com/frp-vs-cast-iron-covers",
                 "breadcrumb": {
@@ -24,7 +24,7 @@ const FRPvsCastIronCovers = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans">
             <SEO
-                title="FRP vs Cast Iron Manhole Covers | Best Alternative | FLORTEK INDUSTRIES PVT. LTD."
+                title="FRP vs Cast Iron Manhole Covers | Best Alternative | FLORTEK"
                 description="Comprehensive technical comparison between FRP composite and Cast Iron manhole covers. Discover why FRP is the best alternative to cast iron for B2B buyers."
                 keywords="FRP vs Cast Iron Covers, Best Alternative to Cast Iron Covers, Composite Covers vs Cast Iron, composite vs metal manhole covers, non-metallic utility lids"
                 schema={pageSchema}
@@ -181,10 +181,10 @@ const FRPvsCastIronCovers = () => {
                         <h3 className="text-xl font-bold text-black uppercase tracking-tight">Standard Compliance Certifications</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {[
-                                { icon: Shield, title: "BS EN 124 Certified", desc: "Meets exact European load requirements for classes A15 through D400." },
-                                { icon: Settings, title: "Self-Extinguishing", desc: "Formulated with flame retardants, ensuring safety in utility ducts." },
-                                { icon: Truck, title: "Logistics Optimization", desc: "Lower density means double the quantity can be loaded in standard containers." },
-                                { icon: Award, title: "ISO 9001 Facility", desc: "Rigorous quality controls guarantee identical compound ratios for all batches." }
+                                { icon: Shield, title: "A15–D400 Load Classes", desc: "Engineered across nominal load tiers from 2.5T up to D400 (40T). Confirm project test requirements prior to tender." },
+                                { icon: Settings, title: "Non-Conductive Material", desc: "Composite polymer offers electrical insulation and moisture resistance in utility areas." },
+                                { icon: Truck, title: "Logistics Optimization", desc: "Lower weight simplifies handling and loading compared with cast iron covers." },
+                                { icon: Award, title: "Consistent Batch Checks", desc: "Dimension and quality checks carried out prior to dispatch." }
                             ].map((item, i) => (
                                 <div key={i} className="p-4 border border-[#D9D9D9] rounded-2xl bg-white flex gap-3">
                                     <item.icon className="shrink-0 text-black mt-1" size={18} />

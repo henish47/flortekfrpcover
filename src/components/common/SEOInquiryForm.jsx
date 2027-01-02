@@ -46,12 +46,14 @@ const SEOInquiryForm = ({ subject = "SEO Landing Page Inquiry" }) => {
             return;
         }
 
+        if (e.target.elements?.botcheck?.checked) return;
+
         setStatus('submitting');
 
         const formDataObj = new FormData();
         formDataObj.append("access_key", "448d2ed5-cd76-47be-b441-3b9e6279a06c");
-        formDataObj.append("subject", "New Quote Request | FLORTEK INDUSTRIES PVT. LTD.");
-        formDataObj.append("from_name", "FLORTEK Industries PVT LTD");
+        formDataObj.append("subject", "New Quote Request | FLORTEK");
+        formDataObj.append("from_name", "FLORTEK");
         
         formDataObj.append("Lead Source", subject);
         formDataObj.append("name", name);
@@ -103,7 +105,7 @@ const SEOInquiryForm = ({ subject = "SEO Landing Page Inquiry" }) => {
                     Need FRP Covers?
                 </h3>
                 <p className="text-xs md:text-sm text-black mt-1 font-bold">
-                    Get Factory Direct Pricing from FLORTEK INDUSTRIES PVT. LTD.
+                    Get Factory Direct Pricing from FLORTEK
                 </p>
             </div>
 
@@ -120,7 +122,7 @@ const SEOInquiryForm = ({ subject = "SEO Landing Page Inquiry" }) => {
                         </div>
                         <h4 className="text-2xl font-black uppercase tracking-tight text-black mb-2">Quote Request Submitted Successfully!</h4>
                         <p className="text-sm text-black max-w-xs mx-auto leading-relaxed mb-1 font-medium">
-                            Thank you for contacting FLORTEK INDUSTRIES PVT. LTD.
+                            Thank you for contacting FLORTEK.
                         </p>
                         <p className="text-sm text-black max-w-xs mx-auto leading-relaxed font-medium">
                             We'll contact you shortly.
@@ -128,6 +130,7 @@ const SEOInquiryForm = ({ subject = "SEO Landing Page Inquiry" }) => {
                     </motion.div>
                 ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
+                        <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                         <div>
                             <label className="block text-[10px] font-black uppercase tracking-wider text-black mb-1">Your Name *</label>
                             <input

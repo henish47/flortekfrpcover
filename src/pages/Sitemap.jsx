@@ -44,21 +44,24 @@ const Sitemap = () => {
         { name: 'Blog: FRP Cover Price Guide in India', path: '/blog/frp-cover-price-guide-india' },
         { name: 'Blog: Heavy Duty FRP Covers: Features and Applications', path: '/blog/heavy-duty-frp-covers-features-applications' },
         { name: 'Blog: Why FRP Covers are Replacing Cast Iron Covers', path: '/blog/why-frp-covers-replacing-cast-iron' },
+        { name: 'Guide: B125 vs C250 vs D400 Load Classes Explained', path: '/blog/b125-vs-c250-vs-d400-load-classes' },
+        { name: 'Guide: FRP Manhole Cover Size Selection Guide', path: '/blog/frp-manhole-cover-size-selection-guide' },
+        { name: 'Guide: FRP vs RCC Manhole Covers Comparison', path: '/blog/frp-vs-rcc-manhole-covers' },
     ];
 
     return (
         <div className="bg-white min-h-screen pt-24 pb-16 font-sans">
             <SEO
-                title="Sitemap | FLORTEK INDUSTRIES PVT. LTD."
-                description="Navigate through FLORTEK INDUSTRIES PVT. LTD.'s complete website structure. Find links to all our products, categories, and company information."
-                keywords="FLORTEK INDUSTRIES PVT. LTD. sitemap, website navigation index, composite cover pages sitemap, GRP manhole cover links"
+                title="Sitemap | FLORTEK"
+                description="Navigate through FLORTEK's complete website structure. Find links to all our products, categories, and company information."
+                keywords="FLORTEK sitemap, website navigation index, composite cover pages sitemap, GRP manhole cover links"
                 schema={{
                     "@context": "https://schema.org",
                     "@graph": [
                         {
                             "@type": "WebPage",
-                            "name": "Sitemap | FLORTEK INDUSTRIES PVT. LTD.",
-                            "description": "Navigate through FLORTEK INDUSTRIES PVT. LTD.'s complete website structure. Find links to all our products, categories, and company information.",
+                            "name": "Sitemap | FLORTEK",
+                            "description": "Navigate through FLORTEK's complete website structure. Find links to all our products, categories, and company information.",
                             "url": "https://www.flortekfrpcover.com/sitemap",
                             "breadcrumb": {
                                 "@id": "https://www.flortekfrpcover.com/sitemap#breadcrumb"
@@ -77,7 +80,7 @@ const Sitemap = () => {
                         Sitemap
                     </h1>
                     <p className="text-lg text-[#333333] max-w-2xl mx-auto">
-                        Overview of FLORTEK INDUSTRIES PVT. LTD. website content and structure.
+                        Overview of FLORTEK website content and structure.
                     </p>
                     <div className="h-1 w-24 bg-black mx-auto mt-6 rounded-full" />
                 </div>
@@ -150,7 +153,16 @@ const Sitemap = () => {
                                 className="px-6 py-3 bg-white text-black font-bold rounded-xl hover:bg-[#F5F5F5] transition-colors flex items-center gap-2"
                             >
                                 <ExternalLink size={18} />
-                                Download Brochure
+                                Product Brochure PDF
+                            </a>
+                            <a
+                                href="/pdfs/flortek-complete-size-chart.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-6 py-3 bg-[#1B8036] text-white font-bold rounded-xl hover:bg-[#146028] transition-colors flex items-center gap-2"
+                            >
+                                <ExternalLink size={18} />
+                                4-Page Size Chart PDF
                             </a>
                             <Link
                                 to="/contact"

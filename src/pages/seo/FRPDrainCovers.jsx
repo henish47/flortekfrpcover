@@ -56,7 +56,7 @@ const FRPDrainCovers = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans">
             <SEO
-                title="FRP Drain Covers & Stormwater Channel Gratings | FLORTEK INDUSTRIES PVT. LTD."
+                title="FRP Drain Covers & Stormwater Channel Gratings | FLORTEK"
                 description="High-strength FRP drain covers and composite stormwater gratings for residential driveways, commercial paths, and industrial processing units."
                 keywords="FRP Drain Covers, Composite Drain Covers, Drainage Gratings, Storm Water Channel Covers, Gutter Cover Manufacturer India"
                 schema={pageSchema}
@@ -88,7 +88,7 @@ const FRPDrainCovers = () => {
                         FRP Drain Covers & Gratings
                     </h1>
                     <p className="text-lg md:text-xl text-[#333333] max-w-4xl leading-relaxed">
-                        FLORTEK INDUSTRIES PVT. LTD. manufactures premium FRP drain covers and stormwater channel gratings. Engineered to manage municipal runoff and industrial chemical effluents with zero corrosion and long-term durability.
+                        FLORTEK manufactures premium FRP drain covers and stormwater channel gratings. Engineered to manage municipal runoff and industrial chemical effluents with zero corrosion and long-term durability.
                     </p>
                 </motion.div>
             </div>

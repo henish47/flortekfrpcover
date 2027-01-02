@@ -19,6 +19,7 @@ const lazyPages = {
   Installation: React.lazy(() => import('./pages/Installation')),
   Sitemap: React.lazy(() => import('./pages/Sitemap')),
   FAQPage: React.lazy(() => import('./pages/FAQPage')),
+  NotFound: React.lazy(() => import('./pages/NotFound')),
   FRPManholeCovers: React.lazy(() => import('./pages/seo/FRPManholeCovers')),
   FRPDrainCovers: React.lazy(() => import('./pages/seo/FRPDrainCovers')),
   FRPCableTrenchCovers: React.lazy(() => import('./pages/seo/FRPCableTrenchCovers')),
@@ -117,12 +118,12 @@ const AppContent = ({ isSSR = false, pages = lazyPages }) => {
       <Route path="/blog/frp-manhole-cover-size-selection-guide" element={<P.SizeSelectionGuide />} />
       <Route path="/blog/frp-vs-rcc-manhole-covers" element={<P.FRPvsRCCCovers />} />
 
-      <Route path="*" element={<P.Home />} />
+      <Route path="*" element={<P.NotFound />} />
     </Routes>
   );
 
   return (
-    <div className="flex flex-col min-h-screen font-sans bg-white text-[#333333]">
+    <div className="flex flex-col min-h-screen font-sans bg-white text-[#333333] pb-14 md:pb-0">
       <Header />
       <main className="flex-grow">
         {isSSR ? routeElements : (

@@ -11,7 +11,7 @@ const IndustrialFRPCovers = () => {
         "@graph": [
             {
                 "@type": "WebPage",
-                "name": "Corrosion-Proof Industrial FRP Covers | Flortek Industries PVT. LTD.",
+                "name": "Corrosion-Proof Industrial FRP Covers | FLORTEK",
                 "description": "High-performance composite FRP manhole covers and sewer gratings for industrial manufacturing plants, chemical zones, warehouses, and storage depots.",
                 "url": "https://www.flortekfrpcover.com/industrial-frp-covers",
                 "breadcrumb": {
@@ -24,7 +24,7 @@ const IndustrialFRPCovers = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans">
             <SEO
-                title="Industrial FRP Covers & Factory Manhole Lids | FLORTEK INDUSTRIES PVT. LTD."
+                title="Industrial FRP Covers & Factory Manhole Lids | FLORTEK"
                 description="Heavy duty industrial FRP manhole covers and chemical-resistant gratings. Certified to Class C250 and D400. Perfect for chemical factories and logistics parks."
                 keywords="Industrial FRP Covers, FRP Covers for Factories, Heavy Duty Industrial Covers, chemical resistant manhole covers, factory drain gratings"
                 schema={pageSchema}
@@ -56,7 +56,7 @@ const IndustrialFRPCovers = () => {
                         Industrial FRP Covers & Gratings
                     </h1>
                     <p className="text-lg md:text-xl text-[#333333] max-w-4xl leading-relaxed">
-                        FLORTEK INDUSTRIES PVT. LTD. manufactures engineering-grade **Industrial FRP Covers** and factory drainage gratings. Certified for heavy wheel loads (Class C250 & D400) and engineered with high-resistance resin matrixes to survive the chemical, electrical, and physical stresses of factory floors.
+                        FLORTEK manufactures engineering-grade **Industrial FRP Covers** and factory drainage gratings. Certified for heavy wheel loads (Class C250 & D400) and engineered with high-resistance resin matrixes to survive the chemical, electrical, and physical stresses of factory floors.
                     </p>
                 </motion.div>
             </div>

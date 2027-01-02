@@ -1,0 +1,88 @@
+name: IndexNow Production Submission
+
+on:
+  # Option 1: Manual owner-approved submission (defaults to dry-run)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Submission mode: dry-run, changed, or all"
+        required: true
+        default: "dry-run"
+        type: choice
+        options:
+          - dry-run
+          - changed
+          - all
+      since_ref:
+        description: "Git ref to diff against (used when mode=changed)"
+        required: false
+        default: "HEAD~1"
+        type: string
+      confirm_production:
+        description: "Explicitly confirm production submission (required for live submit)"
+        required: false
+        default: false
+        type: boolean
+
+  # Option 2: Post-deployment trigger — strictly dormant until owner sets
+  # repository variable INDEXNOW_AUTO_ENABLED=true after approving production release.
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    name: Submit Canonical Production URLs to IndexNow
+    runs-on: ubuntu-latest
+    if: >
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'deployment_status' &&
+       github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production' &&
+       vars.INDEXNOW_AUTO_ENABLED == 'true')
+
+    steps:
+      - name: Checkout repository with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and verify quality gate
+        run: |
+          npm run build
+          npm run quality-gate
+
+      - name: Run IndexNow (Dry Run or Approved Production Submit)
+        env:
+          INDEXNOW_HOST: www.flortekfrpcover.com
+          ALLOW_INDEXNOW_SUBMIT: "false"
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.mode }}" = "dry-run" ]; then
+              node scripts/indexnow.mjs --dry-run --all
+            elif [ "${{ inputs.confirm_production }}" != "true" ]; then
+              echo "Refusing live submission: confirm_production must be true."
+              exit 1
+            elif [ "${{ inputs.mode }}" = "all" ]; then
+              ALLOW_INDEXNOW_SUBMIT=true node scripts/indexnow.mjs --submit --all --confirm-production
+            else
+              ALLOW_INDEXNOW_SUBMIT=true node scripts/indexnow.mjs --submit --since "${{ inputs.since_ref }}" --confirm-production
+            fi
+          else
+            # deployment_status (Production + INDEXNOW_AUTO_ENABLED == 'true')
+            ALLOW_INDEXNOW_SUBMIT=true node scripts/indexnow.mjs --submit --since HEAD~1 --confirm-production
+          fi

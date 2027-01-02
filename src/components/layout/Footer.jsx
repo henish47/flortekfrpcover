@@ -11,9 +11,13 @@ const Footer = () => {
                     <div>
                         <div className="mb-6">
                             <img
-                                src="/flortek_logo_2.webp"
-                                alt="FLORTEK INDUSTRIES PVT. LTD. - FRP Manhole Cover Manufacturer Logo"
-                                title="FLORTEK INDUSTRIES PVT. LTD. - FRP Manhole Cover Manufacturer Logo"
+                                src="/images/thumbs/flortek-logo-320.webp"
+                                srcSet="/images/thumbs/flortek-logo-320.webp 320w, /images/thumbs/flortek-logo-640.webp 640w"
+                                sizes="149px"
+                                alt="FLORTEK - FRP Manhole Cover Manufacturer Logo"
+                                title="FLORTEK - FRP Manhole Cover Manufacturer Logo"
+                                width={149}
+                                height={48}
                                 loading="lazy"
                                 decoding="async"
                                 className="h-12 w-auto object-contain"
@@ -43,7 +47,7 @@ const Footer = () => {
                                 <MessageCircle size={18} />
                             </a>
                             <a
-                                href="https://www.instagram.com/flortek_frp_manhole_cover?igsh=bTV6dDkzandraTgy"
+                                href="https://www.instagram.com/flortekfrpcover/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="w-10 h-10 rounded-full bg-[#0B1B3D] flex items-center justify-center text-white hover:bg-[#1B8036] transition-all duration-300 shadow-sm"
@@ -64,6 +68,7 @@ const Footer = () => {
                                 { name: 'Home', path: '/' },
                                 { name: 'About Us', path: '/about' },
                                 { name: 'Our Products', path: '/products' },
+                                { name: 'Sizes & Selector', path: '/sizes' },
                                 { name: 'Applications', path: '/applications' },
                                 { name: 'Installation', path: '/installation' },
                                 { name: 'Reviews', path: '/reviews' },
@@ -122,6 +127,9 @@ const Footer = () => {
                         <ul className="space-y-3">
                             {[
                                 { name: 'Blog Hub', path: '/blog' },
+                                { name: 'B125 / C250 / D400 Guide', path: '/blog/b125-vs-c250-vs-d400-load-classes' },
+                                { name: 'Size Selection Guide', path: '/blog/frp-manhole-cover-size-selection-guide' },
+                                { name: 'FRP vs RCC Guide', path: '/blog/frp-vs-rcc-manhole-covers' },
                                 { name: 'Top Manufacturers', path: '/blog/top-10-frp-manhole-cover-manufacturers-india' },
                                 { name: 'Industrial Access', path: '/blog/best-frp-manhole-covers-industrial-applications' },
                                 { name: 'FRP vs Cast Iron Guide', path: '/blog/frp-vs-cast-iron-manhole-covers-comparison' },
@@ -158,7 +166,10 @@ const Footer = () => {
                             </li>
                             <li className="flex items-center gap-3 text-[#0B1B3D]/85 group">
                                 <Phone className="shrink-0 text-[#0B1B3D]" size={16} />
-                                <a href="tel:+918000888620" className="group-hover:text-[#1B8036] transition-colors">+91 80008 88620</a>
+                                <div className="flex flex-col gap-1">
+                                    <a href="tel:+918000888620" className="inline-flex items-center min-h-[28px] py-1 group-hover:text-[#135E28] transition-colors">+91 80008 88620</a>
+                                    <a href="tel:+919724035200" className="inline-flex items-center min-h-[28px] py-1 group-hover:text-[#135E28] transition-colors">+91 97240 35200</a>
+                                </div>
                             </li>
                             <li className="flex items-center gap-3 text-[#0B1B3D]/85 group">
                                 <Mail className="shrink-0 text-[#0B1B3D]" size={16} />
@@ -168,12 +179,12 @@ const Footer = () => {
                     </div>
                 </div>
 
-                <div className="border-t border-[#0B1B3D]/15 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-extrabold uppercase tracking-wider text-[#0B1B3D]/80">
-                    <p>&copy; {new Date().getFullYear()} FLORTEK INDUSTRIES PVT. LTD. All rights reserved.</p>
+                <div className="border-t border-[#0B1B3D]/15 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-extrabold uppercase tracking-wider text-[#0B1B3D]">
+                    <p>&copy; {new Date().getFullYear()} FLORK INDUTRIES PRIVATE LIMITED (FLORTEK). All rights reserved.</p>
                     <div className="flex gap-6">
-                        <a href="#" className="hover:text-[#1B8036] transition-colors">Privacy Policy</a>
-                        <a href="#" className="hover:text-[#1B8036] transition-colors">Terms of Service</a>
-                        <Link to="/sitemap" className="hover:text-[#1B8036] transition-colors">Sitemap</Link>
+                        <span className="text-[#0B1B3D]" title="Policy page pending owner approval">Privacy Policy</span>
+                        <span className="text-[#0B1B3D]" title="Terms page pending owner approval">Terms of Service</span>
+                        <Link to="/sitemap" className="hover:text-[#135E28] transition-colors">Sitemap</Link>
                     </div>
                 </div>
             </div>

@@ -198,7 +198,7 @@ const FRPComparisonMatrix = () => {
                                                 <div className="w-5 h-5 rounded-full bg-[#1B8036] text-white flex items-center justify-center shrink-0">
                                                     <Check size={12} strokeWidth={3} />
                                                 </div>
-                                                <h4 className="text-xs font-black uppercase tracking-wider text-[#1B8036]">
+                                                <h4 className="text-xs font-black uppercase tracking-wider text-[#135E28]">
                                                     FLORTEK FRP COMPOSITE
                                                 </h4>
                                             </div>
@@ -210,7 +210,7 @@ const FRPComparisonMatrix = () => {
                                             </p>
                                         </div>
 
-                                        <div className="mt-4 pt-3 border-t border-[#1B8036]/20 flex items-center justify-between text-[10px] font-black uppercase text-[#1B8036]">
+                                        <div className="mt-4 pt-3 border-t border-[#1B8036]/20 flex items-center justify-between text-[10px] font-black uppercase text-[#135E28]">
                                             <span>Superior Engineering</span>
                                             <ShieldCheck size={14} />
                                         </div>
@@ -274,7 +274,7 @@ const FRPComparisonMatrix = () => {
                         <h3 className="text-xl md:text-2xl font-black uppercase tracking-tight mb-2">
                             Ready to Replace Stolen or Rusted Covers?
                         </h3>
-                        <p className="text-white/90 text-xs md:text-sm font-medium">
+                        <p className="text-white text-xs md:text-sm font-medium">
                             Contact Flortek for custom size molds, municipal branding, and bulk wholesale pricing.
                         </p>
                     </div>

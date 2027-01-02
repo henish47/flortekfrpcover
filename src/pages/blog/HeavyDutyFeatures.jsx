@@ -19,11 +19,11 @@ const HeavyDutyFeatures = () => {
                 "dateModified": "2026-06-05",
                 "author": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD."
+                    "name": "FLORTEK"
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                    "name": "FLORTEK",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://www.flortekfrpcover.com/logo.png"
@@ -36,7 +36,7 @@ const HeavyDutyFeatures = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans text-black">
             <SEO
-                title="Heavy Duty FRP Covers: Features & Applications | FLORTEK INDUSTRIES PVT. LTD."
+                title="Heavy Duty FRP Covers: Features & Applications | FLORTEK"
                 description="Engineering overview of heavy duty FRP covers. Study Class D400 composite manhole covers, raw material molding processes, and highway applications."
                 keywords="Heavy Duty FRP Covers, D400 Composite Covers, High Load Capacity Manhole Lids, buy bulk commercial covers"
                 schema={pageSchema}
@@ -75,7 +75,7 @@ const HeavyDutyFeatures = () => {
                     <div className="mt-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-750x750-D400-FLORTEK.jpg" 
-                            alt="Heavy Duty Class D400 750x750mm FRP Manhole Cover branded FLORTEK by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Heavy Duty Class D400 750x750mm FRP Manhole Cover branded FLORTEK by FLORTEK" 
                             title="FLORTEK 750x750mm Class D400 FRP Manhole Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -110,7 +110,7 @@ const HeavyDutyFeatures = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/900 X 900_124_C250.PNG" 
-                            alt="Class C250 High Capacity Composite Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Class C250 High Capacity Composite Cover manufactured by FLORTEK" 
                             title="FLORTEK Class C250 Composite Manhole Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -197,7 +197,7 @@ const HeavyDutyFeatures = () => {
                                 { icon: Shield, title: "Fiberglass Grid", desc: "Cross-woven fiber reinforcement handles high wheel loads." },
                                 { icon: Settings, title: "Zero Air Voids", desc: "High-pressure compression molding creates a dense structure." },
                                 { icon: Truck, title: "Industrial Colors", desc: "Available in standard black or grey, with custom options on request." },
-                                { icon: Award, title: "BS EN 124 Certified", desc: "Tested to meet international load-bearing standards." }
+                                { icon: Award, title: "Heavy-Duty Load Classes", desc: "Available across B125 (12.5T), C250 (25T), and D400 (40T) nominal load ratings." }
                             ].map((item, i) => (
                                 <div key={i} className="p-4 border border-[#D9D9D9] rounded-2xl bg-white flex gap-3">
                                     <item.icon className="shrink-0 text-black mt-1" size={18} />
@@ -213,7 +213,7 @@ const HeavyDutyFeatures = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-600x600-D400-FLORTEK.jpg" 
-                            alt="Heavy Duty Class D400 600x600mm FRP Manhole Cover branded FLORTEK by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Heavy Duty Class D400 600x600mm FRP Manhole Cover branded FLORTEK by FLORTEK" 
                             title="FLORTEK 600x600mm Class D400 FRP Manhole Cover" 
                             loading="lazy" 
                             decoding="async" 

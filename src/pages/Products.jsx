@@ -1268,112 +1268,53 @@ const Products = () => {
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "ItemList",
-                "name": "FLORTEK FRP Manhole Covers & Drainage Gratings Catalog",
-                "description": "Full product catalog of BS EN 124 certified FRP and composite covers manufactured by FLORTEK INDUSTRIES.",
-                "numberOfItems": 5,
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "item": {
-                            "@type": "Product",
-                            "name": "FRP Square Manhole Covers (18x18, 24x24, 600x600mm)",
-                            "description": "Heavy-duty FRP square manhole covers tested to BS EN 124 standards for municipal sewer chambers, commercial pavements, and residential developments.",
-                            "image": "https://www.flortekfrpcover.com/images/square/FRP-24x24-2.5T-FW.png",
-                            "brand": { "@type": "Brand", "name": "FLORTEK" },
-                            "manufacturer": { "@type": "Organization", "name": "FLORTEK INDUSTRIES PVT. LTD." },
-                            "offers": {
-                                "@type": "AggregateOffer",
-                                "priceCurrency": "INR",
-                                "lowPrice": "1100",
-                                "highPrice": "12000",
-                                "offerCount": "12",
-                                "availability": "https://schema.org/InStock"
-                            }
+                "@type": "CollectionPage",
+                "@id": "https://www.flortekfrpcover.com/products#collection",
+                "name": "FLORTEK FRP Product Catalogue (88 Designs)",
+                "description": "Complete catalogue of 88 FRP and composite product designs across 5 categories: Manhole Covers, Heavy Duty, Recessed Covers, Gulley Covers, and Moulded Gratings.",
+                "url": "https://www.flortekfrpcover.com/products",
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "name": "FLORTEK Product Categories",
+                    "numberOfItems": 5,
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": "FRP Manhole Covers (Light & Medium Duty, 2.5T / 5T)",
+                            "description": "Square, rectangular, and round FRP manhole covers for residential, commercial, and light-traffic chambers (31 catalogue designs).",
+                            "url": "https://www.flortekfrpcover.com/products"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Heavy Duty FRP Covers (B125 / C250 / D400)",
+                            "description": "Heavy-duty composite covers rated 12.5T, 25T, and 40T for roads, kerbside channels, and industrial bays (33 catalogue designs).",
+                            "url": "https://www.flortekfrpcover.com/heavy-duty-frp-covers"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 3,
+                            "name": "FRP Recessed Manhole Covers (35 mm & 65 mm Tray Depth)",
+                            "description": "Recessed composite covers designed for tile, paver, or concrete infill matching surrounding finishes (4 catalogue designs).",
+                            "url": "https://www.flortekfrpcover.com/products"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 4,
+                            "name": "FRP Water Gulley Covers & Drainage Gratings",
+                            "description": "Composite water gulley covers and drainage grates for pedestrian, 2.5T, 5T, and B125 applications (17 catalogue designs).",
+                            "url": "https://www.flortekfrpcover.com/frp-drain-covers"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 5,
+                            "name": "FRP / GRP Moulded Gratings (25 mm, 30 mm, 38 mm)",
+                            "description": "Corrosion-resistant moulded grating panels in 1220 x 3660 mm (38 x 38 mm mesh) with 31 close-rib dimensions (3 thickness series).",
+                            "url": "https://www.flortekfrpcover.com/sizes"
                         }
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "item": {
-                            "@type": "Product",
-                            "name": "FRP Circular Manhole Covers (18\", 24\", 600mm Diameter)",
-                            "description": "Precision-engineered circular composite covers for deep inspection shafts, storm drains, and municipal pipelines. Anti-theft and corrosion resistant.",
-                            "image": "https://www.flortekfrpcover.com/images/circular/Round%2024%205T.jpg.jpeg",
-                            "brand": { "@type": "Brand", "name": "FLORTEK" },
-                            "manufacturer": { "@type": "Organization", "name": "FLORTEK INDUSTRIES PVT. LTD." },
-                            "offers": {
-                                "@type": "AggregateOffer",
-                                "priceCurrency": "INR",
-                                "lowPrice": "1250",
-                                "highPrice": "14500",
-                                "offerCount": "8",
-                                "availability": "https://schema.org/InStock"
-                            }
-                        }
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 3,
-                        "item": {
-                            "@type": "Product",
-                            "name": "Heavy Duty FRP Covers Class D400 (40 Ton) & C250 (25 Ton)",
-                            "description": "High-load traffic-rated composite covers built to withstand articulated heavy truck transit on highways, container depots, and bus terminals.",
-                            "image": "https://www.flortekfrpcover.com/images/circular/FRP%20600%20BS%20EN_124_B125.png",
-                            "brand": { "@type": "Brand", "name": "FLORTEK" },
-                            "manufacturer": { "@type": "Organization", "name": "FLORTEK INDUSTRIES PVT. LTD." },
-                            "offers": {
-                                "@type": "AggregateOffer",
-                                "priceCurrency": "INR",
-                                "lowPrice": "3500",
-                                "highPrice": "22000",
-                                "offerCount": "6",
-                                "availability": "https://schema.org/InStock"
-                            }
-                        }
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 4,
-                        "item": {
-                            "@type": "Product",
-                            "name": "FRP Drainage Gratings & Water Gully Covers",
-                            "description": "Storm water drainage grates featuring anti-clogging vertical flow slots, skid-proof ribbed surface, and chemical resistance.",
-                            "image": "https://www.flortekfrpcover.com/images/square/FRP-18x18-2.5T-FW.png",
-                            "brand": { "@type": "Brand", "name": "FLORTEK" },
-                            "manufacturer": { "@type": "Organization", "name": "FLORTEK INDUSTRIES PVT. LTD." },
-                            "offers": {
-                                "@type": "AggregateOffer",
-                                "priceCurrency": "INR",
-                                "lowPrice": "950",
-                                "highPrice": "8500",
-                                "offerCount": "10",
-                                "availability": "https://schema.org/InStock"
-                            }
-                        }
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 5,
-                        "item": {
-                            "@type": "Product",
-                            "name": "FRP Cable Trench Covers (24x36, 18x24\")",
-                            "description": "Electrically insulated, non-sparking trench lids for thermal power stations, electrical substations, and data centers.",
-                            "image": "https://www.flortekfrpcover.com/images/rectangular/24%20X%2036%20FRP.PNG",
-                            "brand": { "@type": "Brand", "name": "FLORTEK" },
-                            "manufacturer": { "@type": "Organization", "name": "FLORTEK INDUSTRIES PVT. LTD." },
-                            "offers": {
-                                "@type": "AggregateOffer",
-                                "priceCurrency": "INR",
-                                "lowPrice": "1800",
-                                "highPrice": "16500",
-                                "offerCount": "7",
-                                "availability": "https://schema.org/InStock"
-                            }
-                        }
-                    }
-                ]
+                    ]
+                }
             },
             {
                 "@type": "FAQPage",
@@ -1411,7 +1352,7 @@ const Products = () => {
         <div className="bg-[#F7F9F7] min-h-screen font-sans overflow-x-hidden">
             <SEO
                 title="FRP Manhole Cover Catalogue & Price List | All Sizes | FLORTEK"
-                description="Explore FLORTEK INDUSTRIES' full catalog of FRP, SMC, and GRP manhole covers, recessed drain covers, and water gully gratings. Certified to EN 124 load classes."
+                description="Explore FLORTEK' full catalog of FRP, SMC, and GRP manhole covers, recessed drain covers, and water gully gratings. Certified to EN 124 load classes."
                 keywords="FRP manhole cover price list, composite manhole cover sizes, 600x600mm manhole cover, 450x450mm chamber cover, GRP manhole cover manufacturers, drainage gratings price, heavy duty gully covers catalog, recessed tile manhole covers, A15 B125 C250 D400 covers"
                 schema={productsSchema}
                 canonicalUrl="https://www.flortekfrpcover.com/products"

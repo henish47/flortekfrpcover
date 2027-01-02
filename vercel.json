@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|pdfs/|brochure\\.pdf$|llms\\.txt$|sitemap\\.xml$|robots\\.txt$|favicon\\.ico$|favicon\\.svg$|Favicon(?:%20|\\s)icon\\.png$|vite\\.svg$).*)",
+      "source": "/((?!assets/|images/|pdfs/|brochure\\.pdf$|llms\\.txt$|sitemap\\.xml$|robots\\.txt$|e7b65e24492247849435ad7ad1903849\\.txt$|favicon\\.ico$|favicon\\.svg$|favicon-64\\.png$|Favicon(?:%20|\\s)icon\\.png$|vite\\.svg$).*)",
       "destination": "/index.html"
     }
   ],
@@ -18,26 +18,70 @@
       ]
     },
     {
-      "source": "/images/(.*)",
+      "source": "/images/thumbs/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
         }
       ]
     },
     {
-      "source": "/(.*\\.(?:ico|png|svg|webp|jpg|jpeg|pdf|woff2|woff|ttf))",
+      "source": "/images/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.(?:ico|png|svg|webp|jpg|jpeg|woff2|woff|ttf))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.pdf)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=3600"
+        }
+      ]
+    },
+    {
+      "source": "/e7b65e24492247849435ad7ad1903849.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(sitemap\\.xml|robots\\.txt|llms\\.txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
         }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
         {
           "key": "X-Frame-Options",
           "value": "DENY"
@@ -47,16 +91,16 @@
           "value": "nosniff"
         },
         {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        },
-        {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         },
         {
           "key": "Permissions-Policy",
           "value": "geolocation=(), microphone=(), camera=()"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://analytics.google.com https://vitals.vercel-insights.com; frame-src 'self' https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'"
         }
       ]
     }

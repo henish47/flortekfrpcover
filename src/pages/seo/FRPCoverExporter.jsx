@@ -48,12 +48,14 @@ const FRPCoverExporter = () => {
         if (!phone || !/^\+?[0-9\s\-()]{7,20}$/.test(phone)) { alert("Please enter a valid phone number."); return; }
         if (!requirements) { alert("Please enter custom markings & specifications."); return; }
 
+        if (e.target.elements?.botcheck?.checked) return;
+
         setStatus('submitting');
 
         const formDataObj = new FormData();
         formDataObj.append("access_key", "448d2ed5-cd76-47be-b441-3b9e6279a06c");
-        formDataObj.append("subject", "New Quote Request | FLORTEK INDUSTRIES PVT. LTD.");
-        formDataObj.append("from_name", "FLORTEK Industries PVT LTD");
+        formDataObj.append("subject", "New Quote Request | FLORTEK");
+        formDataObj.append("from_name", "FLORTEK");
         formDataObj.append("Lead Source", "B2B Exporter Page Form");
         formDataObj.append("name", name);
         formDataObj.append("email", email);
@@ -94,8 +96,8 @@ const FRPCoverExporter = () => {
         "@graph": [
             {
                 "@type": "WebPage",
-                "name": "FRP Cover Exporter & Global B2B Supplier from India | Flortek",
-                "description": "Flortek is a premium industrial FRP cover exporter and manufacturer. Supplying heavy-duty composite manhole covers to UAE, USA, Oman, Saudi Arabia, and Europe. BS EN 124 certified.",
+                "name": "FRP Cover Exporter & Global B2B Supplier from India | FLORTEK",
+                "description": "FLORTEK manufactures FRP composite manhole covers, gully covers and gratings in Rajkot, India for international project enquiries across A15–D400 load classes.",
                 "url": "https://www.flortekfrpcover.com/frp-cover-exporter",
                 "breadcrumb": { "@id": "https://www.flortekfrpcover.com/frp-cover-exporter#breadcrumb" }
             }
@@ -105,8 +107,8 @@ const FRPCoverExporter = () => {
     return (
         <div className="bg-white min-h-screen font-sans">
             <SEO
-                title="FRP Cover Exporter & Global B2B Supplier from India | FLORTEK INDUSTRIES PVT. LTD."
-                description="FLORTEK INDUSTRIES PVT. LTD. is a premium industrial FRP cover exporter and manufacturer. Supplying heavy-duty composite manhole covers to UAE, USA, Oman, Saudi Arabia, and Europe. BS EN 124 certified."
+                title="FRP Manhole Cover Exporter India | FLORTEK"
+                description="Export-grade FRP composite manhole covers and gully gratings supplied from Rajkot, Gujarat with palletized packaging for global project enquiries."
                 keywords="FRP Cover Exporter, FRP Manhole Cover Manufacturer India, FRP Cover Supplier UAE, FRP Cover Supplier USA, Industrial FRP Covers Exporter, Composite Manhole Cover Export Quality"
                 schema={pageSchema}
                 canonicalUrl="https://www.flortekfrpcover.com/frp-cover-exporter"
@@ -145,15 +147,15 @@ const FRPCoverExporter = () => {
                         </h1>
                         <div className="w-16 h-1 bg-[#1B8036] rounded-full mb-6"></div>
                         <p className="text-[#333333] text-base md:text-xl font-medium leading-relaxed max-w-3xl">
-                            FLORTEK INDUSTRIES PVT. LTD. is a premier engineering firm and certified industrial FRP covers exporter. Operating from our state-of-the-art facility in Rajkot, India, we ship <strong className="text-black">BS EN 124 certified</strong> composite covers worldwide to municipal corporations, contractors, and civil distributors.
+                            FLORTEK (FLORK INDUTRIES PRIVATE LIMITED) manufactures composite FRP manhole covers, recessed covers, gully covers, and gratings in Rajkot, India. We prepare palletized export shipments across <strong className="text-black">2.5T to D400 (40T)</strong> nominal load classes for international buyer enquiries.
                         </p>
 
                         {/* Trust badges */}
                         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-8 pt-8 border-t border-[#F0F0F0] text-[11px] sm:text-xs text-[#333333] font-semibold">
-                            <span className="flex items-center gap-1.5"><CheckCircle size={15} className="text-[#1B8036] shrink-0" /> BS EN 124 Certified</span>
-                            <span className="flex items-center gap-1.5"><ShieldCheck size={15} className="text-[#1B8036] shrink-0" /> SGS / TUV Inspection Ready</span>
-                            <span className="flex items-center gap-1.5"><Truck size={15} className="text-[#1B8036] shrink-0" /> FOB Mundra Port</span>
-                            <span className="flex items-center gap-1.5"><Globe size={15} className="text-[#1B8036] shrink-0" /> 15+ Countries Served</span>
+                            <span className="flex items-center gap-1.5"><CheckCircle size={15} className="text-[#135E28] shrink-0" /> Load Classes A15–D400</span>
+                            <span className="flex items-center gap-1.5"><ShieldCheck size={15} className="text-[#135E28] shrink-0" /> Inspection Ready on Request</span>
+                            <span className="flex items-center gap-1.5"><Truck size={15} className="text-[#135E28] shrink-0" /> Mundra Port Dispatch</span>
+                            <span className="flex items-center gap-1.5"><Globe size={15} className="text-[#135E28] shrink-0" /> Global Export Enquiries</span>
                         </div>
                     </motion.div>
                 </div>
@@ -270,11 +272,12 @@ const FRPCoverExporter = () => {
                                     </div>
                                     <h3 className="text-xl font-black text-black mb-2 uppercase tracking-tight">Quote Request Sent!</h3>
                                     <p className="text-sm text-[#333333] max-w-xs mx-auto font-medium">
-                                        Thank you for contacting FLORTEK INDUSTRIES. We'll get back to you shortly.
+                                        Thank you for contacting FLORTEK. We'll get back to you shortly.
                                     </p>
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit} className="space-y-4">
+                                    <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                                     <div className="grid grid-cols-2 gap-3">
                                         <div>
                                             <label className="block text-[10px] font-black uppercase tracking-wider text-[#333333] mb-1">Your Name</label>
@@ -406,9 +409,9 @@ const FRPCoverExporter = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {[
-                            { icon: Award, title: "BS EN 124 Certified", desc: "Tested and certified to comply with the European Standard BS EN 124 covering A15 to D400 load divisions." },
-                            { icon: ShieldCheck, title: "SGS Quality Checked", desc: "Fully ready for third-party inspection agencies (SGS, TUV, Bureau Veritas) to inspect structural properties pre-shipping." },
-                            { icon: Globe, title: "ISO 9001:2015", desc: "Manufactured at our ISO 9001 certified unit ensuring continuous raw-material tracking and testing." },
+                            { icon: Award, title: "A15–D400 Load Classes", desc: "Covers engineered across standard load-rating tiers (2.5T to 40T); confirm project test reports before specification." },
+                            { icon: ShieldCheck, title: "Inspection Coordination", desc: "Pre-shipment factory inspection can be coordinated on request for qualifying export orders." },
+                            { icon: Globe, title: "Batch Quality Checks", desc: "Consistent raw-material handling and inspection checks prior to palletizing and dispatch." },
                             { icon: Shield, title: "UV-Resistant Grade", desc: "Infused with high-grade UV stabilizers to survive intense tropical heat, desert climates, or sub-zero environments." },
                         ].map((badge, idx) => (
                             <motion.div

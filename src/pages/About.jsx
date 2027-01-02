@@ -7,20 +7,21 @@ const About = () => {
     return (
         <div className="bg-white min-h-screen font-sans pt-24 md:pt-32 pb-20">
             <SEO
-                title="About FLORTEK INDUSTRIES PVT. LTD. | Leading FRP & GRP Manhole Cover Manufacturer India"
-                description="FLORTEK INDUSTRIES PVT. LTD. is a premier ISO 9001:2015 certified manufacturer of high-strength, export-grade FRP, SMC, and GRP manhole covers, based in Rajkot, Gujarat."
-                keywords="FRP manhole cover manufacturer India, GRP manhole covers manufacturers, composite chamber covers supplier, SMC manhole cover factory, sewage chamber cover manufacturer Gujarat, Flortek company profile, Naresh Patel Rajkot"
+                title="About FLORTEK | FRP Cover Manufacturer, Rajkot"
+                description="Learn about FLORTEK (FLORK INDUTRIES PRIVATE LIMITED), established in 2017 in Rajkot, Gujarat, manufacturing FRP manhole covers, gully covers and gratings."
+                keywords="FRP manhole cover manufacturer India, GRP manhole covers manufacturers, composite chamber covers supplier, sewage chamber cover manufacturer Gujarat, Flortek company profile, Naresh Patel Rajkot"
                 schema={{
                     "@context": "https://schema.org",
                     "@graph": [
                         {
                             "@type": "AboutPage",
-                            "name": "About FLORTEK INDUSTRIES PVT. LTD.",
-                            "description": "Learn about FLORTEK INDUSTRIES PVT. LTD., a premier manufacturer and supplier of FRP and GRP manhole covers since 2017.",
+                            "name": "About FLORTEK",
+                            "description": "Learn about FLORTEK (FLORK INDUTRIES PRIVATE LIMITED), established in 2017 in Rajkot, Gujarat.",
                             "url": "https://www.flortekfrpcover.com/about",
                             "publisher": {
                                 "@type": "Organization",
-                                "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                                "name": "FLORTEK",
+                                "legalName": "FLORK INDUTRIES PRIVATE LIMITED",
                                 "logo": {
                                     "@type": "ImageObject",
                                     "url": "https://www.flortekfrpcover.com/flortek_logo_2.webp"
@@ -39,7 +40,11 @@ const About = () => {
             <div className="max-w-7xl mx-auto px-4 md:px-8 mb-16 text-center md:text-left">
                 <h1 className="text-4xl md:text-5xl font-black text-black mb-6 tracking-tight uppercase">About Flortek</h1>
                 <p className="text-lg text-black max-w-3xl leading-relaxed font-medium">
-                    FLORTEK INDUSTRIES PVT. LTD. is a premier manufacturer and supplier of high-quality FRP (Fiber Reinforced Plastic), BMC (Bulk Molding Compound), and Steel Manhole Covers. Established in 2017 in Rajkot, Gujarat, we are dedicated to building the backbone of modern infrastructure with products designed for strength, safety, and longevity.
+                    FLORTEK (FLORK INDUTRIES PRIVATE LIMITED) is an{' '}
+                    <Link to="/frp-cover-manufacturer-india" className="font-bold text-[#135E28] underline hover:text-black">
+                        FRP manhole cover manufacturer in India
+                    </Link>{' '}
+                    established in 2017 in Rajkot, Gujarat. We manufacture FRP/GRP manhole covers, recessed paver covers, water gulley covers, and moulded gratings across 88 catalogued designs.
                 </p>
             </div>
 
@@ -52,7 +57,7 @@ const About = () => {
                         { label: "Established", value: "2017", icon: Calendar },
                         { label: "Location", value: "Rajkot, Gujarat", icon: MapPin },
                         { label: "Nature", value: "Manufacturer", icon: FactoryIcon },
-                        { label: "Quality", value: "ISO 9001:2015", icon: Award },
+                        { label: "Catalogue", value: "88 Designs", icon: Award },
                     ].map((item, i) => (
                         <div key={i} className="bg-[#F5F5F5] p-6 rounded-2xl border border-[#D9D9D9]/50 flex items-center gap-4">
                             <div className="bg-[#1B8036]/10 p-3 rounded-xl text-[#1B8036] border border-[#1B8036]/20 shadow-sm">
@@ -76,14 +81,14 @@ const About = () => {
                             <table className="w-full text-left border-collapse">
                                 <tbody className="divide-y divide-[#D9D9D9]/50">
                                     {[
-                                        { label: "Business Name", value: "FLORTEK INDUSTRIES PVT. LTD." },
+                                        { label: "Business Name", value: "FLORK INDUTRIES PRIVATE LIMITED" },
+                                        { label: "Brand Name", value: "FLORTEK" },
                                         { label: "Nature of Business", value: "Manufacturer & Exporter" },
-                                        { label: "CEO / Director", value: "Naresh Patel " },
+                                        { label: "Directors", value: "Naresh Patel, Nikunj Patel" },
                                         { label: "Year of Establishment", value: "2017" },
-                                        { label: "Legal Status", value: "Partnership Firm" },
+                                        { label: "Legal Status", value: "Private Limited" },
                                         // { label: "Annual Turnover", value: "Rs. 5 - 25 Crore" },
                                         { label: "Main Products", value: "FRP, BMC, Steel Manhole Covers & Gratings" },
-                                        { label: "GST No", value: "24AAHFF1407D1Z3" },
                                     ].map((row, index) => (
                                         <tr key={index} className="hover:bg-[#F5F5F5]/50 transition-colors">
                                             <th className="py-5 px-6 md:px-8 font-bold text-black w-1/3 md:w-1/4 bg-[#F5F5F5]/50 align-top text-sm md:text-base border-r border-[#D9D9D9]/30">
@@ -151,8 +156,8 @@ const About = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[
-                            { name: "Nikunj Savaliya", role: "Co-Founder & Director", description: "" },
-                            { name: "Naresh Savaliya", role: "Co-Founder & Managing Director", description: "" },
+                            { name: "Nikunj Patel", role: "Director", description: "" },
+                            { name: "Naresh Patel", role: "Director", description: "" },
                             { name: "Ketan Paghdar", role: "Technical Director", description: "" },
                         ].map((member, idx) => (
                             <div key={idx} className="bg-[#F5F5F5] rounded-3xl border border-[#D9D9D9] p-8 flex flex-col items-center text-center hover:border-[#1B8036] hover:shadow-lg transition-all duration-500 group">

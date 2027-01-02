@@ -24,7 +24,8 @@ const heroSlides = [
         loadCapacity: "40 Tons (400 kN)",
         size: "600 × 600 mm",
         idealFor: "Highways & Heavy Transit",
-        image: "/images/FRP-600x600-D400-FLORTEK.jpg",
+        image: "/images/thumbs/hero-d400-40t.webp",
+        thumb: "/images/thumbs/d400-40t-thumb.webp",
         highlight: true
     },
     {
@@ -38,7 +39,8 @@ const heroSlides = [
         loadCapacity: "25 Tons (250 kN)",
         size: "900 × 900 mm",
         idealFor: "City Arterials & Petrol Pumps",
-        image: "/images/900 X 900_124_C250.PNG",
+        image: "/images/thumbs/hero-c250-25t.webp",
+        thumb: "/images/thumbs/c250-25t-thumb.webp",
         highlight: false
     },
     {
@@ -52,7 +54,8 @@ const heroSlides = [
         loadCapacity: "12.5 Tons (125 kN)",
         size: "600 mm Dia (24\")",
         idealFor: "Car Parking & Sidewalks",
-        image: "/images/circular/FRP 600 BS EN_124_B125.png",
+        image: "/images/thumbs/hero-b125-12.5t.webp",
+        thumb: "/images/thumbs/b125-12.5t-thumb.webp",
         highlight: false
     },
     {
@@ -66,7 +69,8 @@ const heroSlides = [
         loadCapacity: "5 Tons (50 kN)",
         size: "300 × 600 mm",
         idealFor: "Kerbside & Storm Drainage",
-        image: "/images/watergully/GULLY COVER _300X600_5T_GRAY.png",
+        image: "/images/thumbs/hero-gully-5t.webp",
+        thumb: "/images/thumbs/gully-5t-thumb.webp",
         highlight: false
     },
     {
@@ -80,7 +84,8 @@ const heroSlides = [
         loadCapacity: "2.5 Tons (25 kN)",
         size: "600 × 600 mm (24×24\")",
         idealFor: "Walkways & Residential Parks",
-        image: "/images/square/FRP-24x24-2.5T-FW.png",
+        image: "/images/thumbs/hero-square-2.5t.webp",
+        thumb: "/images/thumbs/square-2.5t-thumb.webp",
         highlight: false
     },
     {
@@ -94,7 +99,8 @@ const heroSlides = [
         loadCapacity: "2.5 Tons (25 kN)",
         size: "450 × 450 mm",
         idealFor: "Tile Infill & Aesthetic Paving",
-        image: "/images/recessed/RECESS COVER _ 450X450_2.5T_GRAY.jpg",
+        image: "/images/thumbs/hero-recessed-2.5t.webp",
+        thumb: "/images/thumbs/recessed-2.5t-thumb.webp",
         highlight: false
     }
 ];
@@ -124,7 +130,7 @@ const Home = () => {
                         "name": "Who is the leading FRP manhole cover manufacturer in Rajkot, Gujarat?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "FLORTEK INDUSTRIES PVT. LTD., situated in Radhe Industrial Zone, Shapar Veraval, Rajkot, is a premier B2B manufacturer and exporter of BS EN 124 certified FRP, BMC, and composite manhole covers."
+                            "text": "FLORTEK (FLORK INDUTRIES PRIVATE LIMITED), situated in Radhe Industrial Zone, Shapar Veraval, Rajkot, is a B2B manufacturer and supplier of FRP and composite manhole covers, recessed covers, gully covers and moulded gratings."
                         }
                     },
                     {
@@ -137,10 +143,10 @@ const Home = () => {
                     },
                     {
                         "@type": "Question",
-                        "name": "Are Flortek FRP manhole covers tested according to BS EN 124 standards?",
+                        "name": "Are Flortek FRP manhole covers tested for load classes?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Yes, our composite covers are tested in-house on a calibrated 100-ton computerized hydraulic load testing machine across BS EN 124 load classes: A15 (1.5T), B125 (12.5T), C250 (25T), and D400 (40T)."
+                            "text": "Yes, our composite covers are engineered and load-rated across common classes: 2.5T, 5T, B125 (12.5T), C250 (25T), and D400 (40T) for residential, commercial, and heavy-duty traffic zones."
                         }
                     },
                     {
@@ -159,9 +165,9 @@ const Home = () => {
     return (
         <div className="bg-white min-h-screen font-sans">
             <SEO
-                title="FRP Manhole Cover Manufacturer in Rajkot, Gujarat & India | FLORTEK INDUSTRIES PVT. LTD."
-                description="FLORTEK INDUSTRIES PVT. LTD. is a leading manufacturer of BS EN 124 certified FRP, GRP & BMC manhole covers, drain covers, and gully gratings in Rajkot, Gujarat, India (A15–D400, up to 40T). Anti-theft, rust-proof, factory direct."
-                keywords="FLORTEK INDUSTRIES PVT. LTD., Flortek FRP Cover, Flortek FRP, India's No. 1 FRP manhole cover manufacturer, best FRP manhole cover manufacturer in India, composite manhole cover exporter Rajkot, heavy duty chamber covers Gujarat, EN 124 certified drainage covers, D400 B125 C250 A15, industrial road drain covers, municipal sewer inspection covers, anti theft chamber covers"
+                title="FRP Manhole Cover Manufacturer in India | FLORTEK"
+                description="FLORTEK manufactures FRP manhole covers, heavy-duty covers, recessed covers and gully covers in India. Explore sizes, load ratings and request a quote."
+                keywords="FLORTEK, Flortek FRP Cover, FRP manhole cover manufacturer India, composite manhole cover Gujarat, heavy duty chamber covers Rajkot, D400 B125 C250 A15, recessed FRP covers, gully covers, anti theft chamber covers"
                 schema={homeSchema}
                 canonicalUrl="https://www.flortekfrpcover.com/"
             />            {/* --- HERO SECTION WITH INTERACTIVE 40T LOAD CAPACITY SHOWCASE --- */}
@@ -178,22 +184,17 @@ const Home = () => {
 
                 <div className="max-w-7xl mx-auto px-4 md:px-8 w-full py-10 sm:py-16 md:py-20 relative z-10">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                        {/* Left Column: Text & Value Proposition */}
+                        {/* Left Column: Text & Value Proposition (renders immediately for LCP) */}
                         <div className="lg:col-span-7 text-left space-y-6">
-                            <motion.div
-                                initial={{ opacity: 0, y: 25 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.7, ease: "easeOut" }}
-                                className="space-y-5 sm:space-y-6"
-                            >
+                            <div className="space-y-5 sm:space-y-6">
                                 {/* Badge Row */}
                                 <div className="flex flex-wrap items-center gap-2">
                                     <span className="inline-block py-1 px-3 rounded-full bg-[#FFC700]/25 text-black text-[10px] font-black tracking-widest uppercase border border-[#FFC700]">
                                         Est. 2017 | Rajkot, India
                                     </span>
-                                    <span className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-[#1B8036]/10 text-[#1B8036] text-[10px] font-black tracking-wider uppercase border border-[#1B8036]/30">
+                                    <span className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-[#1B8036]/10 text-[#135E28] text-[10px] font-black tracking-wider uppercase border border-[#1B8036]/30">
                                         <span className="w-1.5 h-1.5 rounded-full bg-[#1B8036] animate-pulse"></span>
-                                        BS EN 124 Certified • Up to 40T
+                                        Load Classes A15–D400 • Up to 40T
                                     </span>
                                 </div>
 
@@ -207,16 +208,16 @@ const Home = () => {
                                 </h1>
 
                                 <p className="text-xs sm:text-base md:text-lg text-neutral-700 font-medium leading-relaxed max-w-2xl">
-                                    High-performance, corrosion-resistant FRP manhole covers engineered with absolute precision. Certified to <strong className="text-black">BS EN 124 standards</strong> across 2.5T, 5T, 12.5T, 25T, and heavy-duty 40T load ratings for municipal and industrial infrastructure.
+                                    High-performance, corrosion-resistant FRP manhole covers engineered with precision. Designed across <strong className="text-black">2.5T, 5T, B125 (12.5T), C250 (25T), and D400 (40T)</strong> nominal load ratings for residential, commercial, municipal and industrial infrastructure.
                                 </p>
 
                                 {/* Interactive Load Capacity Spectrum / Quick Selector */}
                                 <div className="space-y-2 pt-1">
                                     <div className="flex items-center gap-2">
-                                        <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
-                                            Select Tested Load Class:
+                                        <span className="text-[10px] font-black uppercase tracking-wider text-neutral-700">
+                                            Select Load Class:
                                         </span>
-                                        <span className="text-[10px] font-bold text-[#1B8036] bg-[#1B8036]/10 px-2 py-0.5 rounded-full">
+                                        <span className="text-[10px] font-bold text-[#135E28] bg-[#1B8036]/10 px-2 py-0.5 rounded-full">
                                             {heroSlides[currentSlide].loadCapacity}
                                         </span>
                                     </div>
@@ -268,19 +269,19 @@ const Home = () => {
                                 {/* Trust Badges Strip */}
                                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 text-[11px] sm:text-xs text-[#333333] font-semibold border-t border-[#F0F0F0]">
                                     <span className="flex items-center gap-1.5">
-                                        <CheckCircle size={15} className="text-[#1B8036] shrink-0" />
-                                        <span>BS EN 124 Certified</span>
+                                        <CheckCircle size={15} className="text-[#135E28] shrink-0" />
+                                        <span>Load Classes A15–D400</span>
                                     </span>
                                     <span className="flex items-center gap-1.5">
-                                        <ShieldCheck size={15} className="text-[#1B8036] shrink-0" />
+                                        <ShieldCheck size={15} className="text-[#135E28] shrink-0" />
                                         <span>100% Anti-Theft (Zero Scrap)</span>
                                     </span>
                                     <span className="flex items-center gap-1.5">
-                                        <Truck size={15} className="text-[#1B8036] shrink-0" />
-                                        <span>Direct Factory Rates</span>
+                                        <Truck size={15} className="text-[#135E28] shrink-0" />
+                                        <span>Direct Factory Supply</span>
                                     </span>
                                 </div>
-                            </motion.div>
+                            </div>
                         </div>
 
                         {/* Right Column: High-Impact Product Showcase Deck */}
@@ -297,9 +298,9 @@ const Home = () => {
 
                                 {/* Top Badges Row */}
                                 <div className="relative z-10 flex items-center justify-between gap-2 mb-4">
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1B8036]/10 border border-[#1B8036]/30 text-[#1B8036] text-[11px] font-black uppercase tracking-wider">
+                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1B8036]/10 border border-[#1B8036]/30 text-[#135E28] text-[11px] font-black uppercase tracking-wider">
                                         <span className="w-2 h-2 rounded-full bg-[#1B8036] animate-pulse"></span>
-                                        BS EN 124 Certified
+                                        Up to 40T Load Rated
                                     </span>
 
                                     {/* UP TO 40T HIGHLIGHT BADGE */}
@@ -314,21 +315,39 @@ const Home = () => {
                                     {/* Subtle Circular Radial Glow behind Cover */}
                                     <div className="absolute w-56 h-56 rounded-full bg-neutral-100 border border-neutral-200/80 shadow-inner flex items-center justify-center pointer-events-none" />
 
-                                    <AnimatePresence mode="wait">
-                                        <motion.img
-                                            key={currentSlide}
-                                            src={heroSlides[currentSlide].image}
-                                            alt={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
-                                            title={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
+                                    {currentSlide === 0 ? (
+                                        <img
+                                            src={heroSlides[0].image}
+                                            alt={`${heroSlides[0].title} - FRP Composite Manhole Cover`}
+                                            title={`${heroSlides[0].title} - FRP Composite Manhole Cover`}
+                                            width={480}
+                                            height={480}
+                                            loading="eager"
+                                            fetchPriority="high"
                                             decoding="async"
-                                            initial={{ opacity: 0, scale: 0.88, y: 10 }}
-                                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                                            exit={{ opacity: 0, scale: 0.92, y: -10 }}
-                                            transition={{ duration: 0.3, ease: "easeOut" }}
                                             className="relative max-h-full max-w-[85%] object-contain drop-shadow-[0_18px_25px_rgba(0,0,0,0.18)] z-10 hover:scale-105 transition-transform duration-500 cursor-pointer"
                                             onClick={openModal}
                                         />
-                                    </AnimatePresence>
+                                    ) : (
+                                        <AnimatePresence mode="wait">
+                                            <motion.img
+                                                key={currentSlide}
+                                                src={heroSlides[currentSlide].image}
+                                                alt={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
+                                                title={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
+                                                width={480}
+                                                height={480}
+                                                loading="eager"
+                                                decoding="async"
+                                                initial={{ opacity: 0, scale: 0.96 }}
+                                                animate={{ opacity: 1, scale: 1 }}
+                                                exit={{ opacity: 0, scale: 0.96 }}
+                                                transition={{ duration: 0.25, ease: "easeOut" }}
+                                                className="relative max-h-full max-w-[85%] object-contain drop-shadow-[0_18px_25px_rgba(0,0,0,0.18)] z-10 hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                                onClick={openModal}
+                                            />
+                                        </AnimatePresence>
+                                    )}
 
                                     {/* Quick Floating Pill: Anti-Theft / Zero Scrap */}
                                     <div className="absolute bottom-1 left-2 z-20 hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md border border-[#D9D9D9] shadow-sm text-[10px] font-bold text-neutral-800">
@@ -347,9 +366,9 @@ const Home = () => {
                                 <div className="relative z-10 mt-4 pt-4 border-t border-[#E5E7EB]">
                                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                                         <div>
-                                            <h3 className="text-sm sm:text-base font-black uppercase text-black tracking-tight leading-snug">
+                                            <h2 className="text-sm sm:text-base font-black uppercase text-black tracking-tight leading-snug">
                                                 {heroSlides[currentSlide].title}
-                                            </h3>
+                                            </h2>
                                             <p className="text-xs text-[#555555] font-medium mt-0.5">
                                                 Ideal for: <span className="font-semibold text-black">{heroSlides[currentSlide].idealFor}</span>
                                             </p>
@@ -365,15 +384,15 @@ const Home = () => {
                                     {/* Micro Specs Grid */}
                                     <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-neutral-100 text-center">
                                         <div className="bg-[#F8F9FA] rounded-xl py-1.5 px-2 border border-neutral-200/60">
-                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-500">Outer Size</span>
+                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-700">Outer Size</span>
                                             <span className="text-[11px] font-black text-black">{heroSlides[currentSlide].size}</span>
                                         </div>
                                         <div className="bg-[#F8F9FA] rounded-xl py-1.5 px-2 border border-neutral-200/60">
-                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-500">Tested Force</span>
-                                            <span className="text-[11px] font-black text-[#1B8036]">{heroSlides[currentSlide].loadCapacity}</span>
+                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-700">Tested Force</span>
+                                            <span className="text-[11px] font-black text-[#135E28]">{heroSlides[currentSlide].loadCapacity}</span>
                                         </div>
                                         <div className="bg-[#F8F9FA] rounded-xl py-1.5 px-2 border border-neutral-200/60">
-                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-500">Class Rating</span>
+                                            <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-700">Class Rating</span>
                                             <span className="text-[11px] font-black text-black">{heroSlides[currentSlide].loadClass.split(' ')[0]}</span>
                                         </div>
                                     </div>
@@ -387,6 +406,9 @@ const Home = () => {
                                     return (
                                         <button
                                             key={slide.id}
+                                            type="button"
+                                            aria-label={`Preview ${slide.title}`}
+                                            aria-pressed={isActive}
                                             onClick={() => setCurrentSlide(idx)}
                                             className={`flex-1 min-w-[54px] sm:min-w-[64px] flex flex-col items-center gap-1 p-1.5 sm:p-2 rounded-2xl border transition-all duration-200 cursor-pointer ${
                                                 isActive
@@ -396,8 +418,11 @@ const Home = () => {
                                         >
                                             <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">
                                                 <img
-                                                    src={slide.image}
+                                                    src={slide.thumb}
                                                     alt={slide.shortTitle}
+                                                    width={40}
+                                                    height={40}
+                                                    decoding="async"
                                                     className="max-h-full max-w-full object-contain"
                                                 />
                                             </div>
@@ -498,9 +523,13 @@ const Home = () => {
                                 {/* Image container */}
                                 <div className="relative aspect-square overflow-hidden bg-white flex items-center justify-center p-4 sm:p-8 border-b border-[#D9D9D9]/50">
                                     <img
-                                        src={prod.image}
+                                        src={prod.thumb240}
+                                        srcSet={`${prod.thumb240} 240w, ${prod.thumb480} 480w`}
+                                        sizes="(max-width: 640px) 45vw, 280px"
                                         alt={`${prod.title} - Flortek Composite Drainage Grating`}
                                         title={`${prod.title} - Flortek Composite Drainage Grating`}
+                                        width={240}
+                                        height={240}
                                         loading="lazy"
                                         decoding="async"
                                         className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500"
@@ -604,7 +633,7 @@ const Home = () => {
                             <span className="text-[#1B8036] font-black uppercase tracking-widest text-xs mb-3 block">Material Superiority</span>
                             <h2 className="text-4xl md:text-6xl font-black text-black uppercase tracking-tighter leading-none mb-6">Why Professionals Choose <span className="text-[#1B8036]">Flortek</span></h2>
                             <p className="text-lg text-[#333333] leading-relaxed font-medium mb-8">
-                                Traditional cast iron and concrete covers are heavy, brittle, and prone to theft. Our FRP composite technology offers a superior alternative that solves these problems permanently.
+                                Traditional cast iron and concrete covers are heavy, brittle, and prone to theft. As an <Link to="/frp-cover-manufacturer-india" className="font-bold text-[#135E28] underline hover:text-black">FRP manhole cover manufacturer in India</Link>, our composite covers offer a lighter, corrosion-resistant alternative engineered for demanding site conditions.
                             </p>
                             <Link to="/contact">
                                 <button className="bg-[#1B8036] hover:bg-[#145C27] text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-xs border border-[#1B8036] shadow-sm hover:shadow-md transition-all active:scale-95 duration-300">
@@ -632,7 +661,7 @@ const Home = () => {
                                         <div className="w-8 h-8 rounded-full bg-[#1B8036]/10 border border-[#1B8036]/20 flex items-center justify-center text-[#1B8036] mb-6 shadow-sm">
                                             <CheckCircle size={16} />
                                         </div>
-                                        <h4 className="font-bold text-black text-lg mb-2 uppercase tracking-tight">{feature.title}</h4>
+                                        <h3 className="font-bold text-black text-lg mb-2 uppercase tracking-tight">{feature.title}</h3>
                                         <p className="text-sm text-[#333333] leading-relaxed font-medium">{feature.desc}</p>
                                     </div>
                                 </motion.div>
@@ -653,10 +682,10 @@ const Home = () => {
                         className="text-center mb-10 md:mb-16"
                     >
                         <span className="inline-block py-1.5 px-4 rounded-full bg-[#FFC700] text-[#0B1B3D] text-[10px] font-black uppercase tracking-widest mb-3 md:mb-4">
-                            BS EN 124 Load Rating Guide
+                            Nominal Load Rating Guide
                         </span>
                         <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-black uppercase tracking-tight mb-3 md:mb-4">
-                            Certified Load Classes for Every Application
+                            Load Classes for Every Application
                         </h2>
                         <div className="w-12 md:w-16 h-1 bg-[#1B8036] mx-auto rounded-full mb-4 md:mb-6"></div>
                         <p className="text-xs sm:text-base text-black max-w-2xl mx-auto font-medium leading-relaxed">
@@ -752,26 +781,26 @@ const Home = () => {
                                 FRP Cover Exporter & Global Supplier
                             </h2>
                             <p className="text-xs sm:text-base md:text-lg text-black leading-relaxed font-medium">
-                                FLORTEK INDUSTRIES PVT. LTD. manufactures premium, export-grade composite covers tailored for harsh global climates. From our location in Rajkot, India, we arrange seaworthy shipping containers to primary ports worldwide.
+                                FLORTEK (FLORK INDUTRIES PRIVATE LIMITED) manufactures composite covers tailored for demanding climates. From our facility in Rajkot, Gujarat, we prepare palletized export shipments for international project enquiries.
                             </p>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
                                 <div className="flex gap-3 items-start">
-                                    <div className="p-3 bg-[#1B8036]/10 border border-[#1B8036]/20 rounded-xl text-[#1B8036] shrink-0">
+                                    <div className="p-3 bg-[#1B8036]/10 border border-[#1B8036]/20 rounded-xl text-[#135E28] shrink-0">
                                         <Anchor size={20} />
                                     </div>
                                     <div>
-                                        <h4 className="font-black text-black uppercase tracking-tight text-sm">Seaworthy Palletizing</h4>
+                                        <h3 className="font-black text-black uppercase tracking-tight text-sm">Seaworthy Palletizing</h3>
                                         <p className="text-xs text-black mt-0.5 font-medium leading-relaxed">Heavy shrink wrapping, steel-strapping, and edge protection to ensure zero transit damage.</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-3 items-start">
-                                    <div className="p-3 bg-[#1B8036]/10 border border-[#1B8036]/20 rounded-xl text-[#1B8036] shrink-0">
+                                    <div className="p-3 bg-[#1B8036]/10 border border-[#1B8036]/20 rounded-xl text-[#135E28] shrink-0">
                                         <Truck size={20} />
                                     </div>
                                     <div>
-                                        <h4 className="font-black text-black uppercase tracking-tight text-sm">Fast Maritime Dispatch</h4>
-                                        <p className="text-xs text-black mt-0.5 font-medium leading-relaxed">Direct FCL container routing via Mundra Port to Jebel Ali (UAE), Houston (USA), and European ports.</p>
+                                        <h3 className="font-black text-black uppercase tracking-tight text-sm">Fast Maritime Dispatch</h3>
+                                        <p className="text-xs text-black mt-0.5 font-medium leading-relaxed">FCL container dispatch routing support via Mundra Port for international buyer requirements.</p>
                                     </div>
                                 </div>
                             </div>
@@ -792,10 +821,10 @@ const Home = () => {
 
                         <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
                             {[
-                                { title: "BS EN 124 Certified", desc: "Covers conform strictly to European load standards with full certification reports.", detail: "A15 to D400 Rating" },
-                                { title: "SGS / TUV Inspection Ready", desc: "Third-party quality auditing is welcomed pre-shipment at our factory.", detail: "100% Quality Guaranteed" },
-                                { title: "UV Stabilized Resilience", desc: "Specialized polymers built to withstand intense desert heat & UV rays.", detail: "Temp: -40°C to +80°C" },
-                                { title: "OEM & ODM Services", desc: "Custom municipal logos, brand lettering, and custom sizing molds.", detail: "Tailored to Order" }
+                                { title: "A15 to D400 Load Classes", desc: "Covers engineered across standard load-rating tiers; confirm project test reports before specification.", detail: "2.5T to 40T Range" },
+                                { title: "Inspection Ready", desc: "Pre-shipment factory inspection and load-test coordination available on request.", detail: "Quality Documentation" },
+                                { title: "UV Stabilized Resilience", desc: "Composite resin formulations built for outdoor heat, moisture and UV exposure.", detail: "Weather Resistant" },
+                                { title: "OEM & ODM Services", desc: "Custom logo embossing, lettering and sizing options subject to order quantity.", detail: "Tailored to Order" }
                             ].map((item, i) => (
                                 <motion.div
                                     key={i}
@@ -806,8 +835,8 @@ const Home = () => {
                                     className="bg-white p-8 rounded-3xl border border-[#D9D9D9] flex flex-col justify-between hover:border-[#1B8036] shadow-sm transition-all"
                                 >
                                     <div>
-                                        <span className="text-[9px] font-black uppercase tracking-wider text-[#1B8036] block mb-3">{item.detail}</span>
-                                        <h4 className="font-black text-black text-base mb-2 uppercase tracking-tight">{item.title}</h4>
+                                        <span className="text-[9px] font-black uppercase tracking-wider text-[#135E28] block mb-3">{item.detail}</span>
+                                        <h3 className="font-black text-black text-base mb-2 uppercase tracking-tight">{item.title}</h3>
                                         <p className="text-xs text-black leading-relaxed font-medium">{item.desc}</p>
                                     </div>
                                 </motion.div>
@@ -833,7 +862,15 @@ const Home = () => {
                             Have questions about our FRP manhole covers, load capacities, or custom designs? Explore our standard answers below.
                         </p>
                     </div>
-                    <FAQAccordion />
+                    <FAQAccordion items={faqs.slice(0, 8)} />
+                    <div className="text-center mt-8">
+                        <Link
+                            to="/faq"
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#EFF8F1] hover:bg-[#1B8036] text-[#135E28] hover:text-white border border-[#1B8036]/30 text-xs font-bold uppercase tracking-wider transition-all"
+                        >
+                            View All {faqs.length} Questions &amp; Search Answers <ArrowRight size={14} />
+                        </Link>
+                    </div>
                 </div>
             </div>
 
@@ -847,7 +884,7 @@ const Home = () => {
                     className="max-w-4xl mx-auto relative z-10"
                 >
                     <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter mb-6">Ready to upgrade?</h2>
-                    <p className="text-white/90 text-lg mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
+                    <p className="text-white text-lg mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
                         Get in touch with our team for technical specifications, bulk pricing, or custom size requirements.
                     </p>
                     <button
@@ -890,37 +927,43 @@ const galleryProducts = [
     title: "FRP Square Manhole Covers",
     desc: "Premium-quality FRP square manhole covers designed for residential, commercial, municipal, and landscaping applications. Lightweight, corrosion-resistant, weatherproof, and engineered for long-lasting durability with excellent load-bearing performance.",
     load: "2.5 T / 5 T",
-    image: "/images/square/FRP-24x24-2.5T-FW.png"
+    thumb240: "/images/thumbs/square-2.5t-240.webp",
+    thumb480: "/images/thumbs/square-2.5t-480.webp"
 },
     {
         title: "Heavy Duty FRP Manhole Cover",
-        desc: "High-strength FRP heavy-duty manhole cover engineered for municipal roads, industrial areas, commercial projects, and infrastructure applications. Corrosion-resistant, lightweight, and compliant with BS EN 124 standards.",
+        desc: "High-strength FRP heavy-duty manhole cover engineered for municipal roads, industrial areas, commercial projects, and infrastructure applications. Corrosion-resistant, lightweight, and rated for C250 heavy-duty loads.",
         load: "C250 / 25 T",
-        image: "/images/900 X 900_124_C250.PNG"
+        thumb240: "/images/thumbs/c250-25t-240.webp",
+        thumb480: "/images/thumbs/c250-25t-480.webp"
     },
    {
     title: "FRP Round Manhole Covers",
     desc: "Premium-quality FRP round manhole covers designed for municipal, residential, commercial, and utility applications. Engineered for superior strength, corrosion resistance, weather protection, and long-lasting performance while ensuring safe and easy access to underground utility chambers.",
     load: "B125 / 12.5 T",
-    image: "/images/circular/FRP 600 BS EN_124_B125.png"
+    thumb240: "/images/thumbs/b125-12.5t-240.webp",
+    thumb480: "/images/thumbs/b125-12.5t-480.webp"
 },
     {
         title: "Heavy Duty FRP Traffic Manhole Covers",
-        desc: "Premium heavy-duty FRP traffic manhole covers engineered for highways, industrial roads, cargo terminals, and high-load infrastructure. Designed for superior durability, corrosion resistance, and BS EN 124 D400 compliance.",
+        desc: "Premium heavy-duty FRP traffic manhole covers engineered for highways, industrial roads, cargo terminals, and high-load infrastructure. Designed for superior durability, corrosion resistance, and D400 heavy traffic ratings.",
         load: "D400 / 40 T",
-        image: "/images/FRP-600x600-D400-FLORTEK.jpg"
+        thumb240: "/images/thumbs/d400-40t-240.webp",
+        thumb480: "/images/thumbs/d400-40t-480.webp"
     },
     {
         title: "FRP Water Gully Grating Covers",
         desc: "High-performance FRP water gully grating covers designed for efficient stormwater drainage, road gutters, commercial complexes, and municipal infrastructure. Lightweight, corrosion-resistant, and built for long-lasting performance.",
         load: "2.5 T / 5 T / B125",
-        image: "/images/GULLY COVER-5T-500x500-GRAY.png"
+        thumb240: "/images/thumbs/gully-5t-240.webp",
+        thumb480: "/images/thumbs/gully-5t-480.webp"
     },
    {
     title: "FRP Recessed Manhole Covers",
     desc: "Premium-quality FRP recessed manhole covers featuring a deep tray design for paving blocks, tiles, and stone infills. Ideal for residential, commercial, landscaping, and pedestrian areas, offering a seamless finish, corrosion resistance, and long-lasting durability.",
     load: "2.5 T / 5 T",
-    image: "/images/recessed/RECESS COVER _ 450X450_2.5T_GRAY.jpg"
+    thumb240: "/images/thumbs/recessed-2.5t-240.webp",
+    thumb480: "/images/thumbs/recessed-2.5t-480.webp"
 },
 ];
 

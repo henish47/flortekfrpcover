@@ -7,6 +7,10 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
     "optimize-images": "node scripts/optimizeImages.js",
+    "quality-gate": "node scripts/quality-gate.mjs",
+    "indexnow:dry-run": "node scripts/indexnow.mjs --dry-run",
+    "indexnow:dry-run:all": "node scripts/indexnow.mjs --dry-run --all",
+    "indexnow:submit": "node scripts/indexnow.mjs --submit",
     "lint": "eslint .",
     "preview": "vite preview"
   },

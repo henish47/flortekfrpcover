@@ -1,0 +1,33 @@
+URL,PrimaryIntent,PrimaryKeyword,SupportingKeywords,Category,Priority,CannibalizationNotes
+/,Navigational / Commercial,FRP manhole cover manufacturer in Rajkot Gujarat & India,"FLORTEK; FRP cover; composite manhole cover; heavy duty FRP",Brand Hub,High,Clear homepage brand+local positioning
+/about,Informational / Brand,About FLORTEK INDUSTRIES,"Rajkot FRP factory; manufacturer profile; established 2017",Company,Medium,Pending legal entity & director confirmation
+/products,Commercial / Transactional,FRP manhole cover catalogue,"88 FRP designs; 600x600; 450x450; square/round/rectangular; recessed",Catalogue,High,Distinct from /sizes (visual cards vs dimension tables)
+/sizes,Informational / Commercial,FRP manhole cover size chart,"dimensions mm inch; Quick Cover Selector; 4-page PDF chart",Specifications,High,Owns tabular dimensions + selector intent
+/installation,Informational,FRP manhole cover installation,"concrete bedding; frame alignment; curing",Technical,Medium,Unique installation intent
+/applications,Commercial,FRP manhole cover applications,"residential; commercial; petrol pump; municipal; industrial",Solutions,Medium,Overview hub linking to specialized landing pages
+/reviews,Social Proof,FLORTEK client reviews,"customer testimonials; contractor feedback",Brand,Low,No fabricated schema ratings
+/contact,Transactional,FRP manhole cover quotation,"bulk FRP covers; WhatsApp quote; Rajkot factory contact",Conversion,High,Owns direct RFQ/contact intent
+/sitemap,Navigational,FLORTEK website sitemap,"HTML sitemap; product index; PDF brochure",Navigation,Low,Links all 32 routes + both PDFs
+/faq,Informational,FRP manhole cover FAQ,"34 verified answers; load class FAQ; size FAQ; export FAQ",Answer Hub,High,Centralized searchable Q&A
+/frp-manhole-covers,Commercial,FRP manhole cover,"composite inspection chamber cover; anti-theft cover",Category,High,Primary generic product landing page
+/frp-drain-covers,Commercial,FRP drainage cover,"storm water grating; FRP gulley cover",Category,High,Owns drainage & gulley landing intent
+/frp-cable-trench-covers,Commercial,FRP cable trench cover,"non conductive duct cover; substation trench lid",Category,High,Owns electrical/solar trench intent
+/heavy-duty-frp-covers,Commercial,heavy duty FRP manhole cover,"B125; C250; D400; 12.5T; 25T; 40T",Category,High,Commercial landing vs informational /blog/b125...
+/frp-cover-exporter,Commercial / Export,FRP manhole cover exporter India,"export GRP cover Gujarat; Middle East RFQ",Export,Medium,Commercial claims flagged for owner confirmation
+/frp-cover-manufacturer-india,Commercial,FRP manhole cover manufacturer in India,"composite cover factory India; B2B supplier",Regional,High,National manufacturer intent
+/frp-cover-manufacturer-gujarat,Commercial,FRP manhole cover manufacturer in Gujarat,"Rajkot Shapar Veraval factory; Gujarat supplier",Regional,High,Regional manufacturer intent
+/industrial-frp-covers,Commercial,industrial FRP covers,"chemical resistant cover; refinery drain grate",Vertical,Medium,Owns industrial buyer intent
+/municipal-frp-covers,Commercial,municipal FRP manhole covers,"smart city drainage; sewer chamber cover",Vertical,Medium,Owns municipal buyer intent
+/frp-vs-cast-iron-covers,Commercial Comparison,FRP vs ductile iron manhole cover,"switch from cast iron; anti theft benefits",Comparison,Medium,Commercial summary; /blog/... owns full technical audit
+/blog,Informational,FRP manhole cover guides & blog,"engineering articles; Knowledge Centre",Knowledge Hub,Medium,Lists all 11 technical guides
+/blog/top-10-frp-manhole-cover-manufacturers-india,Informational,top 10 FRP manhole cover manufacturers India,"best FRP cover brands India",Industry,Medium,Editorial guide
+/blog/best-frp-manhole-covers-industrial-applications,Informational,best FRP covers industrial applications,"chemical plants; refineries",Technical,Medium,Distinct from /industrial-frp-covers
+/blog/frp-vs-cast-iron-manhole-covers-comparison,Informational,FRP vs cast iron manhole cover,"weight; rust; scrap theft; cost",Comparison,High,Full technical comparison
+/blog/how-to-choose-right-frp-manhole-cover,Informational,how to choose right FRP manhole cover,"selection handbook; sealing",Selection,High,General buyer checklist
+/blog/benefits-frp-covers-municipal-projects,Informational,benefits FRP covers municipal projects,"smart cities; public works",Public Works,Medium,Public-works benefits
+/blog/frp-cover-price-guide-india,Commercial Informational,FRP manhole cover price guide India,"cost factors; wholesale pricing",Pricing,High,Explains price drivers without invented rates
+/blog/heavy-duty-frp-covers-features-applications,Informational,heavy duty FRP cover features,"high load composite design; 40T",Engineering,Medium,Design/structural focus
+/blog/why-frp-covers-replacing-cast-iron,Informational,why FRP covers replacing cast iron,"market trends; theft prevention",Trends,Medium,Macro adoption focus
+/blog/b125-vs-c250-vs-d400-load-classes,Informational,B125 vs C250 vs D400 load classes,"EN 124 test loads; FLORTEK reference weights",Engineering,High,Owns technical load-class comparison
+/blog/frp-manhole-cover-size-selection-guide,Informational,FRP manhole cover size selection guide,"outer frame vs clear opening; inch/mm",Sizing,High,Owns measurement & sizing education
+/blog/frp-vs-rcc-manhole-covers,Informational,FRP vs RCC manhole covers,"concrete vs composite; pros and cons",Comparison,High,Balanced material comparison

@@ -19,11 +19,11 @@ const PriceGuide = () => {
                 "dateModified": "2026-06-08",
                 "author": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD."
+                    "name": "FLORTEK"
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                    "name": "FLORTEK",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://www.flortekfrpcover.com/logo.png"
@@ -36,7 +36,7 @@ const PriceGuide = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans text-black">
             <SEO
-                title="FRP Cover Price Guide in India | FLORTEK INDUSTRIES PVT. LTD."
+                title="FRP Cover Price Guide in India | FLORTEK"
                 description="Comprehensive wholesale price guide for FRP/GRP manhole covers in India. Learn about cost factors, size-based pricing, and bulk commercial rates."
                 keywords="FRP Cover Price India, GRP Manhole Cover Cost, wholesale composite cover rates, buy bulk manhole covers"
                 schema={pageSchema}
@@ -75,7 +75,7 @@ const PriceGuide = () => {
                     <div className="mt-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/750X750_B125_WHITE.jpg" 
-                            alt="White B125 Composite Manhole Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="White B125 Composite Manhole Cover manufactured by FLORTEK" 
                             title="FLORTEK B125 White Composite Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -114,7 +114,7 @@ const PriceGuide = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-300x300-B125.jpg" 
-                            alt="Standard 300x300 B125 FRP Manhole Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Standard 300x300 B125 FRP Manhole Cover manufactured by FLORTEK" 
                             title="FLORTEK 300x300 B125 FRP Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -210,7 +210,7 @@ const PriceGuide = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/900 X 900_124_B125.jpeg" 
-                            alt="Large B125 Square FRP Manhole Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Large B125 Square FRP Manhole Cover manufactured by FLORTEK" 
                             title="FLORTEK Large Square B125 FRP Cover" 
                             loading="lazy" 
                             decoding="async" 
