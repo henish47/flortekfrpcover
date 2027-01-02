@@ -33,7 +33,7 @@ const FloatingAction = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('whatsapp_click', { source: 'floating_desktop' })}
-                        className="bg-[#25D366] text-white p-3.5 rounded-full border border-[#25D366] shadow-md hover:bg-[#20ba5a] hover:border-[#20ba5a] hover:-translate-y-1 transition-all flex items-center justify-center group relative"
+                        className="bg-[#0E7A3D] text-white p-3.5 rounded-full border border-[#0E7A3D] shadow-md hover:bg-[#0B6331] hover:border-[#0B6331] hover:-translate-y-1 transition-all flex items-center justify-center group relative"
                         aria-label="Chat on WhatsApp"
                     >
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" className="relative z-10" aria-hidden="true">
@@ -78,7 +78,7 @@ const FloatingAction = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent('whatsapp_click', { source: 'mobile_sticky_bar' })}
-                    className="flex flex-col items-center justify-center py-2.5 min-h-[52px] text-white bg-[#25D366] font-bold text-[11px] hover:bg-[#20ba5a] active:bg-[#1ca950]"
+                    className="flex flex-col items-center justify-center py-2.5 min-h-[52px] text-white bg-[#0E7A3D] font-bold text-[11px] hover:bg-[#0B6331] active:bg-[#094f27]"
                     aria-label="WhatsApp FLORTEK"
                 >
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" className="mb-0.5" aria-hidden="true">
@@ -93,7 +93,7 @@ const FloatingAction = () => {
                         openModal();
                     }}
                     className="flex flex-col items-center justify-center py-2.5 min-h-[52px] text-[#0B1B3D] bg-[#FFC700] font-black text-[11px] hover:bg-[#E6B200] active:bg-[#d9a800]"
-                    aria-label="Get a Quote"
+                    aria-label="Get Quote"
                 >
                     <FileText size={18} className="mb-0.5" aria-hidden="true" />
                     Get Quote

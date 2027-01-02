@@ -11,9 +11,13 @@ const Footer = () => {
                     <div>
                         <div className="mb-6">
                             <img
-                                src="/flortek_logo_2.webp"
-                                alt="FLORTEK INDUSTRIES PVT. LTD. - FRP Manhole Cover Manufacturer Logo"
-                                title="FLORTEK INDUSTRIES PVT. LTD. - FRP Manhole Cover Manufacturer Logo"
+                                src="/images/thumbs/flortek-logo-320.webp"
+                                srcSet="/images/thumbs/flortek-logo-320.webp 320w, /images/thumbs/flortek-logo-640.webp 640w"
+                                sizes="149px"
+                                alt="FLORTEK - FRP Manhole Cover Manufacturer Logo"
+                                title="FLORTEK - FRP Manhole Cover Manufacturer Logo"
+                                width={149}
+                                height={48}
                                 loading="lazy"
                                 decoding="async"
                                 className="h-12 w-auto object-contain"
@@ -162,9 +166,9 @@ const Footer = () => {
                             </li>
                             <li className="flex items-center gap-3 text-[#0B1B3D]/85 group">
                                 <Phone className="shrink-0 text-[#0B1B3D]" size={16} />
-                                <div className="flex flex-col gap-0.5">
-                                    <a href="tel:+918000888620" className="group-hover:text-[#1B8036] transition-colors">+91 80008 88620</a>
-                                    <a href="tel:+919724035200" className="group-hover:text-[#1B8036] transition-colors">+91 97240 35200</a>
+                                <div className="flex flex-col gap-1">
+                                    <a href="tel:+918000888620" className="inline-flex items-center min-h-[28px] py-1 group-hover:text-[#135E28] transition-colors">+91 80008 88620</a>
+                                    <a href="tel:+919724035200" className="inline-flex items-center min-h-[28px] py-1 group-hover:text-[#135E28] transition-colors">+91 97240 35200</a>
                                 </div>
                             </li>
                             <li className="flex items-center gap-3 text-[#0B1B3D]/85 group">
@@ -175,12 +179,12 @@ const Footer = () => {
                     </div>
                 </div>
 
-                <div className="border-t border-[#0B1B3D]/15 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-extrabold uppercase tracking-wider text-[#0B1B3D]/80">
-                    <p>&copy; {new Date().getFullYear()} FLORTEK INDUSTRIES PVT. LTD. All rights reserved.</p>
+                <div className="border-t border-[#0B1B3D]/15 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-extrabold uppercase tracking-wider text-[#0B1B3D]">
+                    <p>&copy; {new Date().getFullYear()} FLORK INDUTRIES PRIVATE LIMITED (FLORTEK). All rights reserved.</p>
                     <div className="flex gap-6">
-                        <span className="opacity-70" title="Policy page pending owner approval">Privacy Policy</span>
-                        <span className="opacity-70" title="Terms page pending owner approval">Terms of Service</span>
-                        <Link to="/sitemap" className="hover:text-[#1B8036] transition-colors">Sitemap</Link>
+                        <span className="text-[#0B1B3D]" title="Policy page pending owner approval">Privacy Policy</span>
+                        <span className="text-[#0B1B3D]" title="Terms page pending owner approval">Terms of Service</span>
+                        <Link to="/sitemap" className="hover:text-[#135E28] transition-colors">Sitemap</Link>
                     </div>
                 </div>
             </div>

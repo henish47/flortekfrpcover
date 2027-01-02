@@ -6,13 +6,13 @@ import { seoData } from '../../utils/seoData';
 const SEO = ({ title: propTitle, description: propDescription, keywords: propKeywords, type, schema, canonicalUrl }) => {
     const location = useLocation();
     const pathname = location.pathname;
-    const siteTitle = "FLORTEK INDUSTRIES PVT. LTD.";
+    const siteTitle = "FLORTEK";
     const domain = "https://www.flortekfrpcover.com";
 
     // 1. Fetch metadata from centralized database or fall back to props
     const pageMeta = seoData[pathname] || {};
-    const seoTitle = pageMeta.title || propTitle || "FRP Manhole Covers Manufacturer | FLORTEK INDUSTRIES PVT. LTD.";
-    const seoDescription = pageMeta.description || propDescription || "FLORTEK INDUSTRIES PVT. LTD. is a premier manufacturer of high-quality FRP and composite manhole covers in Rajkot, Gujarat. Built for heavy-duty infrastructure.";
+    const seoTitle = pageMeta.title || propTitle || "FRP Manhole Cover Manufacturer in India | FLORTEK";
+    const seoDescription = pageMeta.description || propDescription || "FLORTEK manufactures FRP manhole covers, heavy-duty covers, recessed covers and gully covers in India. Explore sizes, load ratings and request a quote.";
     const seoKeywords = pageMeta.keywords || propKeywords || "FRP Manhole Cover, BMC Manhole Cover, Steel Manhole Cover, Drainage Grating, Flortek";
 
     // 2. Generate clean self-referencing canonical URL:
@@ -32,8 +32,8 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
         "@type": "WebSite",
         "@id": `${domain}/#website`,
         "url": `${domain}/`,
-        "name": "FLORTEK INDUSTRIES PVT. LTD.",
-        "description": "Manufacturer of BS EN 124 certified FRP, BMC, and composite manhole covers, drain covers, and gully gratings in Rajkot, Gujarat, India.",
+        "name": "FLORTEK",
+        "description": "Manufacturer of FRP, GRP and composite manhole covers, recessed covers, gully covers and moulded gratings in Rajkot, Gujarat, India.",
         "publisher": {
             "@id": `${domain}/#organization`
         },
@@ -60,7 +60,7 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
             "@type": "ImageObject",
             "@id": `${domain}/#logo`,
             "url": `${domain}/flortek_logo_2.webp`,
-            "caption": "FLORTEK INDUSTRIES PVT. LTD."
+            "caption": "FLORTEK - FRP Manhole Cover Manufacturer"
         },
         "image": {
             "@id": `${domain}/#logo`
@@ -124,7 +124,7 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
             "itemListElement": [
                 {
                     "@type": "OfferCatalog",
-                    "name": "FRP Manhole Covers (BS EN 124 Compliant)",
+                    "name": "FRP Manhole Covers (Load Classes A15–D400)",
                     "description": "Heavy-duty FRP circular and square manhole covers from 2.5T to 40T load capacity."
                 },
                 {
@@ -161,7 +161,8 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
     const localBusinessSchema = {
         "@type": "LocalBusiness",
         "@id": `${domain}/#localbusiness`,
-        "name": "FLORTEK INDUSTRIES PVT. LTD.",
+        "name": "FLORTEK",
+        "legalName": "FLORK INDUTRIES PRIVATE LIMITED",
         "image": `${domain}/flortek_logo_2.webp`,
         "url": `${domain}/`,
         "telephone": ["+91-8000888620", "+91-9724035200"],
@@ -372,7 +373,7 @@ const SEO = ({ title: propTitle, description: propDescription, keywords: propKey
             <meta property="og:image:width" content="1200" />
             <meta property="og:image:height" content="630" />
             <meta property="og:image:alt" content={seoTitle} />
-            <meta property="og:site_name" content="FLORTEK INDUSTRIES PVT. LTD." />
+            <meta property="og:site_name" content="FLORTEK" />
 
             {/* Twitter */}
             <meta name="twitter:card" content="summary_large_image" />

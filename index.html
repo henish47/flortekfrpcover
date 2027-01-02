@@ -3,14 +3,14 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/Favicon icon.png" />
-  <link rel="shortcut icon" href="/Favicon icon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+  <link rel="shortcut icon" href="/favicon-64.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FRP Manhole Cover Manufacturer in Rajkot, Gujarat &amp; India | FLORTEK INDUSTRIES PVT. LTD.</title>
+  <title>FRP Manhole Cover Manufacturer in India | FLORTEK</title>
 
   <meta name="google-site-verification" content="cRcZtuXMQkFJtnthhGy2wTfWCXk9ZyN2B2WPckmHZ6E" />
   <meta name="msvalidate.01" content="D404EB8CE6CA3353D05155A5120F5BBA" />
-  <meta name="author" content="FLORTEK INDUSTRIES PVT. LTD." />
+  <meta name="author" content="FLORTEK" />
 
   <!-- Preconnect & DNS Prefetch to Critical Third-Party Origins -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
   <!-- Preload Header Logo & LCP Hero Image for FCP / LCP improvements -->
-  <link rel="preload" href="/flortek_logo_2.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="/images/thumbs/flortek-logo-320.webp" imagesrcset="/images/thumbs/flortek-logo-320.webp 320w, /images/thumbs/flortek-logo-640.webp 640w" imagesizes="(max-width: 640px) 140px, 230px" as="image" type="image/webp" fetchpriority="high" />
   <link rel="preload" href="/images/thumbs/hero-d400-40t.webp" as="image" type="image/webp" fetchpriority="high" />
 
   <!-- Optimized Google Fonts loading (Non-blocking with Display Swap) -->
@@ -29,14 +29,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
   </noscript>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W2YPL6KZQB"></script>
+  <!-- Google tag (gtag.js) - deferred after load to avoid blocking main thread / LCP -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-W2YPL6KZQB');
+    (function () {
+      var loaded = false;
+      function loadGtag() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W2YPL6KZQB';
+        document.head.appendChild(s);
+      }
+      window.addEventListener('load', function () {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(loadGtag, { timeout: 2500 });
+        } else {
+          setTimeout(loadGtag, 2500);
+        }
+      }, { once: true });
+    })();
   </script>
 
 </head>

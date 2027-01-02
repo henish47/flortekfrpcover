@@ -100,9 +100,11 @@ const Header = () => {
                         {/* Logo */}
                         <Link to="/" className="flex items-center gap-2 group relative z-50">
                             <img
-                                src="/flortek_logo_2.webp"
-                                alt="FLORTEK INDUSTRIES PVT. LTD. - FRP Manhole Cover Logo"
-                                title="FLORTEK INDUSTRIES PVT. LTD. - FRP Manhole Cover Logo"
+                                src="/images/thumbs/flortek-logo-320.webp"
+                                srcSet="/images/thumbs/flortek-logo-320.webp 320w, /images/thumbs/flortek-logo-640.webp 640w"
+                                sizes="(max-width: 640px) 140px, 230px"
+                                alt="FLORTEK - FRP Manhole Cover Logo"
+                                title="FLORTEK - FRP Manhole Cover Logo"
                                 width={230}
                                 height={74}
                                 decoding="async"
