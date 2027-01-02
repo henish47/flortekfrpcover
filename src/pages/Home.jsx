@@ -619,7 +619,7 @@ const Home = () => {
                             <span className="text-[#1B8036] font-black uppercase tracking-widest text-xs mb-3 block">Material Superiority</span>
                             <h2 className="text-4xl md:text-6xl font-black text-black uppercase tracking-tighter leading-none mb-6">Why Professionals Choose <span className="text-[#1B8036]">Flortek</span></h2>
                             <p className="text-lg text-[#333333] leading-relaxed font-medium mb-8">
-                                Traditional cast iron and concrete covers are heavy, brittle, and prone to theft. Our FRP composite technology offers a superior alternative that solves these problems permanently.
+                                Traditional cast iron and concrete covers are heavy, brittle, and prone to theft. As an <Link to="/frp-cover-manufacturer-india" className="font-bold text-[#135E28] underline hover:text-black">FRP manhole cover manufacturer in India</Link>, our composite covers offer a lighter, corrosion-resistant alternative engineered for demanding site conditions.
                             </p>
                             <Link to="/contact">
                                 <button className="bg-[#1B8036] hover:bg-[#145C27] text-white px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-xs border border-[#1B8036] shadow-sm hover:shadow-md transition-all active:scale-95 duration-300">
