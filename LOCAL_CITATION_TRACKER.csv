@@ -1,0 +1,10 @@
+Platform,ExistingProfileURL,VerificationStatus,NAPAccuracy,WebsiteLinkStatus,RecommendedAction,OwnerAccessRequired
+Google Business Profile,Embedded via Google Maps in Contact.jsx (Flortek Industries),Not Verified (Owner Check),Confirm hours (Thu-Tue vs Mon-Sat),Add UTM URL,Claim/verify & align NAP/hours/photos,Yes
+Bing Places,Unknown,Not Verified,Not Checked,Not Checked,Import from verified GBP,Yes
+IndiaMART,Unknown,Not Verified,Not Checked,Not Checked,Audit NAP & website link,Yes
+TradeIndia,Unknown,Not Verified,Not Checked,Not Checked,Audit/create only if genuine,Yes
+Justdial,Unknown,Not Verified,Not Checked,Not Checked,Audit NAP consistency,Yes
+LinkedIn,Not linked on site,Not Verified,Not Checked,Not Checked,Create/verify official company page,Yes
+Instagram,https://www.instagram.com/flortek_frp_manhole_cover,Active (Linked on site),Not Checked externally,Check bio link,Verify NAP & website URL,Yes
+YouTube,https://www.youtube.com/@flortekindustries7143,Active (Linked on site),Not Checked externally,Check description link,Verify address/phone/website,Yes
+WhatsApp Business,https://wa.me/918000888620,Active (Linked on site),Matches site,Linked,Verify catalog & hours,Yes

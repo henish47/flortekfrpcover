@@ -1,0 +1,2 @@
+Lead Date,Lead Source,Customer Type,City / Country,Product / Size / Load,Quantity,Stage,Quotation Sent Date,Follow-up Date,Outcome,Notes
+YYYY-MM-DD,Website Form / WhatsApp / Call / IndiaMART,Builder / Dealer / Homeowner / Industrial / Export,City or Country,e.g. 600x600 B125 Gray,Qty,New Enquiry / Contacted / Qualified / Quotation Sent / Order Confirmed / Lost,YYYY-MM-DD,YYYY-MM-DD,Pending,"Template row — do not commit real customer PII to public repo"
