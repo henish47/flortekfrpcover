@@ -19,11 +19,11 @@ const HowToChoose = () => {
                 "dateModified": "2026-06-12",
                 "author": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD."
+                    "name": "FLORTEK"
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                    "name": "FLORTEK",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://www.flortekfrpcover.com/logo.png"
@@ -36,7 +36,7 @@ const HowToChoose = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans text-black">
             <SEO
-                title="How to Choose the Right FRP Manhole Cover | FLORTEK INDUSTRIES PVT. LTD."
+                title="How to Choose the Right FRP Manhole Cover | FLORTEK"
                 description="Engineering selection handbook for choosing the correct FRP manhole cover. Find out about clear opening dimensions, BS EN 124 load classes, and locking seals."
                 keywords="Choose FRP Manhole Cover, manhole cover size guide, FRP load classes EN 124, buy composite covers wholesale"
                 schema={pageSchema}
@@ -75,7 +75,7 @@ const HowToChoose = () => {
                     <div className="mt-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-24x24-2.5T-FW.png" 
-                            alt="Square 24x24 FRP Manhole Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Square 24x24 FRP Manhole Cover manufactured by FLORTEK" 
                             title="FLORTEK Square 24x24 FRP Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -108,7 +108,7 @@ const HowToChoose = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/recessed/RECESS COVER _ 450X450_2.5T_GRAY.jpg" 
-                            alt="Recessed Grey Composite Manhole Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Recessed Grey Composite Manhole Cover manufactured by FLORTEK" 
                             title="FLORTEK Recessed Grey Composite Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -178,7 +178,7 @@ const HowToChoose = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-18x24-2.5T-FW.png" 
-                            alt="Rectangular FRP Manhole Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Rectangular FRP Manhole Cover manufactured by FLORTEK" 
                             title="FLORTEK Rectangular FRP Cover" 
                             loading="lazy" 
                             decoding="async" 

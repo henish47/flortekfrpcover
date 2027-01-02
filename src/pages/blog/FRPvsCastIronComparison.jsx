@@ -19,11 +19,11 @@ const FRPvsCastIronComparison = () => {
                 "dateModified": "2026-06-15",
                 "author": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD."
+                    "name": "FLORTEK"
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                    "name": "FLORTEK",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://www.flortekfrpcover.com/logo.png"
@@ -36,7 +36,7 @@ const FRPvsCastIronComparison = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans text-black">
             <SEO
-                title="FRP vs Cast Iron Manhole Covers: Complete Comparison | FLORTEK INDUSTRIES PVT. LTD."
+                title="FRP vs Cast Iron Manhole Covers: Complete Comparison | FLORTEK"
                 description="Technical comparison of FRP composite and Cast Iron manhole covers. Analyze load metrics, manual weight differences, theft prevention, and cost values."
                 keywords="FRP vs Cast Iron Covers, Composite Covers vs Cast Iron, Manhole Cover Comparison, Ductile Iron alternative, buy bulk wholesale covers"
                 schema={pageSchema}
@@ -75,7 +75,7 @@ const FRPvsCastIronComparison = () => {
                     <div className="mt-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-450x450-D400-FLORTEK.jpg" 
-                            alt="Class D400 450x450mm FRP Manhole Cover branded FLORTEK by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Class D400 450x450mm FRP Manhole Cover branded FLORTEK by FLORTEK" 
                             title="FLORTEK 450x450mm Class D400 FRP Manhole Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -105,7 +105,7 @@ const FRPvsCastIronComparison = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP 600 BS EN_124_B125.png" 
-                            alt="Round Class B125 FRP Manhole Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Round Class B125 FRP Manhole Cover manufactured by FLORTEK" 
                             title="FLORTEK Round B125 FRP Manhole Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -228,7 +228,7 @@ const FRPvsCastIronComparison = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/750X750_B125_GRAY.png" 
-                            alt="Grey B125 FRP Manhole Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Grey B125 FRP Manhole Cover manufactured by FLORTEK" 
                             title="FLORTEK Grey B125 FRP Manhole Cover" 
                             loading="lazy" 
                             decoding="async" 

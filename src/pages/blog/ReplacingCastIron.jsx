@@ -19,11 +19,11 @@ const ReplacingCastIron = () => {
                 "dateModified": "2026-06-01",
                 "author": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD."
+                    "name": "FLORTEK"
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                    "name": "FLORTEK",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://www.flortekfrpcover.com/logo.png"
@@ -36,7 +36,7 @@ const ReplacingCastIron = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans text-black">
             <SEO
-                title="Why FRP Covers are Replacing Cast Iron Covers | FLORTEK INDUSTRIES PVT. LTD."
+                title="Why FRP Covers are Replacing Cast Iron Covers | FLORTEK"
                 description="Explore the shift from cast iron to composite manhole covers. Study weight differences, corrosion, theft prevention, and total cost of ownership."
                 keywords="Replacing Cast Iron Covers, alternative to cast iron manhole covers, modern utility lids, buy composite covers wholesale"
                 schema={pageSchema}
@@ -75,7 +75,7 @@ const ReplacingCastIron = () => {
                     <div className="mt-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-450x600-BSEN-124-B125.png" 
-                            alt="Composite B125 Drainage Chamber Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Composite B125 Drainage Chamber Cover manufactured by FLORTEK" 
                             title="FLORTEK Composite B125 Chamber Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -108,7 +108,7 @@ const ReplacingCastIron = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-28x28-2.5T-FW.png" 
-                            alt="Lightweight FRP Access Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Lightweight FRP Access Cover manufactured by FLORTEK" 
                             title="FLORTEK Lightweight FRP Access Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -175,7 +175,7 @@ const ReplacingCastIron = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/750X750_B125_GRAY.png" 
-                            alt="Grey B125 Corrosion Resistant FRP Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Grey B125 Corrosion Resistant FRP Cover manufactured by FLORTEK" 
                             title="FLORTEK Grey B125 Corrosion Resistant FRP Cover" 
                             loading="lazy" 
                             decoding="async" 

@@ -19,11 +19,11 @@ const MunicipalBenefits = () => {
                 "dateModified": "2026-06-10",
                 "author": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD."
+                    "name": "FLORTEK"
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                    "name": "FLORTEK",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://www.flortekfrpcover.com/logo.png"
@@ -36,7 +36,7 @@ const MunicipalBenefits = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans text-black">
             <SEO
-                title="Benefits of FRP Covers for Municipal Projects | FLORTEK INDUSTRIES PVT. LTD."
+                title="Benefits of FRP Covers for Municipal Projects | FLORTEK"
                 description="Discover why civic municipal councils prefer FRP manhole covers. Learn about public safety benefits, zero-theft, and smart city RF transparency."
                 keywords="Municipal FRP Covers, smart city manhole lids, sewer cover benefits, buy public works covers wholesale"
                 schema={pageSchema}
@@ -75,7 +75,7 @@ const MunicipalBenefits = () => {
                     <div className="mt-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-24x36-2.5T-FW.png" 
-                            alt="Large FRP Trench Cover for Municipal Infrastructure by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Large FRP Trench Cover for Municipal Infrastructure by FLORTEK" 
                             title="FLORTEK Municipal FRP Trench Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -120,7 +120,7 @@ const MunicipalBenefits = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/watergully/GULLY COVER _300X600_5T_GRAY.png" 
-                            alt="Municipal FRP Gully Grating Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Municipal FRP Gully Grating Cover manufactured by FLORTEK" 
                             title="FLORTEK Municipal FRP Gully Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -174,7 +174,7 @@ const MunicipalBenefits = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/GULLY  COVER - 18X18-GRAY.png" 
-                            alt="Grey Gully Grating Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Grey Gully Grating Cover manufactured by FLORTEK" 
                             title="FLORTEK Grey Gully Grating Cover" 
                             loading="lazy" 
                             decoding="async" 

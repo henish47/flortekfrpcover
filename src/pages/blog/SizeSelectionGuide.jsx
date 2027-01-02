@@ -18,11 +18,11 @@ const SizeSelectionGuide = () => {
                 "dateModified": "2026-12-30",
                 "author": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD."
+                    "name": "FLORTEK"
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                    "name": "FLORTEK",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://www.flortekfrpcover.com/flortek_logo_2.webp"

@@ -58,8 +58,8 @@ const Contact = () => {
 
         const formDataObj = new FormData();
         formDataObj.append("access_key", "448d2ed5-cd76-47be-b441-3b9e6279a06c");
-        formDataObj.append("subject", "New Quote Request | FLORTEK INDUSTRIES PVT. LTD.");
-        formDataObj.append("from_name", "FLORTEK Industries PVT LTD");
+        formDataObj.append("subject", "New Quote Request | FLORTEK");
+        formDataObj.append("from_name", "FLORTEK");
         
         formDataObj.append("name", name);
         formDataObj.append("phone", phone);
@@ -96,16 +96,16 @@ const Contact = () => {
     return (
         <div className="bg-white min-h-screen font-sans pt-24 md:pt-32 pb-20">
             <SEO
-                title="Buy FRP Manhole Covers Wholesale | Contact FLORTEK INDUSTRIES PVT. LTD."
+                title="Buy FRP Manhole Covers Wholesale | Contact FLORTEK"
                 description="Get custom pricing & catalog list of Flortek composite FRP/GRP manhole covers. Contact our sales department in Rajkot, Gujarat for bulk wholesale quotes."
-                keywords="contact FLORTEK INDUSTRIES PVT. LTD., buy FRP manhole covers wholesale, custom GRP cover enquiry, bulk drainage covers price, B2B composite cover manufacturer Rajkot, wholesale RF-friendly covers quote"
+                keywords="contact FLORTEK, buy FRP manhole covers wholesale, custom GRP cover enquiry, bulk drainage covers price, B2B composite cover manufacturer Rajkot, wholesale RF-friendly covers quote"
                 schema={{
                     "@context": "https://schema.org",
                     "@graph": [
                         {
                             "@type": "ContactPage",
-                            "name": "Contact FLORTEK INDUSTRIES PVT. LTD.",
-                            "description": "Get in touch with FLORTEK INDUSTRIES PVT. LTD. for bulk inquiries about FRP manhole covers.",
+                            "name": "Contact FLORTEK",
+                            "description": "Get in touch with FLORTEK for bulk inquiries about FRP manhole covers.",
                             "url": "https://www.flortekfrpcover.com/contact",
                             "breadcrumb": {
                                 "@id": "https://www.flortekfrpcover.com/contact#breadcrumb"
@@ -201,7 +201,7 @@ const Contact = () => {
                         {/* Verified Google Maps Embed with Accessible Title */}
                         <div className="rounded-2xl overflow-hidden h-64 bg-[#F5F5F5] border border-[#D9D9D9]">
                             <iframe
-                                title="FLORTEK Industries Location Map - Veraval Shapar, Rajkot, Gujarat"
+                                title="FLORTEK Location Map - Veraval Shapar, Rajkot, Gujarat"
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10470.140782488901!2d70.79688149363858!3d22.150944967781953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f0786239eebca59%3A0xe89ef5df473b6e77!2sFlortek%20Industries!5e0!3m2!1sen!2sin!4v1769419594411!5m2!1sen!2sin"
                                 width="100%"
                                 height="100%"
@@ -336,7 +336,7 @@ const Contact = () => {
                                         <CheckCircle size={32} />
                                     </div>
                                     <h3 className="text-xl font-black text-[#0B1B3D] mb-2 uppercase tracking-tight">Quote Request Submitted Successfully!</h3>
-                                    <p className="text-black text-center max-w-xs mb-1 font-medium">Thank you for contacting FLORTEK INDUSTRIES PVT. LTD.</p>
+                                    <p className="text-black text-center max-w-xs mb-1 font-medium">Thank you for contacting FLORTEK</p>
                                     <p className="text-black text-center max-w-xs font-medium">We'll contact you shortly.</p>
                                 </motion.div>
                             )}

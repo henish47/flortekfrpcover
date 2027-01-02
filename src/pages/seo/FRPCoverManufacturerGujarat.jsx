@@ -11,8 +11,8 @@ const FRPCoverManufacturerGujarat = () => {
         "@graph": [
             {
                 "@type": "WebPage",
-                "name": "FRP Cover Manufacturer in Rajkot Gujarat | FLORTEK INDUSTRIES",
-                "description": "FLORTEK INDUSTRIES is Rajkot's premier FRP manhole cover factory in Shapar Veraval. Supplying municipal authorities and contractors across Gujarat and India.",
+                "name": "FRP Cover Manufacturer in Rajkot Gujarat | FLORTEK",
+                "description": "FLORTEK is Rajkot's premier FRP manhole cover factory in Shapar Veraval. Supplying municipal authorities and contractors across Gujarat and India.",
                 "url": "https://www.flortekfrpcover.com/frp-cover-manufacturer-gujarat",
                 "breadcrumb": {
                     "@id": "https://www.flortekfrpcover.com/frp-cover-manufacturer-gujarat#breadcrumb"
@@ -53,8 +53,8 @@ const FRPCoverManufacturerGujarat = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans">
             <SEO
-                title="FRP Cover Manufacturer & Supplier in Gujarat | FLORTEK INDUSTRIES PVT. LTD."
-                description="FLORTEK INDUSTRIES PVT. LTD. is the leading manufacturer and supplier of premium composite FRP covers in Gujarat. Located in Rajkot with direct supply to Ahmedabad, Surat, and Vadodara."
+                title="FRP Cover Manufacturer & Supplier in Gujarat | FLORTEK"
+                description="FLORTEK is the leading manufacturer and supplier of premium composite FRP covers in Gujarat. Located in Rajkot with direct supply to Ahmedabad, Surat, and Vadodara."
                 keywords="FRP Cover Manufacturer Gujarat, FRP Cover Supplier Gujarat, FRP Cover Company Gujarat, Rajkot manhole cover factory, composite covers Ahmedabad, GIFT city drainage"
                 schema={pageSchema}
                 canonicalUrl="https://www.flortekfrpcover.com/frp-cover-manufacturer-gujarat"
@@ -85,7 +85,7 @@ const FRPCoverManufacturerGujarat = () => {
                         FRP Cover Manufacturer in Gujarat
                     </h1>
                     <p className="text-lg md:text-xl text-[#333333] max-w-4xl leading-relaxed">
-                        FLORTEK INDUSTRIES PVT. LTD. is Gujarat's premier engineering firm and **FRP Cover Company Gujarat**. Based in the industrial hub of Rajkot, we supply certified, heavy-duty composite manhole covers and drain gratings to infrastructure, industrial estates, and municipal corporations statewide.
+                        FLORTEK is Gujarat's premier engineering firm and **FRP Cover Company Gujarat**. Based in the industrial hub of Rajkot, we supply certified, heavy-duty composite manhole covers and drain gratings to infrastructure, industrial estates, and municipal corporations statewide.
                     </p>
                 </motion.div>
             </div>

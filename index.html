@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
   </noscript>
 
-  <!-- Google tag (gtag.js) - deferred after load to avoid blocking main thread / LCP -->
+  <!-- Google tag (gtag.js) - deferred until first interaction or 4s after load to avoid blocking TBT/LCP -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -45,12 +45,12 @@
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W2YPL6KZQB';
         document.head.appendChild(s);
       }
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      events.forEach(function (ev) {
+        window.addEventListener(ev, loadGtag, { once: true, passive: true });
+      });
       window.addEventListener('load', function () {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadGtag, { timeout: 2500 });
-        } else {
-          setTimeout(loadGtag, 2500);
-        }
+        setTimeout(loadGtag, 4000);
       }, { once: true });
     })();
   </script>

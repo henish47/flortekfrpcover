@@ -1,4 +1,4 @@
-# robots.txt for FLORTEK INDUSTRIES PVT. LTD. (https://www.flortekfrpcover.com)
+# robots.txt for FLORTEK (https://www.flortekfrpcover.com)
 # Optimized for search engines, AI search retrieval, and verified indexing.
 # Security note: Per RFC 9309, specific User-agent groups do not inherit Disallow rules
 # from User-agent: *, so /api/ and /*.json$ are explicitly disallowed in every group.

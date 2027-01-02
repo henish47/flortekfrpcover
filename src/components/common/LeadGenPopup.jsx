@@ -62,8 +62,8 @@ const LeadGenPopup = () => {
         
         const formDataObj = new FormData();
         formDataObj.append("access_key", "448d2ed5-cd76-47be-b441-3b9e6279a06c");
-        formDataObj.append("subject", "New Quote Request | FLORTEK INDUSTRIES PVT. LTD.");
-        formDataObj.append("from_name", "FLORTEK Industries PVT LTD");
+        formDataObj.append("subject", "New Quote Request | FLORTEK");
+        formDataObj.append("from_name", "FLORTEK");
         
         formDataObj.append("Lead Source", "Homepage Lead Popup");
         formDataObj.append("name", formData.name.trim());
@@ -152,7 +152,7 @@ const LeadGenPopup = () => {
                                 </motion.div>
                                 <h3 className="text-2xl font-black uppercase tracking-tight mb-2 text-[#0B1B3D]">Quote Request Submitted Successfully!</h3>
                                 <p className="text-sm text-black max-w-xs mx-auto mb-1 font-medium">
-                                    Thank you for contacting FLORTEK INDUSTRIES PVT. LTD.
+                                    Thank you for contacting FLORTEK
                                 </p>
                                 <p className="text-sm text-black max-w-xs mx-auto font-medium">
                                     We'll contact you shortly.

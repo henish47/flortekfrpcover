@@ -19,11 +19,11 @@ const IndustrialApplications = () => {
                 "dateModified": "2026-06-17",
                 "author": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD."
+                    "name": "FLORTEK"
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                    "name": "FLORTEK",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://www.flortekfrpcover.com/logo.png"
@@ -36,7 +36,7 @@ const IndustrialApplications = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans text-black">
             <SEO
-                title="Best FRP Manhole Covers for Industrial Applications | FLORTEK INDUSTRIES PVT. LTD."
+                title="Best FRP Manhole Covers for Industrial Applications | FLORTEK"
                 description="Comprehensive engineering guide to choosing the best FRP manhole covers for industrial settings. Optimized for factories, chemical zones, and warehouses."
                 keywords="Industrial FRP Covers, Chemical Resistant Manhole Covers, Factory Chamber Lids, composite drainage grates, buy bulk industrial covers"
                 schema={pageSchema}
@@ -75,7 +75,7 @@ const IndustrialApplications = () => {
                     <div className="mt-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-600x600-D400-FLORTEK.jpg" 
-                            alt="Industrial Class D400 600x600mm FRP Manhole Cover branded FLORTEK by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Industrial Class D400 600x600mm FRP Manhole Cover branded FLORTEK by FLORTEK" 
                             title="FLORTEK 600x600mm Industrial D400 FRP Manhole Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -123,7 +123,7 @@ const IndustrialApplications = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/technical/installation.png" 
-                            alt="Industrial FRP Manhole Cover Installation Diagram by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Industrial FRP Manhole Cover Installation Diagram by FLORTEK" 
                             title="FLORTEK FRP Cover Installation Diagram" 
                             loading="lazy" 
                             decoding="async" 
@@ -202,7 +202,7 @@ const IndustrialApplications = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/750X750_C250_GRAY.png" 
-                            alt="Grey Class C250 Industrial FRP Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Grey Class C250 Industrial FRP Cover manufactured by FLORTEK" 
                             title="FLORTEK C250 Industrial Grey FRP Cover" 
                             loading="lazy" 
                             decoding="async" 

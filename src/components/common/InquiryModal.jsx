@@ -80,10 +80,10 @@ const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
         formData.append(
             "subject",
             prefill?.productName
-                ? `Quote Request: ${prefill.productName} | FLORTEK INDUSTRIES PVT. LTD.`
-                : "New Quote Request | FLORTEK INDUSTRIES PVT. LTD."
+                ? `Quote Request: ${prefill.productName} | FLORTEK`
+                : "New Quote Request | FLORTEK"
         );
-        formData.append("from_name", "FLORTEK Industries PVT LTD");
+        formData.append("from_name", "FLORTEK");
         formData.append("message", requirement);
 
         try {
@@ -158,7 +158,7 @@ const InquiryModal = ({ isOpen, onClose, prefill = null }) => {
                                         <CheckCircle size={32} />
                                     </div>
                                     <h4 className="text-xl font-black text-[#0B1B3D] mb-2">Quote Request Submitted Successfully!</h4>
-                                    <p className="text-black mb-1 font-medium">Thank you for contacting FLORTEK INDUSTRIES PVT. LTD.</p>
+                                    <p className="text-black mb-1 font-medium">Thank you for contacting FLORTEK</p>
                                     <p className="text-black text-sm">We'll contact you shortly.</p>
                                 </div>
                             ) : (

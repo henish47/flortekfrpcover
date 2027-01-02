@@ -1352,7 +1352,7 @@ const Products = () => {
         <div className="bg-[#F7F9F7] min-h-screen font-sans overflow-x-hidden">
             <SEO
                 title="FRP Manhole Cover Catalogue & Price List | All Sizes | FLORTEK"
-                description="Explore FLORTEK INDUSTRIES' full catalog of FRP, SMC, and GRP manhole covers, recessed drain covers, and water gully gratings. Certified to EN 124 load classes."
+                description="Explore FLORTEK' full catalog of FRP, SMC, and GRP manhole covers, recessed drain covers, and water gully gratings. Certified to EN 124 load classes."
                 keywords="FRP manhole cover price list, composite manhole cover sizes, 600x600mm manhole cover, 450x450mm chamber cover, GRP manhole cover manufacturers, drainage gratings price, heavy duty gully covers catalog, recessed tile manhole covers, A15 B125 C250 D400 covers"
                 schema={productsSchema}
                 canonicalUrl="https://www.flortekfrpcover.com/products"

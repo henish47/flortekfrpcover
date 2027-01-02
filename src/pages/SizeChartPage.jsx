@@ -12,7 +12,7 @@ const SizeChartPage = () => {
     return (
         <div className="pt-0 bg-[#F7F9F7] min-h-screen font-sans">
             <SEO
-                title="Standard Sizes, Weights & Dimensions | FLORTEK INDUSTRIES PVT. LTD."
+                title="Standard Sizes, Weights & Dimensions | FLORTEK"
                 description="View our complete range of standard sizes, load capacity, and weights for FRP/BMC/SMC manhole covers, gully covers, and recessed covers."
                 keywords="FRP manhole cover dimensions, composite cover clear opening chart, GRP cover load class specs, 10x10, 12x12, 18x18, 24x24, 24x36, 600x600, 450x450, EN 124 load test sizes, chamber cover weight chart"
             />

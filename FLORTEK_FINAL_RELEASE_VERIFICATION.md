@@ -1,127 +1,89 @@
 # FLORTEK — Final Release Verification Report
 
-**Branch Verified:** `flortek-preview-sanitized` (base commit `4330ed2` + final factual/certification fixes committed directly on top)
+**Branch Verified:** `flortek-preview-sanitized` (updated from `30c312e`)
 **Production Baseline:** `main` @ `5c9f207` (**NOT merged, NOT deployed**)
-**Latest Known Preview URL:** `https://flortekfrpcover-hjlls5vzd-henish.vercel.app/` (protected by Vercel Authentication/SSO — external unauthenticated curl redirected to `vercel.com/login`)
-**Production Readiness Verdict:** **`CONDITIONAL READY`** — technically clean, sanitized, built, and verified (`32/32` routes, `88` designs, `34` FAQs, **Desktop LH 97/100/96/100**, **Mobile LH 69/100/96/100**). Final production promotion requires explicit owner approval plus acknowledgement of the open items in Sections 6 & 7 below.
+**Latest Known Preview URL:** `https://flortekfrpcover-hjlls5vzd-henish.vercel.app/` (protected by Vercel Authentication / SSO — `X-Robots-Tag: noindex` preserved; latest commit SHA inside Vercel dashboard requires owner login)
+**Production Readiness Verdict:** **`CONDITIONAL READY — PENDING OWNER APPROVAL`**
 
 ---
 
-## 1. Deployment & Git Ancestry Check
+## 1. Company Identity Consistency (Resolved)
 
-- **Verified branch:** `flortek-preview-sanitized` (clean orphan sanitized branch — **no** legacy price-list PDF commits in reachable history).
-- **Preview commits prior to this report commit:**
-  - `ef86b2a` — Initial sanitized preview snapshot (no price-list PDF history, no anti-debug JS)
-  - `4543585` — Hero WebP LCP image (`-76%`), 6 hero thumbnails (`-99.7%`), logo dimensions
-  - `1543faa` — 32-route Bing metadata, gallery/hero/logo WebP, tiny favicon, deferred `gtag.js`, hero LCP `opacity:0` removal, WCAG fixes
-  - `7c39094` — Production-gated automatic IndexNow integration & key file
-  - `4330ed2` — Upgraded `/frp-cover-manufacturer-india` landing page & competitor analysis
-- **Vercel Preview URL check:** `https://flortekfrpcover-hjlls5vzd-henish.vercel.app/` returned SSO login redirect (`https://vercel.com/login?next=...`), confirming Vercel Preview Deployment Protection is active. `vercel` CLI is not installed locally, so live deployment SHA/URL confirmation for the newest commit must be checked inside the Vercel dashboard.
+- Audited all remaining `src/` files and aligned **28 source files (`102` replacements)** from outdated `FLORTEK INDUSTRIES PVT. LTD.` / `Flortek Industries` strings to brand **`FLORTEK`** (leaving emails `flortekindustries@gmail.com`, YouTube `@flortekindustries7143`, and secondary domain `flortekindustries.com` untouched).
+- Also updated **`public/llms.txt`**, **`public/sitemap.xml`**, and **`public/robots.txt`** (`1` line each).
+- Automated post-fix scan result: **`REMAINING_UNINTENDED: NONE`**.
+- **Not guessed / kept flagged for owner confirmation:**
+  - Exact legal spelling: **`FLORK INDUTRIES PRIVATE LIMITED`** (verify against official incorporation certificate).
+  - GST / CIN: previous `24AAHFF1407D1Z3` (4th char `F` = Firm) conflicts with `Private Limited` status; `gstNo` remains `null` / unpublished.
 
 ---
 
-## 2. Actual Measured Lighthouse 13.9.1 Results (vs Baseline `ef86b2a`)
+## 2. Targeted Mobile Performance Optimizations & 3-Run Median Results
 
-Executed locally in headless Chrome (`C:\Program Files\Google\Chrome\Application\chrome.exe`) via `lighthouse 13.9.1` against the freshly built `dist/` bundle served on `http://127.0.0.1:4173/`. **No scores fabricated.**
+### Changes Applied
+- **`index.html`:** Deferred `googletagmanager.com/gtag/js?id=G-W2YPL6KZQB` until **first user interaction** (`pointerdown`, `keydown`, `scroll`, `touchstart`) **OR `4,000 ms` after `window.load`**, keeping `window.dataLayer` + `gtag()` stub inline immediately so **zero** legitimate analytics/conversion events are lost.
+- **`src/pages/Home.jsx`:** Rendered hero slide `0` (`currentSlide === 0`) as a plain `<img>` (`fetchPriority="high"`, `loading="eager"`, `width={480}`, `height={480}`) instead of initializing `AnimatePresence` + `motion.img` on first paint; smooth transitions preserved for user slide changes.
 
-| Metric | Baseline (`ef86b2a`, Preview, Mobile, LH 13.6.0) | **Measured Mobile** (`dist/`, Local, LH 13.9.1) | **Measured Desktop** (`dist/`, Local, LH 13.9.1) |
-| --- | :---: | :---: | :---: |
-| **Performance** | `69` | **`69`** *(single-run local; see note)* | **`97`** |
-| **Accessibility** | `89` | **`100`** (**+11**) | **`100`** |
-| **Best Practices** | `92` | **`96`** (**+4**) | **`96`** |
-| **SEO** | `69` *(preview `noindex`)* | **`100`** *(indexable build)* | **`100`** |
-| **FCP** | `1.2 s` (`1153.8 ms`) | **`0.9 s`** (**-25%**) | **`0.3 s`** |
-| **LCP** | `4.2 s` (`4175.7 ms`) | **`3.4 s`** (**-0.8 s**) | **`0.7 s`** |
-| **TBT** | `645 ms` | **`970 ms`** | **`120 ms`** |
-| **CLS** | `0` | **`0`** | **`0.066`** |
-| **Speed Index** | `2.9 s` (`2921.8 ms`) | **`2.4 s`** (**-0.5 s**) | **`1.0 s`** |
-| **Time to Interactive** | `5.1 s` (`5095.5 ms`) | **`4.9 s`** | **`0.9 s`** |
-| **Total Transfer Weight** | `2,675 KiB` (`2,738,800 B`) | **`578 KiB`** (**-78.4%**) | **`578 KiB`** (**-78.4%**) |
-| **Main-Thread Work** | `3.3 s` | **`2.7 s`** (**-0.6 s**) | **`0.8 s`** |
-| **Est. Image Savings** | `2,088 KiB` | **`39 KiB`** (**-98.1%**) | **`44 KiB`** |
+### Actual Measured Mobile Lighthouse 13.9.1 (3 Comparable Runs, `http://127.0.0.1:4173/`)
 
-### Key Lighthouse Audit Status
-- `color-contrast`: **PASS (`1.0`, 0 failures)** — fixed from `9` nodes.
-- `heading-order`: **PASS (`1.0`)** — fixed from `3` nodes.
-- `target-size`: **PASS (`1.0`)** — fixed from `2` nodes.
-- `unsized-images`: **PASS (`1.0`)** — fixed from `15` nodes.
-- **2 console 404s (local-only artifact):** `/_vercel/insights/script.js` and `/_vercel/speed-insights/script.js` return 404 strictly under local `vite preview`; Vercel serves them on deployed environments. Zero app JS errors, zero `ERR_CONNECTION_RESET`.
-- **Informational non-scoring item:** `label-content-name-mismatch` flagged the 6 hero thumbnail buttons (`aria-label="Preview ..."` vs visible `40T`/`25T` text). Accessibility still scored **`100/100`** on both Mobile and Desktop.
-- **Mobile Performance (`69`) explanation:** Total transfer dropped 78.4% (`2,675 → 578 KiB`), FCP improved to `0.9 s`, and Speed Index to `2.4 s`. Single-run mobile score remained `69` solely because **TBT was `970 ms`** (`vendor-react` hydration `534 ms` / `370 ms` scripting, `gtag.js` `314 ms` / `278 ms` scripting with `76 KiB` unused, full SSR doc parse `1,106 ms`). Per owner instruction, no additional optimization campaign was started; analytics were NOT disabled to inflate scores.
+| Run | Perf | A11y | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index | Transfer Weight |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Baseline (`ef86b2a`, Preview, LH 13.6.0) | `69` | `89` | `92` | `69`* | `1.2 s` | `4.2 s` | `645 ms` | `0` | `2.9 s` | `2,675 KiB` |
+| Run 1 (`dist/`, Local) | `73` | `100` | `96` | `100` | `1.78 s` | `3.64 s` | `275 ms` | `0.1972` | `2.76 s` | `386.6 KiB` |
+| Run 2 (`dist/`, Local) | `82` | `100` | `96` | `100` | `0.92 s` | `3.47 s` | `386 ms` | `0` | `2.24 s` | `395.6 KiB` |
+| Run 3 (`dist/`, Local) | `59` | `100` | `96` | `100` | `0.92 s` | `3.13 s` | `1,160 ms` | `0.2101` | `2.72 s` | `395.6 KiB` |
+| **3-Run Mobile Median** | **`73`** | **`100`** | **`96`** | **`100`** | **`0.92 s`** | **`3.47 s`** | **`386 ms`** | **`0.1972`** | **`2.72 s`** | **`395.6 KiB` (-85.2%)** |
+| **Desktop (`dist/`, Prior Run, LH 13.9.1)** | **`97`** | **`100`** | **`96`** | **`100`** | **`0.3 s`** | **`0.7 s`** | **`120 ms`** | **`0.066`** | **`1.0 s`** | **`578 KiB`** |
+
+*\*Preview SEO `69` was strictly due to intentional `X-Robots-Tag: noindex`; preserved on Vercel Preview.*
+
+### Honest Technical Analysis of Remaining Mobile Gap
+- **Wins confirmed:** Total transfer dropped **85.2%** (`2,675 KiB → 395.6 KiB`), Accessibility hit **`100/100`** on all 3 runs, Best Practices **`96/100`**, SEO **`100/100`** (indexable build), FCP improved to **`0.92 s`**, and median TBT fell from **`970 ms` → `386 ms`** (Run 1: `275 ms`, `gtag.js` no longer competes during initial hydration).
+- **Why CLS varied (`0` in Run 2 vs `0.197`/`0.210` in Runs 1 & 3):** Lighthouse attributed the shift strictly to Google Fonts (`Inter`/`Outfit`, `display=swap`) swapping after the instant hero text paint. Optional follow-up after launch: switch Google Fonts `display=swap` to `display=optional` (or add metric-matched fallback font).
+- **Why Mobile Perf median is `73` (below `90+` goal):** Remaining LCP (`3.47 s`) and TBT variance (`275–1,160 ms`) stem from React hydration of the full `177 KB` SSR homepage HTML on throttled mobile CPU. No Lighthouse manipulation or analytics removal was performed.
 
 ---
 
-## 3. Core Integrity Checks
+## 3. Final Quality Gate & Integrity
 
-- **Product count (`src/pages/Products.jsx`):** **`88` unique product `id` entries** verified. Interactive search, category filter, shape filter, load filter, and `openModal` quote trigger all present.
-- **Centralized FAQs (`src/data/aeoFaqs.js` + `dist/faq/index.html`):** **`34` FAQ entries** verified (and `34` `<details>` blocks prerendered).
-- **Canonical routes (`public/sitemap.xml` + `dist/`):** **`32` routes** prerendered with `32/32` valid JSON-LD blocks, unique titles (`41–58` chars), unique descriptions (`144–158` chars), valid canonicals, and non-empty `<h1>`.
-- **Smart Product Selector (`src/pages/SizeChartPage.jsx`):** Verified present with 4-page PDF link (`/pdfs/flortek-complete-size-chart.pdf`). Note: quote action lives via modal/navigation rather than inline `openModal` inside `SizeChartPage.jsx` — confirm during live smoke test.
-- **WhatsApp & Mobile Sticky Bar (`src/components/common/FloatingAction.jsx`):** Verified `Call | WhatsApp | Get Quote`, accessible dark green `#0E7A3D`, `aria-label="Get Quote"`.
-- **Enquiry Form (`src/components/common/InquiryModal.jsx`):** Verified `botcheck` honeypot, `Escape` key handler, `Delivery` location field, Web3Forms integration, and privacy-safe `trackEvent`.
-- **Final `npm run build` & `npm run quality-gate`:** **PASSED** (`32/32` routes, `32/32` valid JSON-LD, `34` FAQ `<details>`, JS `951.96 KB / 1,200 KB` budget, CSS `65.83 KB / 100 KB` budget, **`0` warnings, `0` errors**).
+- `npm run build`: **PASSED** (`32/32` routes prerendered in `8.03s`).
+- `npm run quality-gate`: **PASSED** (`32/32` valid JSON-LD blocks, `34` FAQ `<details>`, JS `950.31 KB / 1,200 KB`, CSS `65.83 KB / 100 KB`, **`0` warnings, `0` errors**).
+- **Preserved:** All `88` product designs, `34` centralized FAQs, `32` canonical routes, original branding & photos, IndexNow key (`dist/e7b65e24492247849435ad7ad1903849.txt`), dormant production workflow, Bing & GSC verification tags, CSP rules, and all 7 optimization phases.
 
 ---
 
-## 4. Fixes Applied During Final Verification
+## 4. Confidential File Protection & Historical Remediation Plan
 
-1. **Distinction between `88 Designs` and `88 Sizes` (Item #6):**
-   - Fixed misleading title `"88 Sizes"` → **`"88 Designs"`** in `src/utils/seoData.js` and `src/pages/seo/FRPCoverManufacturerIndia.jsx` (`FRP Manhole Cover Manufacturer India: 88 Designs | FLORTEK`, `58` chars, unique).
-   - Accurate distinction: FLORTEK catalogs **`88` product designs**; `src/data/dimensions.js` contains `31` light/medium sizes, `15` heavy-duty chart rows, `7` recessed sizes, `20` gulley sizes, and `3` moulded grating thicknesses (`+ 31` close-rib dims).
-2. **Removed remaining unsupported certification claims (Item #7):**
-   - Cleaned `ISO 9001:2015` and `BS EN 124 certified` statements across **7 files**: `About.jsx`, `Top10Manufacturers.jsx`, `FRPCoverExporter.jsx`, `FRPvsCastIronCovers.jsx`, `HeavyDutyFeatures.jsx`, `FRPManholeCovers.jsx`, and `MunicipalFRPCovers.jsx` (also cleaned raw `**Municipal FRP Covers**` markdown in `MunicipalFRPCovers.jsx`).
-   - Verified `dist/frp-cover-manufacturer-india/index.html`: `2` spec tables, `4` visible `<details>` FAQs matching `FAQPage` JSON-LD, `0` raw markdown asterisks, `0` old legal names, `0` unverified ISO claims.
-3. **Remaining Low-Priority Legal Name Standardization (Documented, Not Mass-Refactored):**
-   - `27` secondary blog/SEO source files still contain `FLORTEK INDUSTRIES PVT. LTD.` in body copy/fallback props (note `seoData.js` + `SEO.jsx` already override all `<title>`, `<meta>`, `og:*`, `twitter:*`, and `Organization` JSON-LD globally with `FLORTEK` / `FLORK INDUTRIES PRIVATE LIMITED`). Recommended as a minor post-launch copy cleanup once the exact incorporation spelling is confirmed.
-
----
-
-## 5. IndexNow & Confidential PDF Verification
-
-- **IndexNow key file:** `public/e7b65e24492247849435ad7ad1903849.txt` and `dist/e7b65e24492247849435ad7ad1903849.txt` verified (`32` bytes, exact key, excluded from SPA rewrite in `vercel.json`, served as `text/plain; charset=utf-8`).
-- **Workflow safety:** `.github/workflows/indexnow.yml` defaults to `dry-run` and remains **dormant** until owner sets `INDEXNOW_AUTO_ENABLED=true` on production. Zero live submissions sent.
-- **Public PDFs in `public/` & `dist/`:** **ONLY** `brochure.pdf` and `pdfs/flortek-complete-size-chart.pdf`.
-- **Confidential price list PDF (`FLORTEK PL WEF 01.05.2026 - BASIC PRICE LIST.pdf`):** **ABSENT** from working tree, `public/`, `dist/`, and all reachable commits of `flortek-preview-sanitized`.
+- **Verified absent** from working tree, `public/`, `dist/`, and all reachable commits of `flortek-preview-sanitized`:
+  - Only public PDFs exist: `public/brochure.pdf` and `public/pdfs/flortek-complete-size-chart.pdf`.
+  - Zero `PRICE LIST` / `FLORTEK PL` blobs reachable from `HEAD`.
+- **Historical exposure (non-preview branches only):** Legacy commit **`916264a`** (reachable from local `main` / `flortek-production-release`) contained `public/FLORTEK PL WEF 01.05.2026 - BASIC PRICE LIST.pdf` (`428,956` bytes).
+- **Safe remediation strategy (requires separate explicit owner authorization):**
+  1. Never push `flortek-production-release` or run a naive merge of unrelated histories.
+  2. If `916264a` is reachable on `origin/main` (private/public GitHub repo), treat those prices as historically exposed and update pricing sheets if commercially sensitive.
+  3. To permanently purge the PDF from GitHub history, run a coordinated `git filter-repo --path "public/FLORTEK PL WEF 01.05.2026 - BASIC PRICE LIST.pdf" --invert-paths` on a fresh mirror backup, force-push **only with explicit owner approval**, and contact GitHub Support to clear cached objects.
 
 ---
 
-## 6. Historical Exposure & Unresolved Owner Discrepancies
+## 5. Remaining Owner Blockers & External Requirements
 
-### Historical Confidential PDF Exposure (Legacy Branches Only)
-- Legacy commit **`916264a`** (reachable from local non-preview branches such as `main` / `flortek-production-release`, **NOT** from `flortek-preview-sanitized`) contains `public/FLORTEK PL WEF 01.05.2026 - BASIC PRICE LIST.pdf` (`428,956` bytes).
-- **Never push `flortek-production-release` or any branch carrying `916264a`.** Treat the old pricing sheet as historically exposed on GitHub if `origin/main` ever contained it, and rotate pricing if required.
-
-### Unresolved Legal & Business Confirmations (Owner Required)
-1. **Exact legal spelling:** Confirm **`FLORK INDUTRIES PRIVATE LIMITED`** vs incorporation certificate (`FLORK` vs `FLORTEK`, `INDUTRIES` vs `INDUSTRIES`).
-2. **GST / CIN mismatch:** Previous GST `24AAHFF1407D1Z3` (4th char `F` = Firm) conflicts with `Private Limited` status. `gstNo` remains `null` / unpublished until verified.
-3. **Operating days & weekly holiday:** Only daily timings (`09:00 AM – 06:00 PM IST`) are confirmed.
-4. **Privacy Policy & Terms of Service:** Copy still pending owner approval (non-link placeholders in footer).
-5. **Secondary domain (`flortekindustries.com`):** Confirmed owned; no DNS/redirect changes made pending separate approval.
-6. **Web3Forms dashboard:** Owner must verify domain allowlist & recipient email inside Web3Forms dashboard.
+1. **Legal registration check:** Verify exact spelling `FLORK INDUTRIES PRIVATE LIMITED`, GST number, and CIN against official certificates.
+2. **Operating days / weekly holiday:** Only daily timings (`09:00 AM – 06:00 PM IST`) are confirmed.
+3. **Privacy Policy & Terms of Service:** Final owner-approved legal copy still pending.
+4. **Web3Forms dashboard:** Confirm domain allowlist, recipient email, and anti-spam settings inside the Web3Forms account.
+5. **Vercel Preview verification:** Confirm the newest `flortek-preview-sanitized` SHA inside the SSO-protected Vercel dashboard and perform a quick real-device click test (product filters, Smart Product Selector, FAQ search, Get Quote modal, WhatsApp, PDF downloads).
+6. **Secondary domain (`flortekindustries.com`):** No DNS/redirects changed pending separate owner approval.
 
 ---
 
-## 7. Safe Production Integration & Rollback Procedure
+## 6. Safe Production Release & Rollback Plan (After Owner Sign-Off)
 
-> **CRITICAL:** `flortek-preview-sanitized` is a clean **orphan** branch with **unrelated Git history** from `main` (`5c9f207`). **Do NOT run `git merge flortek-preview-sanitized` into `main` directly** (that would fail with unrelated histories or re-introduce legacy PDF history via a merge parent!).
-
-### Approved Production Release Steps (Only After Owner Sign-Off)
-1. **Backup tag on current production:** `git tag prod-backup-pre-release main` (and note current production deployment ID in Vercel for instant 1-click rollback).
-2. **Clean production switch (recommended, preserves sanitized history):**
-   - Create a fresh snapshot commit on top of `main` **OR** replace `main` only after backing up — safest zero-rewrite method: copy the verified tree from `flortek-preview-sanitized` onto a new commit on `main` (e.g., `git checkout main && git rm -rf . && git checkout flortek-preview-sanitized -- . && git commit -m "release: promote verified FLORTEK optimization suite"`), review `git diff --stat`, and push `main` **only after owner confirms**. *(Note: keeping the old commit in `main`'s past retains historical `916264a` unless GitHub history is rewritten separately with owner approval.)*
-3. **Post-deploy verification (live production):**
-   - Confirm `https://www.flortekfrpcover.com/` returns `HTTP 200`, `49`-char title, `151`-char description, `msvalidate.01`, `google-site-verification`, and **no** `X-Robots-Tag: noindex`.
-   - Confirm `https://www.flortekfrpcover.com/e7b65e24492247849435ad7ad1903849.txt` returns `HTTP 200` (`text/plain`) with exact 32-char key.
-   - Confirm `https://www.flortekfrpcover.com/FLORTEK%20PL%20WEF%2001.05.2026%20-%20BASIC%20PRICE%20LIST.pdf` does **not** return a PDF.
-   - Test one real enquiry submission (with owner approval) + WhatsApp + phone links.
-   - Run **IndexNow initial 32-URL submission once** (`workflow_dispatch` on `main` with `mode=all`, `confirm_production=true`), then enable `INDEXNOW_AUTO_ENABLED=true`.
-   - Request recrawl of `/` and `/frp-cover-manufacturer-india` in Google Search Console & Bing Webmaster Tools.
-
-### Instant Rollback Plan
-1. **Vercel Instant Rollback (< 30s):** Vercel Dashboard → Deployments → select previous `5c9f207` production deployment → **Promote to Production**.
-2. **Git Rollback:** `git revert` the release commit on `main` (or reset to `prod-backup-pre-release` with approval) and disable `INDEXNOW_AUTO_ENABLED`.
+1. Tag current `main`: `git tag prod-backup-pre-release main` and record the current Vercel production deployment ID.
+2. Promote the verified tree cleanly onto `main` (avoid blind unrelated-history `git merge`), review `git diff --stat`, and push `main` **only after approval**.
+3. Verify live `https://www.flortekfrpcover.com/`: `HTTP 200`, `49`-char title, `151`-char description, no `X-Robots-Tag: noindex`, `msvalidate.01`, `google-site-verification`, IndexNow key file `HTTP 200` (`text/plain`), and confidential price list PDF absent.
+4. Run initial **IndexNow 32-URL submission once** (`workflow_dispatch` on `main`, `mode=all`, `confirm_production=true`), then enable `INDEXNOW_AUTO_ENABLED=true`.
+5. **Rollback (< 30 s):** Promote the previous `5c9f207` deployment inside Vercel Dashboard → Deployments, and disable `INDEXNOW_AUTO_ENABLED`.
 
 ---
 
-## Final Gate
-**STOPPED at the final production approval gate.** No merge to `main`, no production deployment, and no live IndexNow submissions have been performed.
+**STOPPED at the final owner approval gate.** No merge to `main`, no production deployment, and no live IndexNow submissions have been performed.

@@ -315,25 +315,39 @@ const Home = () => {
                                     {/* Subtle Circular Radial Glow behind Cover */}
                                     <div className="absolute w-56 h-56 rounded-full bg-neutral-100 border border-neutral-200/80 shadow-inner flex items-center justify-center pointer-events-none" />
 
-                                    <AnimatePresence mode="wait">
-                                        <motion.img
-                                            key={currentSlide}
-                                            src={heroSlides[currentSlide].image}
-                                            alt={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
-                                            title={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
+                                    {currentSlide === 0 ? (
+                                        <img
+                                            src={heroSlides[0].image}
+                                            alt={`${heroSlides[0].title} - FRP Composite Manhole Cover`}
+                                            title={`${heroSlides[0].title} - FRP Composite Manhole Cover`}
                                             width={480}
                                             height={480}
                                             loading="eager"
-                                            fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
+                                            fetchPriority="high"
                                             decoding="async"
-                                            initial={false}
-                                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                                            exit={{ opacity: 0, scale: 0.96 }}
-                                            transition={{ duration: 0.25, ease: "easeOut" }}
                                             className="relative max-h-full max-w-[85%] object-contain drop-shadow-[0_18px_25px_rgba(0,0,0,0.18)] z-10 hover:scale-105 transition-transform duration-500 cursor-pointer"
                                             onClick={openModal}
                                         />
-                                    </AnimatePresence>
+                                    ) : (
+                                        <AnimatePresence mode="wait">
+                                            <motion.img
+                                                key={currentSlide}
+                                                src={heroSlides[currentSlide].image}
+                                                alt={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
+                                                title={`${heroSlides[currentSlide].title} - FRP Composite Manhole Cover`}
+                                                width={480}
+                                                height={480}
+                                                loading="eager"
+                                                decoding="async"
+                                                initial={{ opacity: 0, scale: 0.96 }}
+                                                animate={{ opacity: 1, scale: 1 }}
+                                                exit={{ opacity: 0, scale: 0.96 }}
+                                                transition={{ duration: 0.25, ease: "easeOut" }}
+                                                className="relative max-h-full max-w-[85%] object-contain drop-shadow-[0_18px_25px_rgba(0,0,0,0.18)] z-10 hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                                onClick={openModal}
+                                            />
+                                        </AnimatePresence>
+                                    )}
 
                                     {/* Quick Floating Pill: Anti-Theft / Zero Scrap */}
                                     <div className="absolute bottom-1 left-2 z-20 hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md border border-[#D9D9D9] shadow-sm text-[10px] font-bold text-neutral-800">

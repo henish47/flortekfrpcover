@@ -54,8 +54,8 @@ const FRPCoverExporter = () => {
 
         const formDataObj = new FormData();
         formDataObj.append("access_key", "448d2ed5-cd76-47be-b441-3b9e6279a06c");
-        formDataObj.append("subject", "New Quote Request | FLORTEK INDUSTRIES PVT. LTD.");
-        formDataObj.append("from_name", "FLORTEK Industries PVT LTD");
+        formDataObj.append("subject", "New Quote Request | FLORTEK");
+        formDataObj.append("from_name", "FLORTEK");
         formDataObj.append("Lead Source", "B2B Exporter Page Form");
         formDataObj.append("name", name);
         formDataObj.append("email", email);
@@ -272,7 +272,7 @@ const FRPCoverExporter = () => {
                                     </div>
                                     <h3 className="text-xl font-black text-black mb-2 uppercase tracking-tight">Quote Request Sent!</h3>
                                     <p className="text-sm text-[#333333] max-w-xs mx-auto font-medium">
-                                        Thank you for contacting FLORTEK INDUSTRIES. We'll get back to you shortly.
+                                        Thank you for contacting FLORTEK. We'll get back to you shortly.
                                     </p>
                                 </div>
                             ) : (

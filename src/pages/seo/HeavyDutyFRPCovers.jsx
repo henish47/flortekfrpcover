@@ -56,7 +56,7 @@ const HeavyDutyFRPCovers = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans">
             <SEO
-                title="Heavy Duty FRP Manhole Covers (25-Ton & 40-Ton) | FLORTEK INDUSTRIES PVT. LTD."
+                title="Heavy Duty FRP Manhole Covers (25-Ton & 40-Ton) | FLORTEK"
                 description="Heavy duty FRP composite manhole covers certified for Class C250 and D400 load capacities. Durable, lightweight, and engineered for vehicular road traffic."
                 keywords="Heavy Duty FRP Covers, 20 Ton Manhole Cover, 40 Ton Composite Cover, Traffic Rated Manhole Lids, C250 D400 Covers India"
                 schema={pageSchema}
@@ -88,7 +88,7 @@ const HeavyDutyFRPCovers = () => {
                         Heavy Duty FRP Covers
                     </h1>
                     <p className="text-lg md:text-xl text-[#333333] max-w-4xl leading-relaxed">
-                        FLORTEK INDUSTRIES PVT. LTD. manufactures industrial-grade, traffic-rated Heavy Duty FRP manhole covers. Certified for 25-tonne (C250) and 40-tonne (D400) wheel loads to handle the continuous impact of commercial trucks, delivery buses, and public transport infrastructure.
+                        FLORTEK manufactures industrial-grade, traffic-rated Heavy Duty FRP manhole covers. Certified for 25-tonne (C250) and 40-tonne (D400) wheel loads to handle the continuous impact of commercial trucks, delivery buses, and public transport infrastructure.
                     </p>
                 </motion.div>
             </div>

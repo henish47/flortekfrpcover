@@ -18,11 +18,11 @@ const Top10Manufacturers = () => {
                 "dateModified": "2026-06-18",
                 "author": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD."
+                    "name": "FLORTEK"
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "FLORTEK INDUSTRIES PVT. LTD.",
+                    "name": "FLORTEK",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://www.flortekfrpcover.com/logo.png"
@@ -35,7 +35,7 @@ const Top10Manufacturers = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans text-black">
             <SEO
-                title="FRP Manhole Cover Manufacturers & Buyer Guide India | FLORTEK INDUSTRIES PVT. LTD."
+                title="FRP Manhole Cover Manufacturers & Buyer Guide India | FLORTEK"
                 description="Technical procurement guide for evaluating FRP manhole cover manufacturers in India. Learn about BS EN 124 load compliance, composite raw material quality, and factory direct pricing."
                 keywords="FRP Manhole Cover Manufacturers India, GRP Cover Suppliers India, Composite Cover Factory Price, EN 124 Certified Cover Suppliers"
                 schema={pageSchema}
@@ -74,7 +74,7 @@ const Top10Manufacturers = () => {
                     <div className="mt-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP-750x750-D400-FLORTEK.jpg" 
-                            alt="Certified Class D400 750x750mm FRP Manhole Cover branded FLORTEK by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Certified Class D400 750x750mm FRP Manhole Cover branded FLORTEK by FLORTEK" 
                             title="FLORTEK 750x750mm Class D400 Certified FRP Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -107,7 +107,7 @@ const Top10Manufacturers = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/750X750_C250_WHITE.png" 
-                            alt="White Class C250 FRP Manhole Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="White Class C250 FRP Manhole Cover manufactured by FLORTEK" 
                             title="FLORTEK White Class C250 FRP Cover" 
                             loading="lazy" 
                             decoding="async" 
@@ -156,7 +156,7 @@ const Top10Manufacturers = () => {
                     <div className="my-8 overflow-hidden rounded-3xl border border-[#D9D9D9] bg-[#F5F5F5] w-full max-h-[450px] flex items-center justify-center">
                         <img 
                             src="/images/FRP 450x450 BS En 124_D400 GYAY.png" 
-                            alt="Grey Class D400 Heavy Duty FRP Cover manufactured by FLORTEK INDUSTRIES PVT. LTD." 
+                            alt="Grey Class D400 Heavy Duty FRP Cover manufactured by FLORTEK" 
                             title="FLORTEK Class D400 Heavy Duty FRP Cover" 
                             loading="lazy" 
                             decoding="async" 

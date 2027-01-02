@@ -27,7 +27,7 @@ const FRPCableTrenchCovers = () => {
     return (
         <div className="bg-white min-h-screen pt-24 md:pt-32 pb-20 font-sans">
             <SEO
-                title="Non-Conductive FRP Cable Trench Covers | FLORTEK INDUSTRIES PVT. LTD."
+                title="Non-Conductive FRP Cable Trench Covers | FLORTEK"
                 description="Engineered FRP cable trench covers and utility duct lids. Perfect electrical insulation, high load-bearing capacity, and corrosion-free performance."
                 keywords="FRP Cable Trench Covers, Substation Trench Covers, Electrical Trench Covers, Composite Duct Lids, Non Conductive Covers India"
                 schema={pageSchema}
@@ -59,7 +59,7 @@ const FRPCableTrenchCovers = () => {
                         FRP Cable Trench Covers
                     </h1>
                     <p className="text-lg md:text-xl text-[#333333] max-w-4xl leading-relaxed">
-                        FLORTEK INDUSTRIES PVT. LTD. manufactures premium, non-conductive, high-strength FRP cable trench covers and utility duct lids. Built specifically to protect electrical wiring networks and heavy power cabling runs in high-voltage environments.
+                        FLORTEK manufactures premium, non-conductive, high-strength FRP cable trench covers and utility duct lids. Built specifically to protect electrical wiring networks and heavy power cabling runs in high-voltage environments.
                     </p>
                 </motion.div>
             </div>
